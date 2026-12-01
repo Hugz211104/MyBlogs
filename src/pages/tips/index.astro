@@ -1,13 +1,382 @@
 ---
-import CollectionPage from '@/components/CollectionPage.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getAllUnifiedPosts } from '@/lib/posts';
 
-const posts = (await getAllUnifiedPosts()).filter((p) => p.category === 'tips');
+const staticPosts = (await getAllUnifiedPosts()).filter((p) => p.category === 'tips');
+const serializedStatic = staticPosts.map((p) => ({
+  slug: p.slug,
+  href: p.href,
+  title: p.title,
+  summary: p.summary,
+  category: p.tags?.[0] || 'Mẹo chung',
+  date: p.date.toISOString(),
+  owner_name: 'Hưng',
+  owner_avatar: null as string | null,
+  isStatic: true,
+}));
+const categories = ['Tất cả', 'Chiến đấu', 'Build & Chỉ số', 'Khám phá & Farm', 'Cài đặt / Tối ưu', 'Mẹo chung'];
 ---
 
-<CollectionPage
-  title="Tips dự án"
-  description="Ghi chú kỹ thuật, mẹo tối ưu hiệu năng và kinh nghiệm thực chiến từ các dự án cá nhân."
-  category="tips"
-  posts={posts}
-/>
+<BaseLayout
+  title="Tips & Tricks — Where Winds Meet"
+  description="Tổng hợp mẹo chơi, kinh nghiệm thực chiến và thủ thuật Where Winds Meet do cộng đồng đóng góp."
+>
+  <div class="container page-wrap">
+    <header class="tips-header">
+      <div class="tips-head-top">
+        <div>
+          <span class="cat-tag">
+            <span class="cat-dot cat-dot--tips" aria-hidden="true"></span>
+            <span>Cộng đồng chia sẻ</span>
+          </span>
+          <h1 class="tips-title">Tips &amp; Tricks</h1>
+          <p class="tips-desc">
+            Tổng hợp mẹo chơi, thủ thuật chiến đấu, farm tài nguyên và tối ưu game do anh em trong cộng đồng chia sẻ.
+          </p>
+        </div>
+
+        <a href="/tips/new" class="btn-tip-hero">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+          <span>Thêm Tip &amp; Trick</span>
+        </a>
+      </div>
+
+      <div class="tips-controls">
+        <div class="tips-cats" role="group" aria-label="Lọc theo chủ đề">
+          {
+            categories.map((cat, idx) => (
+              <button type="button" class:list={['tip-cat-btn', { active: idx === 0 }]} data-cat={cat}>
+                {cat}
+              </button>
+            ))
+          }
+        </div>
+        <input id="tips-search" class="tips-search" type="search" placeholder="Tìm mẹo theo từ khóa..." />
+      </div>
+    </header>
+
+    <div id="tips-status" class="tips-status">Đang tải danh sách Tips...</div>
+    <div id="tips-grid" class="tips-grid"></div>
+  </div>
+</BaseLayout>
+
+<script id="static-tips-data" type="application/json" set:html={JSON.stringify(serializedStatic)} />
+
+<script is:inline>
+  (() => {
+    const grid = document.getElementById('tips-grid');
+    const statusEl = document.getElementById('tips-status');
+    const searchEl = document.getElementById('tips-search');
+    const catBtns = Array.from(document.querySelectorAll('.tip-cat-btn'));
+    const staticTips = JSON.parse(document.getElementById('static-tips-data')?.textContent || '[]');
+
+    let allTips = [...staticTips];
+    let activeCat = 'Tất cả';
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtDate(iso) {
+      try {
+        return new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      } catch {
+        return '';
+      }
+    }
+
+    function render() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const filtered = allTips.filter((t) => {
+        if (activeCat !== 'Tất cả' && (t.category || 'Mẹo chung') !== activeCat) return false;
+        if (q) {
+          const hay = `${t.title} ${t.summary || ''} ${t.body || ''} ${t.owner_name || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        statusEl.textContent = allTips.length
+          ? 'Không tìm thấy tip nào khớp bộ lọc.'
+          : 'Chưa có Tip & Trick nào. Hãy bấm "Thêm Tip & Trick" để chia sẻ mẹo đầu tiên!';
+        grid.innerHTML = '';
+        return;
+      }
+
+      statusEl.textContent = `Hiển thị ${filtered.length} Tip & Trick`;
+      grid.innerHTML = filtered
+        .map((t) => {
+          const href = t.isStatic ? t.href : `/tips/view?id=${encodeURIComponent(t.slug || t.id)}`;
+          const avatar = t.owner_avatar
+            ? `<img src="${esc(t.owner_avatar)}" alt="" class="tip-avatar" loading="lazy" />`
+            : '';
+          return `
+            <a href="${href}" class="surface tip-card">
+              <div class="tip-card-top">
+                <span class="tip-badge">${esc(t.category || 'Mẹo chung')}</span>
+                <span class="tip-date num">${fmtDate(t.created_at || t.date)}</span>
+              </div>
+              <h2 class="tip-card-title">${esc(t.title)}</h2>
+              <p class="tip-card-summary">${esc(t.summary || '')}</p>
+              <div class="tip-card-foot">
+                <span class="tip-author">${avatar}<span>${esc(t.owner_name || 'Thành viên')}</span></span>
+                <span class="tip-more">Xem chi tiết →</span>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat') || 'Tất cả';
+        catBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    searchEl?.addEventListener('input', render);
+
+    (async () => {
+      try {
+        const res = await fetch('/api/tips');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.tips)) {
+            allTips = [...data.tips, ...staticTips];
+          }
+        }
+      } catch {}
+      render();
+    })();
+  })();
+</script>
+
+<style is:global>
+  .tips-header {
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tips-head-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .tips-title {
+    margin: var(--space-2) 0;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .tips-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 62ch;
+  }
+
+  .btn-tip-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 20px;
+    border-radius: var(--radius-control);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+    font-size: var(--text-base);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px color-mix(in oklab, var(--accent) 24%, transparent);
+    transition:
+      transform var(--dur-fast) var(--ease),
+      filter var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+
+  .btn-tip-hero:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+    box-shadow: 0 10px 26px color-mix(in oklab, var(--accent) 34%, transparent);
+  }
+
+  .tips-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-5);
+  }
+
+  .tips-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tip-cat-btn {
+    appearance: none;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-deepest);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+
+  .tip-cat-btn:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  .tip-cat-btn.active {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: transparent;
+    font-weight: 600;
+  }
+
+  .tips-search {
+    min-width: 220px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-deepest);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+  }
+
+  .tips-status {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .tip-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: var(--space-5);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+
+  .tip-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .tip-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .tip-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+
+  .tip-date {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .tip-card-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+
+  .tip-card-summary {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .tip-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: var(--text-xs);
+  }
+
+  .tip-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+  }
+
+  .tip-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .tip-more {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .tips-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tips-search {
+      width: 100%;
+    }
+  }
+</style>

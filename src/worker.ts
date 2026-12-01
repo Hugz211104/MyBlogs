@@ -162,6 +162,31 @@ function makeSlug(title: string, id: string): string {
   return `${base}-${id.slice(-6)}`;
 }
 
+let tipsTableReady = false;
+async function ensureTipsTable(db: D1Database) {
+  if (tipsTableReady) return;
+  await db.batch([
+    db.prepare(
+      `CREATE TABLE IF NOT EXISTS user_tips (
+        id TEXT PRIMARY KEY,
+        slug TEXT UNIQUE NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL DEFAULT 'Mẹo chung',
+        summary TEXT NOT NULL DEFAULT '',
+        body TEXT NOT NULL DEFAULT '',
+        owner_id TEXT NOT NULL,
+        owner_name TEXT NOT NULL,
+        owner_avatar TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`
+    ),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_user_tips_created ON user_tips (created_at DESC)'),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_user_tips_owner ON user_tips (owner_id)'),
+  ]);
+  tipsTableReady = true;
+}
+
 async function handleApi(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -562,6 +587,104 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
     await env.DB.batch([
       env.DB.prepare('DELETE FROM comments WHERE build_id = ?1').bind(id),
       env.DB.prepare('DELETE FROM user_builds WHERE id = ?1').bind(id),
+    ]);
+    return json({ ok: true });
+  }
+
+  // --- User Tips: List ---
+  if (path === '/api/tips' && method === 'GET') {
+    await ensureTipsTable(env.DB);
+    const { results } = await env.DB.prepare(
+      `SELECT id, slug, title, category, summary, body,
+              owner_id, owner_name, owner_avatar, created_at, updated_at
+       FROM user_tips
+       ORDER BY created_at DESC
+       LIMIT 200`
+    ).all();
+    return json({ tips: results || [] });
+  }
+
+  // --- User Tips: Get Single ---
+  if (path === '/api/tips/item' && method === 'GET') {
+    await ensureTipsTable(env.DB);
+    const id = (url.searchParams.get('id') || '').trim();
+    if (!id) return json({ error: 'Thiếu id tip.' }, 400);
+    const row = await env.DB.prepare('SELECT * FROM user_tips WHERE id = ?1 OR slug = ?1')
+      .bind(id)
+      .first();
+    if (!row) return json({ error: 'Không tìm thấy tip.' }, 404);
+    return json({ tip: row });
+  }
+
+  // --- User Tips: Create ---
+  if (path === '/api/tips' && method === 'POST') {
+    await ensureTipsTable(env.DB);
+    const user = await getSessionUser(request, env);
+    if (!user) return json({ error: 'Bạn cần đăng nhập bằng Discord để đăng Tip & Trick.' }, 401);
+
+    let data: Record<string, unknown>;
+    try {
+      data = await request.json();
+    } catch {
+      return json({ error: 'JSON không hợp lệ.' }, 400);
+    }
+
+    const title = String(data.title || '').trim().slice(0, 140);
+    if (title.length < 3) return json({ error: 'Tiêu đề phải có ít nhất 3 ký tự.' }, 400);
+
+    const body = String(data.body || '').trim().slice(0, 15000);
+    if (body.length < 10) return json({ error: 'Nội dung tip phải có ít nhất 10 ký tự.' }, 400);
+
+    const id = `t${crypto.randomUUID().replace(/-/g, '').slice(0, 10)}`;
+    const slug = makeSlug(title, id);
+    const category = String(data.category || 'Mẹo chung').trim().slice(0, 40) || 'Mẹo chung';
+    const rawSummary = String(data.summary || '').trim();
+    const summary = (rawSummary || body.replace(/\s+/g, ' ').slice(0, 160)).slice(0, 300);
+    const nowIso = new Date().toISOString();
+
+    await env.DB.prepare(
+      `INSERT INTO user_tips (
+         id, slug, title, category, summary, body,
+         owner_id, owner_name, owner_avatar, created_at, updated_at
+       ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)`
+    )
+      .bind(
+        id,
+        slug,
+        title,
+        category,
+        summary,
+        body,
+        user.id,
+        user.globalName || user.username,
+        user.avatar,
+        nowIso,
+        nowIso
+      )
+      .run();
+
+    return json({ ok: true, id, slug }, 201);
+  }
+
+  // --- User Tips: Delete ---
+  if (path === '/api/tips' && method === 'DELETE') {
+    await ensureTipsTable(env.DB);
+    const user = await getSessionUser(request, env);
+    if (!user) return json({ error: 'Chưa đăng nhập.' }, 401);
+    const id = (url.searchParams.get('id') || '').trim();
+    if (!id) return json({ error: 'Thiếu id tip.' }, 400);
+
+    const existing = await env.DB.prepare('SELECT owner_id FROM user_tips WHERE id = ?1')
+      .bind(id)
+      .first<{ owner_id: string }>();
+    if (!existing) return json({ error: 'Không tìm thấy tip.' }, 404);
+    if (existing.owner_id !== user.id && !isAdminUser(user.id, env)) {
+      return json({ error: 'Bạn không có quyền xóa tip này.' }, 403);
+    }
+
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM comments WHERE build_id = ?1').bind(`tip:${id}`),
+      env.DB.prepare('DELETE FROM user_tips WHERE id = ?1').bind(id),
     ]);
     return json({ ok: true });
   }

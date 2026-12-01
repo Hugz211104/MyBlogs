@@ -1,0 +1,147 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CommentsBox from '@/components/CommentsBox.astro';
+---
+
+<BaseLayout title="Chi tiết Tip & Trick — Hưng's Blog" description="Xem chi tiết mẹo chơi và thảo luận cùng cộng đồng.">
+  <div class="container page-wrap tv-wrap">
+    <a href="/tips" class="tv-back">← Quay lại Tips &amp; Tricks</a>
+    <div id="tv-loading" class="surface tv-loading">Đang tải nội dung...</div>
+    <article id="tv-content" hidden>
+      <header class="tv-header">
+        <div class="tv-meta">
+          <span id="tv-cat" class="tv-badge"></span>
+          <span id="tv-date" class="tv-date num"></span>
+        </div>
+        <h1 id="tv-title" class="tv-title"></h1>
+        <div class="tv-author-row">
+          <span id="tv-author" class="tv-author"></span>
+          <button type="button" id="tv-del-btn" class="tv-del" hidden>Xóa tip này</button>
+        </div>
+      </header>
+
+      <div id="tv-body" class="surface tv-body"></div>
+
+      <CommentsBox buildId="tip:loading" />
+    </article>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const idParam = new URLSearchParams(window.location.search).get('id') || '';
+    const loadingEl = document.getElementById('tv-loading');
+    const contentEl = document.getElementById('tv-content');
+    const delBtn = document.getElementById('tv-del-btn');
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    (async () => {
+      if (!idParam) {
+        loadingEl.textContent = 'Không tìm thấy mã Tip & Trick.';
+        return;
+      }
+      try {
+        const [tipRes, meRes] = await Promise.all([
+          fetch(`/api/tips/item?id=${encodeURIComponent(idParam)}`),
+          fetch('/api/auth/me'),
+        ]);
+        const tipData = await tipRes.json();
+        if (!tipRes.ok || !tipData.tip) {
+          loadingEl.textContent = tipData.error || 'Không tìm thấy tip.';
+          return;
+        }
+        const t = tipData.tip;
+        const me = meRes.ok ? await meRes.json() : { user: null };
+
+        document.title = `${t.title} — Tips & Tricks`;
+        document.getElementById('tv-cat').textContent = t.category || 'Mẹo chung';
+        document.getElementById('tv-date').textContent = new Date(t.created_at).toLocaleDateString('vi-VN', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        });
+        document.getElementById('tv-title').textContent = t.title;
+        const av = t.owner_avatar ? `<img src="${esc(t.owner_avatar)}" alt="" class="tv-av" />` : '';
+        document.getElementById('tv-author').innerHTML = `${av}<span>Đăng bởi <strong>${esc(t.owner_name)}</strong></span>`;
+
+        const paragraphs = String(t.body || '')
+          .split(/\n{2,}/)
+          .map((p) => `<p>${esc(p.trim()).replace(/\n/g, '<br />')}</p>`)
+          .join('');
+        document.getElementById('tv-body').innerHTML = paragraphs;
+
+        const cmtBox = document.getElementById('comments-box');
+        if (cmtBox) {
+          cmtBox.dataset.buildId = `tip:${t.id}`;
+          window.dispatchEvent(new CustomEvent('comments:reload', { detail: { buildId: `tip:${t.id}` } }));
+        }
+
+        if (me?.user && (me.user.id === t.owner_id || me.user.isAdmin)) {
+          delBtn.hidden = false;
+          delBtn.addEventListener('click', async () => {
+            if (!confirm('Bạn chắc chắn muốn xóa tip này?')) return;
+            delBtn.disabled = true;
+            const dRes = await fetch(`/api/tips?id=${encodeURIComponent(t.id)}`, { method: 'DELETE' });
+            if (dRes.ok) window.location.href = '/tips';
+            else delBtn.disabled = false;
+          });
+        }
+
+        loadingEl.hidden = true;
+        contentEl.hidden = false;
+      } catch {
+        loadingEl.textContent = 'Lỗi khi tải dữ liệu tip.';
+      }
+    })();
+  })();
+</script>
+
+<style is:global>
+  .tv-wrap { max-width: 820px; }
+  .tv-back { display: inline-block; margin-bottom: var(--space-4); color: var(--text-muted); font-size: var(--text-sm); text-decoration: none; }
+  .tv-back:hover { color: var(--text-primary); }
+  .tv-loading { padding: var(--space-7); text-align: center; color: var(--text-muted); }
+  .tv-header { margin-bottom: var(--space-5); }
+  .tv-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .tv-badge {
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: var(--text-xs);
+    font-weight: 600;
+  }
+  .tv-date { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+  .tv-title { margin: 0 0 12px; font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.2; color: var(--text-primary); }
+  .tv-author-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tv-author { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); color: var(--text-secondary); }
+  .tv-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+  .tv-del {
+    appearance: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    background-color: rgba(248, 113, 113, 0.08);
+    color: #fca5a5;
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+  .tv-del:hover { background-color: rgba(248, 113, 113, 0.16); }
+  .tv-body {
+    padding: var(--space-6);
+    color: var(--text-secondary);
+    line-height: 1.75;
+    font-size: var(--text-base);
+    margin-bottom: var(--space-6);
+  }
+  .tv-body p { margin: 0 0 1em; }
+  .tv-body p:last-child { margin-bottom: 0; }
+</style>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Thêm Tip & Trick — Hưng's Blog"
+  description="Chia sẻ mẹo chơi, kinh nghiệm thực chiến và thủ thuật Where Winds Meet với cộng đồng."
+>
+  <div class="container page-wrap tf-wrap">
+    <div class="tf-top">
+      <div>
+        <a href="/tips" class="tf-back">← Quay lại Tips &amp; Tricks</a>
+        <h1 class="tf-title">Thêm Tip &amp; Trick Mới</h1>
+        <p class="tf-sub">Chia sẻ mẹo hay, combo, cách farm hoặc tối ưu game để mọi người cùng tham khảo.</p>
+      </div>
+      <div id="auth-box" class="tf-auth"></div>
+    </div>
+
+    <div id="login-gate" class="surface tf-gate" hidden>
+      <p>Bạn cần đăng nhập bằng tài khoản Discord để đăng Tip &amp; Trick lên web.</p>
+      <a href="/api/auth/discord?returnTo=/tips/new" class="btn-primary">Đăng nhập bằng Discord</a>
+    </div>
+
+    <form id="tip-form" class="tf-form" hidden>
+      <section class="surface tf-sec">
+        <div class="tf-grid">
+          <div class="tf-field">
+            <label for="t-title">Tiêu đề *</label>
+            <input id="t-title" required maxlength="140" placeholder="VD: Mẹo ngắt hoạt ảnh Q Thương nhanh hơn 20%" />
+          </div>
+          <div class="tf-field">
+            <label for="t-category">Chủ đề</label>
+            <select id="t-category">
+              <option value="Chiến đấu">Chiến đấu</option>
+              <option value="Build & Chỉ số">Build &amp; Chỉ số</option>
+              <option value="Khám phá & Farm">Khám phá &amp; Farm</option>
+              <option value="Cài đặt / Tối ưu">Cài đặt / Tối ưu</option>
+              <option value="Mẹo chung" selected>Mẹo chung</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tf-field">
+          <label for="t-summary">Tóm tắt ngắn (tùy chọn)</label>
+          <input id="t-summary" maxlength="300" placeholder="Nếu để trống sẽ tự lấy 160 ký tự đầu của nội dung" />
+        </div>
+
+        <div class="tf-field">
+          <label for="t-body">Nội dung chi tiết *</label>
+          <textarea id="t-body" required rows="9" maxlength="15000" placeholder="Viết hướng dẫn chi tiết từng bước, lưu ý khi áp dụng..."></textarea>
+        </div>
+      </section>
+
+      <div class="tf-submit">
+        <span id="tf-error" class="tf-err"></span>
+        <button type="submit" id="tf-submit-btn" class="btn-primary">Đăng Tip &amp; Trick</button>
+      </div>
+    </form>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const authBox = document.getElementById('auth-box');
+    const gate = document.getElementById('login-gate');
+    const form = document.getElementById('tip-form');
+    const errEl = document.getElementById('tf-error');
+    const submitBtn = document.getElementById('tf-submit-btn');
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    (async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (data?.user) {
+          authBox.innerHTML = `<span class="tf-user">${esc(data.user.globalName || data.user.username)}</span>`;
+          form.hidden = false;
+        } else {
+          gate.hidden = false;
+        }
+      } catch {
+        gate.hidden = false;
+      }
+    })();
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Đang đăng...';
+      try {
+        const res = await fetch('/api/tips', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: document.getElementById('t-title').value.trim(),
+            category: document.getElementById('t-category').value,
+            summary: document.getElementById('t-summary').value.trim(),
+            body: document.getElementById('t-body').value.trim(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Không thể đăng tip.');
+        window.location.href = `/tips/view?id=${encodeURIComponent(data.slug || data.id)}`;
+      } catch (err) {
+        errEl.textContent = err instanceof Error ? err.message : 'Lỗi không xác định.';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Đăng Tip & Trick';
+      }
+    });
+  })();
+</script>
+
+<style is:global>
+  .tf-wrap { max-width: 820px; }
+  .tf-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-5);
+  }
+  .tf-back { color: var(--text-muted); font-size: var(--text-sm); text-decoration: none; }
+  .tf-back:hover { color: var(--text-primary); }
+  .tf-title { margin: 8px 0 4px; font-family: var(--font-display); font-size: var(--text-2xl); }
+  .tf-sub { margin: 0; color: var(--text-secondary); }
+  .tf-user { font-size: var(--text-sm); color: var(--text-primary); font-weight: 500; }
+  .tf-gate { padding: var(--space-6); text-align: center; display: flex; flex-direction: column; gap: var(--space-4); align-items: center; }
+  .tf-form { display: flex; flex-direction: column; gap: var(--space-4); }
+  .tf-sec { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
+  .tf-grid { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-4); }
+  .tf-field { display: flex; flex-direction: column; gap: 6px; }
+  .tf-field label { font-size: var(--text-xs); color: var(--text-muted); }
+  .tf-field input,
+  .tf-field select,
+  .tf-field textarea {
+    padding: 9px 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-deepest);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    font-family: inherit;
+    color-scheme: dark;
+  }
+  :root[data-theme='light'] .tf-field select { color-scheme: light; }
+  .tf-field select option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+  }
+  .tf-submit { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+  .tf-err { color: #f87171; font-size: var(--text-sm); }
+  @media (max-width: 680px) {
+    .tf-grid { grid-template-columns: 1fr; }
+  }
+</style>
