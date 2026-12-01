@@ -95,6 +95,21 @@ Theo cơ chế tính sát thương của *Where Winds Meet* và thực nghiệm 
 
 ![Bảng phân bổ dòng trang bị & Tâm pháp Phá Trúc - Draught (By xKale)](/images/wwm/pha-truc/bang-dong-xkale.jpg)
 
+### Biến Thể Build Max Phys (Đại Ngoại Lưu — By xKale)
+
+Nếu bạn đã có sẵn đồ **Max Phys / Kình** (hoặc chưa roll được bộ Min Phys chuẩn), có thể build theo hướng **Max Phys** với công thức phân bổ dưới đây:
+
+- **Ngưỡng bắt buộc (ưu tiên hơn mọi dòng sát thương):** Chính xác vàng (**Precision**) `99+`, Chí mạng vàng (**Crit**) `78+`.
+- **Tâm pháp ô thứ 4:** Chọn **Breaking Point** hoặc **Mistwing**.
+- **Công thức phân bổ dòng:** **`12 Max Phys` + `8 Power (Kình)` + `6 Dòng Hiếm (GodStats)` + `8 Crit` + `3 Agility (Mẫn)` + `3 Precision` + Cung Precision** *(rút xuống **`2 Precision`** nếu dùng Breaking Point)*.
+- **Thứ tự ưu tiên dòng:**
+  - **T0:** Tăng ST Quyền Pháp (`Art of Fist`), Sát thương Thủ lĩnh (`Dmg Vs Boss`), Tăng toàn bộ võ học (`All Martial Boost`).
+  - **T1:** Tăng ST Song Đao (`Art of Twinblade`), Ngoại công tối đa (`Max Phy`), Kình (`Power`), Mẫn (`Agility` — bắt buộc có **3 dòng**).
+  - **T2:** Ngoại công tối thiểu (`Min Phy`), Phá Trúc tối đa (`Max Bamboo / Max Formless`).
+  - **T3:** Thế (`Momentum`), Thuộc tính khác tối thiểu (`Min Other Attribute`).
+
+![Bảng phân bổ dòng trang bị Build Max Phys Phá Trúc - Draught (By xKale)](/images/wwm/pha-truc/bang-dong-xkale-max-phys.jpg)
+
 ## 5. Vòng Lặp Kỹ Năng & Cơ Chế Nâng Cao
 
 ### 5.1. Cơ Chế "Uống Nhanh" (`Fast Drink` — Phím `R`)
