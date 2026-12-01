@@ -93,6 +93,8 @@ Theo cơ chế tính sát thương của *Where Winds Meet* và thực nghiệm 
 - **Dòng dư còn lại:** Lấy *Thuộc tính Phá Trúc tối thiểu (`Min Bamboocut`)* hoặc *Thuộc tính tối đa*.
 - **Tuyệt đối loại bỏ:** Kình (`Power`), Tỷ lệ hiểu ý (`Affinity`), Tấn công Ngoại công tối đa (`Max Phys`).
 
+![Bảng phân bổ dòng trang bị & Tâm pháp Phá Trúc - Draught (By xKale)](/images/wwm/pha-truc/bang-dong-xkale.jpg)
+
 ## 5. Vòng Lặp Kỹ Năng & Cơ Chế Nâng Cao
 
 ### 5.1. Cơ Chế "Uống Nhanh" (`Fast Drink` — Phím `R`)
