@@ -1,0 +1,435 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDateVi } from '@/lib/posts';
+
+const entries = (await getCollection('community-builds', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const allWeapons = Array.from(
+  new Set(entries.flatMap((e) => e.data.weapons.map((w) => w.name)))
+).sort((a, b) => a.localeCompare(b));
+
+const allRoles = Array.from(new Set(entries.flatMap((e) => e.data.roles))).sort((a, b) =>
+  a.localeCompare(b)
+);
+
+const allDifficulties = Array.from(
+  new Set(entries.map((e) => e.data.difficulty).filter(Boolean))
+).sort((a, b) => a.localeCompare(b));
+---
+
+<BaseLayout
+  title="Thư viện Community Builds — Where Winds Meet"
+  description="Tổng hợp 79 bộ build Where Winds Meet từ cộng đồng kèm Vũ khí, Bộ trang bị, 4 Tâm Pháp (Inner Ways) và 8 Kỳ Thuật (Mystic Arts)."
+>
+  <div class="container page-wrap">
+    <header class="cb-header">
+      <div class="cb-head-top">
+        <div>
+          <span class="cat-tag">
+            <span class="cat-dot cat-dot--builds" aria-hidden="true"></span>
+            <span>Where Winds Meet · Community Builds</span>
+          </span>
+          <h1 class="cb-title">Thư viện Community Builds</h1>
+          <p class="cb-desc">
+            Tổng hợp {entries.length} bộ build với đầy đủ Vũ khí, Chỉ số ưu tiên, Set đồ, 4 Tâm Pháp (Inner Ways) và 8 Kỳ Thuật (Mystic Arts) — mỗi build là một trang riêng để dễ bổ sung hướng dẫn chi tiết.
+          </p>
+        </div>
+
+        <div class="cb-actions">
+          <a href="/builds" class="btn-secondary">← Giáo án của Hưng</a>
+          <a href="/builds/calculator" class="btn-secondary">Máy tính sát thương</a>
+        </div>
+      </div>
+
+      <div class="cb-controls">
+        <input
+          type="search"
+          id="cb-search"
+          class="cb-input"
+          placeholder="Tìm tên build, tác giả, vũ khí, set đồ..."
+          aria-label="Tìm build"
+        />
+
+        <select id="cb-weapon" class="cb-select" aria-label="Lọc theo vũ khí">
+          <option value="">Tất cả vũ khí</option>
+          {allWeapons.map((w) => <option value={w.toLowerCase()}>{w}</option>)}
+        </select>
+
+        <select id="cb-role" class="cb-select" aria-label="Lọc theo vai trò">
+          <option value="">Tất cả vai trò</option>
+          {allRoles.map((r) => <option value={r.toLowerCase()}>{r}</option>)}
+        </select>
+
+        <select id="cb-diff" class="cb-select" aria-label="Lọc theo độ khó">
+          <option value="">Mọi độ khó</option>
+          {allDifficulties.map((d) => <option value={d.toLowerCase()}>{d}</option>)}
+        </select>
+
+        <select id="cb-sort" class="cb-select" aria-label="Sắp xếp">
+          <option value="latest">Mới cập nhật</option>
+          <option value="views">Lượt xem nhiều nhất</option>
+          <option value="rating">Đánh giá cao nhất</option>
+        </select>
+
+        <span class="cb-count num" id="cb-count">{entries.length} build</span>
+      </div>
+    </header>
+
+    <div class="cb-grid" id="cb-grid">
+      {
+        entries.map((entry) => {
+          const d = entry.data;
+          const weaponNames = d.weapons.map((w) => w.name.toLowerCase()).join('|');
+          const roleNames = d.roles.map((r) => r.toLowerCase()).join('|');
+          const searchBlob = [
+            d.title,
+            d.author,
+            d.summary,
+            d.weaponSet?.name ?? '',
+            d.armorSet?.name ?? '',
+            ...d.weapons.map((w) => w.name),
+            ...d.roles,
+            ...d.bestFor,
+          ]
+            .join(' ')
+            .toLowerCase();
+
+          return (
+            <a
+              href={`/builds/community/${entry.slug}`}
+              class="cb-card surface"
+              data-search={searchBlob}
+              data-weapons={weaponNames}
+              data-roles={roleNames}
+              data-diff={d.difficulty.toLowerCase()}
+              data-date={d.date.getTime()}
+              data-views={d.views}
+              data-rating={d.rating}
+            >
+              <div class="cb-card-top">
+                <span class="cb-author">by {d.author}</span>
+                <span class="cb-metrics num">
+                  {d.rating > 0 ? `★${d.rating.toFixed(1)}` : '—'} · {d.views} lượt xem
+                </span>
+              </div>
+
+              <h2 class="cb-card-title">{d.title}</h2>
+
+              {d.weapons.length > 0 && (
+                <div class="cb-weapons">
+                  {d.weapons.map((w) => (
+                    <span class="cb-weapon-pill">
+                      {w.icon && <img src={w.icon} alt="" width="20" height="20" loading="lazy" />}
+                      <span>{w.name}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {(d.weaponSet || d.armorSet) && (
+                <div class="cb-sets">
+                  {d.weaponSet && (
+                    <span class="cb-set-pill">
+                      {d.weaponSet.icon && (
+                        <img src={d.weaponSet.icon} alt="" width="18" height="18" loading="lazy" />
+                      )}
+                      <span>{d.weaponSet.name}</span>
+                    </span>
+                  )}
+                  {d.armorSet && (
+                    <span class="cb-set-pill">
+                      {d.armorSet.icon && (
+                        <img src={d.armorSet.icon} alt="" width="18" height="18" loading="lazy" />
+                      )}
+                      <span>{d.armorSet.name}</span>
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {(d.innerWays.length > 0 || d.mysticArts.length > 0) && (
+                <div class="cb-icons-row" aria-label="Tâm pháp và Kỳ thuật">
+                  {d.innerWays.slice(0, 4).map((ia) => (
+                    <span class="cb-mini-icon" title={`Inner Way: ${ia.name}`}>
+                      {ia.icon && <img src={ia.icon} alt={ia.name} width="24" height="24" loading="lazy" />}
+                    </span>
+                  ))}
+                  {d.mysticArts.slice(0, 4).map((ma) => (
+                    <span class="cb-mini-icon cb-mini-icon--mystic" title={`Mystic Art: ${ma.name}`}>
+                      {ma.icon && <img src={ma.icon} alt={ma.name} width="24" height="24" loading="lazy" />}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div class="cb-card-foot">
+                <div class="cb-tags">
+                  {d.difficulty && <span class="cb-tag">{d.difficulty}</span>}
+                  {d.roles.slice(0, 2).map((r) => (
+                    <span class="cb-tag">{r}</span>
+                  ))}
+                  {d.bestFor.slice(0, 1).map((b) => (
+                    <span class="cb-tag">{b}</span>
+                  ))}
+                </div>
+                <span class="cb-date num">{formatDateVi(d.date)}</span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const grid = document.getElementById('cb-grid');
+    const searchEl = document.getElementById('cb-search');
+    const weaponEl = document.getElementById('cb-weapon');
+    const roleEl = document.getElementById('cb-role');
+    const diffEl = document.getElementById('cb-diff');
+    const sortEl = document.getElementById('cb-sort');
+    const countEl = document.getElementById('cb-count');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.cb-card'));
+
+    function applyFilterAndSort() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const w = (weaponEl?.value || '').toLowerCase();
+      const r = (roleEl?.value || '').toLowerCase();
+      const d = (diffEl?.value || '').toLowerCase();
+      const sort = sortEl?.value || 'latest';
+
+      const sorted = [...cards].sort((a, b) => {
+        if (sort === 'views') {
+          return Number(b.dataset.views || 0) - Number(a.dataset.views || 0);
+        }
+        if (sort === 'rating') {
+          const diffR = Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0);
+          return diffR !== 0 ? diffR : Number(b.dataset.views || 0) - Number(a.dataset.views || 0);
+        }
+        return Number(b.dataset.date || 0) - Number(a.dataset.date || 0);
+      });
+
+      let visible = 0;
+      for (const card of sorted) {
+        grid.appendChild(card);
+        const matchQ = !q || (card.dataset.search || '').includes(q);
+        const matchW = !w || (card.dataset.weapons || '').split('|').includes(w);
+        const matchR = !r || (card.dataset.roles || '').split('|').includes(r);
+        const matchD = !d || (card.dataset.diff || '') === d;
+        const ok = matchQ && matchW && matchR && matchD;
+        card.style.display = ok ? '' : 'none';
+        if (ok) visible++;
+      }
+      if (countEl) countEl.textContent = `${visible} build`;
+    }
+
+    [searchEl, weaponEl, roleEl, diffEl, sortEl].forEach((el) => {
+      el?.addEventListener('input', applyFilterAndSort);
+      el?.addEventListener('change', applyFilterAndSort);
+    });
+  })();
+</script>
+
+<style>
+  .cb-header {
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cb-head-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .cb-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  .cb-title {
+    margin: var(--space-2) 0;
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .cb-desc {
+    margin: 0;
+    color: var(--text-secondary);
+    max-width: 68ch;
+  }
+
+  .cb-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-top: var(--space-5);
+  }
+
+  .cb-input,
+  .cb-select {
+    height: 36px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+  }
+
+  .cb-input {
+    min-width: 240px;
+    flex: 1 1 240px;
+  }
+
+  .cb-count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .cb-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
+
+  .cb-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .cb-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .cb-card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  .cb-weapons,
+  .cb-sets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cb-weapon-pill,
+  .cb-set-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-subtle, rgba(255, 255, 255, 0.03));
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .cb-icons-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .cb-mini-icon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-subtle, rgba(255, 255, 255, 0.03));
+    overflow: hidden;
+  }
+
+  .cb-mini-icon img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .cb-card-foot {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .cb-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .cb-tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .cb-date {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1020px) {
+    .cb-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .cb-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

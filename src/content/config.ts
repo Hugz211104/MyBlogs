@@ -52,8 +52,70 @@ const toolsCollection = defineCollection({
   }),
 });
 
+const communityBuildsCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string().min(1),
+    date: z.coerce.date(),
+    author: z.string().min(1),
+    rating: z.number().optional().default(0),
+    ratingCount: z.number().optional().default(0),
+    views: z.number().optional().default(0),
+    isPremium: z.boolean().optional().default(false),
+    difficulty: z.string().optional().default(''),
+    roles: z.array(z.string()).optional().default([]),
+    bestFor: z.array(z.string()).optional().default([]),
+    weapons: z
+      .array(
+        z.object({
+          name: z.string(),
+          icon: z.string().optional().default(''),
+        })
+      )
+      .optional()
+      .default([]),
+    weaponSet: z
+      .object({
+        name: z.string(),
+        icon: z.string().optional().default(''),
+      })
+      .optional(),
+    armorSet: z
+      .object({
+        name: z.string(),
+        icon: z.string().optional().default(''),
+      })
+      .optional(),
+    priorityStats: z.array(z.string()).optional().default([]),
+    innerWays: z
+      .array(
+        z.object({
+          name: z.string(),
+          icon: z.string().optional().default(''),
+          description: z.string().optional().default(''),
+        })
+      )
+      .optional()
+      .default([]),
+    mysticArts: z
+      .array(
+        z.object({
+          name: z.string(),
+          icon: z.string().optional().default(''),
+          description: z.string().optional().default(''),
+        })
+      )
+      .optional()
+      .default([]),
+    summary: z.string().optional().default(''),
+    sourceUrl: z.string().url().optional(),
+    draft: z.boolean().optional().default(false),
+  }),
+});
+
 export const collections = {
   tips: tipsCollection,
   builds: buildsCollection,
+  'community-builds': communityBuildsCollection,
   tools: toolsCollection,
 };

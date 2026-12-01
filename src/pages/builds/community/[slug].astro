@@ -1,0 +1,316 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { estimateReadingMinutes } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('community-builds', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'community-builds'>;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await entry.render();
+const d = entry.data;
+const roleLabel = d.roles.length > 0 ? d.roles.join(' / ') : d.difficulty || 'Community Build';
+const tags = [
+  'Where Winds Meet',
+  ...d.weapons.map((w) => w.name),
+  ...d.roles,
+  ...d.bestFor,
+].slice(0, 8);
+---
+
+<ArticleLayout
+  title={d.title}
+  description={d.summary || `${d.title} — ${d.weapons.map((w) => w.name).join(' + ')} (by ${d.author})`}
+  date={d.date}
+  category="builds"
+  categoryLabel="Community Build"
+  backHref="/builds/community"
+  backLabel="Thư viện Community Builds"
+  headings={headings}
+  tags={tags}
+  metaBadges={[
+    { label: 'Tác giả', value: d.author },
+    { label: 'Vai trò', value: roleLabel },
+  ]}
+  readingMinutes={estimateReadingMinutes(entry.body)}
+>
+  <section class="loadout-box" aria-label="Cấu hình bộ build">
+    <div class="loadout-meta">
+      {d.difficulty && <span class="lo-pill">Độ khó: {d.difficulty}</span>}
+      {d.rating > 0 && <span class="lo-pill num">Đánh giá: ★{d.rating.toFixed(1)} ({d.ratingCount})</span>}
+      <span class="lo-pill num">{d.views} lượt xem</span>
+      {
+        d.sourceUrl && (
+          <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" class="lo-source">
+            Xem bản gốc ↗
+          </a>
+        )
+      }
+    </div>
+
+    <div class="loadout-grid">
+      <div class="lo-panel">
+        <h2 class="lo-heading">Vũ khí (Weapons)</h2>
+        {
+          d.weapons.length > 0 ? (
+            <div class="lo-items">
+              {d.weapons.map((w, idx) => (
+                <div class="lo-item">
+                  {w.icon && <img src={w.icon} alt={w.name} width="40" height="40" class="lo-icon" />}
+                  <div>
+                    <div class="lo-sub">{idx === 0 ? 'Vũ khí chính' : 'Vũ khí phụ'}</div>
+                    <div class="lo-name">{w.name}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p class="lo-empty">Chưa gắn vũ khí.</p>
+          )
+        }
+      </div>
+
+      <div class="lo-panel">
+        <h2 class="lo-heading">Bộ trang bị (Gear Sets)</h2>
+        <div class="lo-items">
+          {
+            d.weaponSet ? (
+              <div class="lo-item">
+                {d.weaponSet.icon && (
+                  <img src={d.weaponSet.icon} alt={d.weaponSet.name} width="40" height="40" class="lo-icon" />
+                )}
+                <div>
+                  <div class="lo-sub">Weapon Set</div>
+                  <div class="lo-name">{d.weaponSet.name}</div>
+                </div>
+              </div>
+            ) : (
+              <p class="lo-empty">Chưa chọn Weapon Set.</p>
+            )
+          }
+          {
+            d.armorSet ? (
+              <div class="lo-item">
+                {d.armorSet.icon && (
+                  <img src={d.armorSet.icon} alt={d.armorSet.name} width="40" height="40" class="lo-icon" />
+                )}
+                <div>
+                  <div class="lo-sub">Armor Set</div>
+                  <div class="lo-name">{d.armorSet.name}</div>
+                </div>
+              </div>
+            ) : (
+              <p class="lo-empty">Chưa chọn Armor Set.</p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    {
+      d.priorityStats.length > 0 && (
+        <div class="lo-panel">
+          <h2 class="lo-heading">Chỉ số ưu tiên (Priority Stats)</h2>
+          <div class="lo-stats">
+            {d.priorityStats.map((st, idx) => (
+              <span class="lo-stat-chip">
+                <span class="num">{idx + 1}.</span> {st}
+              </span>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      d.innerWays.length > 0 && (
+        <div class="lo-panel">
+          <h2 class="lo-heading">Tâm Pháp — Inner Ways ({d.innerWays.length})</h2>
+          <div class="lo-cards">
+            {d.innerWays.map((ia) => (
+              <div class="lo-card">
+                <div class="lo-card-head">
+                  {ia.icon && <img src={ia.icon} alt={ia.name} width="40" height="40" class="lo-icon" />}
+                  <strong class="lo-name">{ia.name}</strong>
+                </div>
+                {ia.description && <p class="lo-desc">{ia.description}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    {
+      d.mysticArts.length > 0 && (
+        <div class="lo-panel">
+          <h2 class="lo-heading">Kỳ Thuật — Mystic Arts ({d.mysticArts.length})</h2>
+          <div class="lo-cards">
+            {d.mysticArts.map((ma) => (
+              <div class="lo-card">
+                <div class="lo-card-head">
+                  {ma.icon && <img src={ma.icon} alt={ma.name} width="40" height="40" class="lo-icon" />}
+                  <strong class="lo-name">{ma.name}</strong>
+                </div>
+                {ma.description && <p class="lo-desc">{ma.description}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </section>
+
+  <Content />
+</ArticleLayout>
+
+<style>
+  .loadout-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .loadout-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .lo-pill {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .lo-source {
+    margin-left: auto;
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .loadout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .lo-panel {
+    padding: var(--space-4);
+    border-radius: var(--radius-card, 12px);
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+  }
+
+  .lo-heading {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .lo-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .lo-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .lo-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 3px;
+    background-color: var(--bg-subtle, rgba(255, 255, 255, 0.03));
+    flex-shrink: 0;
+  }
+
+  .lo-sub {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .lo-name {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .lo-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .lo-stat-chip {
+    padding: 4px 10px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .lo-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .lo-card {
+    padding: var(--space-3);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-subtle, rgba(255, 255, 255, 0.02));
+  }
+
+  .lo-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .lo-desc {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .lo-empty {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 760px) {
+    .loadout-grid,
+    .lo-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
