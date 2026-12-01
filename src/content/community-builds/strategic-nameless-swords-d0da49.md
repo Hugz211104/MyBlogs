@@ -6,55 +6,30 @@ rating: 5
 ratingCount: 2
 views: 532
 isPremium: false
-difficulty: "Advanced"
-roles: ["Melee DPS"]
-bestFor: ["PvE","Group PvE","Solo PvE"]
-weapons: [{"name":"Strategic Sword","icon":"/images/wwm/companion/weapon-image/strategic-sword-3.png"},{"name":"Nameless Sword","icon":"/images/wwm/companion/weapon-image/nameless-sword-3.png"}]
-weaponSet: {"name":"Hawkwing Set","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
-armorSet: {"name":"Eaglerise Set","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
-priorityStats: ["Affinity %","Power","Precision %"]
-innerWays: [{"name":"Morale Chant","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Attacking or healing has a chance to grant Yi River, increasing Physical Penetration and damage/healing for 12 seconds, stacking up to 5 times (checked at most once every 2 seconds)."},{"name":"Sword Morph","icon":"/images/wwm/companion/internal-arts/sword-morph.png","description":"When Nameless Sword's Charged Skill Vagrant Sword is charged while a Qi shield is active, it unleashes extra sword-energy attacks at the second charge stage. Charging beyond the second stage no longer consumes Endurance; unleashing consumes extra Endurance to increase damage."},{"name":"Sword Horizon","icon":"/images/wwm/companion/internal-arts/sword-horizon.png","description":"After casting Strategic Sword's Martial Art, Special, or Charged Skill, press the skill button at the perfect ending timing to cast Crisscrossing Swords. If the target has 5 Bleed stacks, consume them for a large Bleed burst."},{"name":"Fivefold Bleed","icon":"/images/wwm/companion/internal-arts/fivefold-bleed.png","description":"Dealing damage has a 10% chance to apply Weeping Blood. At 5 stacks, Weeping Blood is consumed for a piercing burst."}]
-mysticArts: [{"name":"Dragon's Breath","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Drink to enter Intoxicated, then breathe fire over 2 hits plus Ignition. Grants damage reduction and Fortitude."},{"name":"Talon Strike","icon":"/images/wwm/companion/mystic-arts/talon-strike.png","description":"Swipe the target to break their defense, then follow up with 3 hits."},{"name":"Drunken Poet","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Drink to enter Intoxicated. Cast repeatedly for up to 5 strikes, each consuming Vitality and inflicting Drunken Haze."},{"name":"Serene Breeze","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Channel Qi to recover quickly when hit. Can be used while under attack or control. Enemies hit have reduced Endurance recovery and take damage over time."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Leaping Toad","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Flip back to knock enemies, then lunge, deal damage, and retreat. Recast to apply Toad Venom; the third cast becomes Golden Toad Crash."},{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Blinding Mist","icon":"/images/wwm/companion/mystic-arts/blinding-mist.png","description":"Release poisonous mist to block enemy vision and deal damage, leaving them unable to fight for 5s. Touch of Death can subdue the target. Ineffective against mighty enemies."}]
-summary: "Just a build for a WEIRD FRIEND"
+difficulty: "Nâng cao"
+roles: ["DPS Cận Chiến"]
+bestFor: ["PvE","PvE Tổ Đội","PvE Đơn"]
+weapons: [{"name":"Chiến Lược Kiếm","icon":"/images/wwm/companion/weapon-image/strategic-sword-3.png"},{"name":"Vô Danh Kiếm","icon":"/images/wwm/companion/weapon-image/nameless-sword-3.png"}]
+weaponSet: {"name":"Bộ Ưng Dương (Hawkwing)","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
+armorSet: {"name":"Bộ Ưng Khởi (Eaglerise)","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
+priorityStats: ["Tỷ Lệ Hội Ý %","Kình (Power)","Tỷ Lệ Chính Xác %"]
+innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Biến Hình Kiếm (Sword Morph)","icon":"/images/wwm/companion/internal-arts/sword-morph.png","description":"Khi tụ lực Vô Danh Kiếm lúc đang có Khiên Chân Khí, phóng thêm nhiều đợt kiếm khí ở giai đoạn gồng 2. Giữ gồng sau giai đoạn 2 không tốn Thể lực; xả chiêu tiêu hao thêm Thể lực để tăng sát thương."},{"name":"Kiếm Ảnh Giao Thoa (Sword Horizon)","icon":"/images/wwm/companion/internal-arts/sword-horizon.png","description":"Sau khi dùng Võ Học, Đặc Biệt hoặc Tụ Lực của Chiến Lược Kiếm, bấm đúng nhịp kết thúc để tung Giao Thoa Kiếm. Nếu mục tiêu có 5 tầng Chảy Máu, tiêu thụ để nổ sát thương lớn."},{"name":"Ngũ Trọng Chảy Máu (Fivefold Bleed)","icon":"/images/wwm/companion/internal-arts/fivefold-bleed.png","description":"Gây sát thương có 10% tỷ lệ gắn Khấp Huyết. Đủ 5 tầng sẽ kích nổ gây sát thương xuyên giáp."}]
+mysticArts: [{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."},{"name":"Ưng Trảo Kích (Talon Strike)","icon":"/images/wwm/companion/mystic-arts/talon-strike.png","description":"Quét đòn phá thế thủ của mục tiêu rồi tung liên hoàn 3 nhát."},{"name":"Túy Quyền (Drunken Poet)","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Uống rượu vào trạng thái Say, thi triển liên tiếp tối đa 5 đòn tiêu hao Sinh Khí và gắn hiệu ứng Túy Vụ."},{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Kim Thiềm (Leaping Toad)","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Lộn ngược đẩy lùi địch rồi lao tới gây sát thương. Tái kích hoạt gắn Độc Thiềm; lần 3 tung Kim Thiềm Trụy."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Mê Hồn Vụ (Blinding Mist)","icon":"/images/wwm/companion/mystic-arts/blinding-mist.png","description":"Phun sương độc làm mù tầm nhìn và gây sát thương khiến địch không thể chiến đấu trong 5 giây (có thể dùng Ám Sát). Không tác dụng với cường địch."}]
+summary: "Build kết hợp Chiến Lược Kiếm & Vô Danh Kiếm."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/6964f13fda82d570d5d0da49"
 ---
 
 ## Ghi chú từ tác giả
 
-Weapons and armor:
+**Vũ khí & Trang bị:**
+Dùng Bộ Ưng Dương (ăn buff Ngoại Công khi kích Hội Ý từ Chảy Máu) và Bộ Ưng Khởi (giảm sát thương nhận vào nhờ DoT Chảy Máu duy trì liên tục).
 
-Slight problem is that you won't get Bellstrike: Splendor martial arts tips from collecting Hawking boxes for loot. So we will use the Fishes to buy Martial Arts Tip boxes to get the splendor tips for the nameless sword.
+**Tâm Pháp:**
+- **Dịch Thủy Ca**, **Kiếm Ảnh Giao Thoa**, **Biến Hình Kiếm**, **Ngũ Trọng Chảy Máu**.
+- Có thể thay thế bằng **Ngưng Thần Chương**, **Chấn Phấn Chiến Ý (T6)**, **Thích Ứng Cương**, **Uy Mãnh Ca**, hoặc **Liêu Nguyên Tinh Hỏa**. Khuyên chỉ tập trung nâng tối đa 6 Tâm Pháp lên T6.
 
-We're going with the Hawking Set mainly because of the Physical Attack buff which u can get from hitting Affinity attacks on targets (Orange color damage), can proc from damage over time effects from stuff like Strategic sword bleed effects and the inner way Fivefold Blee. Eaglerise for the armor set because we'll have damage over time effects from Strategic sword and Fivefold Bleed so we'll always have reduced damage taken.
-
-Inner Ways:
-
-Morale Chant - Overall one of the best inner ways for all builds.
-
-Sword Horizon - because of your weapon. To give it it's full moveset and additional bleed effects
-
-Sword Morph - because of your weapon. To give nameless sword the strong energy attacks from holding charge attack after getting a Qi shield or meeting other requirements.
-
-Fivefold Bleed - for the bleed effects and overall damage.
-
-OTHER Inner ways to invest to if you want to switch it up:
-Insightful Strike - for additional Affinity damage, healing etc, works with your weapon/armor set.
-
-Invigorated Warrior - one of the best Epic quality inner ways specifically at Tier 6.
-
-Adaptive Steel - Additional chances of applying bleed on affinity and buffs the tab skill (weapon swap)
-
-Battle Anthem - while this is good for the nameless sword due its nature to spam the charge attack, it won't benefit the strategic sword a lot since it relies on it's other skills.
-
-Wildfire Spark - Helps manage your Endurance which is used to use your main attacks.
-
-Invest into these inner ways by dismantling unneeded inner way notes and then using the conversion. MY RECOMMENDATION is to pick 6 inner ways and invest into only 6 of them until they are Tier 6. It'll be a little tough since you need 3 golden ones.
-
-Mystic Arts:
-
-Use Fire Breath and Drunket Poet at the start of the fight to generate the burning stacks on a target and use these two to fill your rotation whenever you run out of endurance for your swords. Use Soaring Spin for high single target damage. Talon Strike for defense breaking/Qi breaking. Cloud steps for mobility.  Serene Breeze to get out of CC and PVP. Leeping toad for super armor, the knockdown effect and poison damage over time. 
-Blinding Mist for groups of enemies in like outposts to group them up and deal with them easily Or you can use the Goose mystic art for solo bosses to slow down time and have better damage windows.
+**Kỳ Thuật:** Mở đầu bằng Long Tức + Túy Quyền tích Thiêu Đốt, Toàn Phong Thương dồn đơn mục tiêu, Ưng Trảo Kích phá Chân Khí, Đạp Vân Bộ cơ động, Thanh Phong Giải Khống chống CC.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

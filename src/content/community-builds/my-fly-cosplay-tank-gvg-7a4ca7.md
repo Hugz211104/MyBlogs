@@ -6,32 +6,29 @@ rating: 5
 ratingCount: 1
 views: 464
 isPremium: false
-difficulty: "Intermediate"
-roles: ["Tank","Support","Melee DPS"]
-bestFor: ["AoE","Tank","DoT Damage","Support","Sustain"]
-weapons: [{"name":"Thundercry Blade","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Stormbreaker Spear","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
-weaponSet: {"name":"Rainwhisper Set","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
-armorSet: {"name":"Calmwaters Set","icon":"/images/wwm/companion/armor-sets/calmwaters-set.png"}
-priorityStats: ["Power","Precision %"]
-innerWays: [{"name":"Exquisite Scenery","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"After a successful Thundercry Blade defense, Defensive Riposte with Perception Skill or Heavy Attack instantly uses a third-stage Heavy Attack Charged Skill."},{"name":"Evasive Charge","icon":"/images/wwm/companion/internal-arts/evasive-charge.png","description":"After a Perfect Dodge, 50% chance to refund 100% of the Endurance consumed."},{"name":"Fury Harvest","icon":"/images/wwm/companion/internal-arts/fury-harvest.png","description":"Certain recovery actions have a 50% chance to grant 1 bonus Vitality. No bonus Vitality is granted from attacking, taking a hit, or successful deflects."},{"name":"Light Anew","icon":"/images/wwm/companion/internal-arts/light-anew.png","description":"When hitting 3 or more enemies at once, apply Candle Flicker for 3s, stacking up to 5. Each stack reduces Movement Speed and increases damage taken."}]
-mysticArts: [{"name":"Golden Body","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Gain a shield and Qi recovery. While the shield holds, grant Fortitude and 15% damage reduction."},{"name":"Ghostly Steps","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Reduces the Endurance cost of ground dodge skills by 40% and slightly increases Untargetable duration."},{"name":"Flaming Meteor","icon":"/images/wwm/companion/mystic-arts/flaming-meteor.png","description":"Charge ahead, hurl an exploding blazing spear, then crash down like a meteor. Grants damage reduction and Super Armor during the skill."},{"name":"Lion's Roar","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Slam a giant bell for damage, then unleash a deafening roar that hits many times in a large area. Grants damage reduction and Fortitude."},{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Flute of the Tides","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Offensive Area DMG skill. Unleash a starfall of notes for an area impact, then the flute follows you and releases sound-ripple sequences that strike nearby targets."},{"name":"Serene Breeze","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Channel Qi to recover quickly when hit. Can be used while under attack or control. Enemies hit have reduced Endurance recovery and take damage over time."}]
-summary: "A more general use evasion tank build. Used for disruption and debuffing, jump into enemy lines and buzz around being as annoying as possible."
+difficulty: "Trung bình"
+roles: ["Đỡ Đòn (Tank)","Hỗ Trợ / Hồi Máu","DPS Cận Chiến"]
+bestFor: ["Diện Rộng (AoE)","Chống Chịu","Sát Thương Theo Thời Gian (DoT)","Hỗ Trợ","Trụ Giao Tranh"]
+weapons: [{"name":"Lôi Minh Đao","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Thương Phá Trận","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
+weaponSet: {"name":"Bộ Vũ Ngữ (Rainwhisper)","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
+armorSet: {"name":"Bộ Bình Thủy (Calmwaters)","icon":"/images/wwm/companion/armor-sets/calmwaters-set.png"}
+priorityStats: ["Kình (Power)","Tỷ Lệ Chính Xác %"]
+innerWays: [{"name":"Cảnh Tuyệt Đẹp (Exquisite Scenery)","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"Sau khi đỡ đòn thành công bằng Lôi Minh Đao, phản công bằng Cảm Tri hoặc Trọng Kích sẽ tung ngay chiêu Tụ Lực Trọng Kích tầng 3."},{"name":"Thân Pháp Thoát Hiểm (Evasive Charge)","icon":"/images/wwm/companion/internal-arts/evasive-charge.png","description":"Sau khi Né Hoàn Hảo, có 50% tỷ lệ hoàn lại 100% Thể lực đã tiêu hao."},{"name":"Thu Hoạch Nộ Khí (Fury Harvest)","icon":"/images/wwm/companion/internal-arts/fury-harvest.png","description":"Một số hành động hồi phục có 50% tỷ lệ cộng thêm 1 Sinh Khí (Vitality). Không kích hoạt từ đánh thường, chịu đòn hay đỡ đòn."},{"name":"Tân Đăng (Light Anew)","icon":"/images/wwm/companion/internal-arts/light-anew.png","description":"Khi đánh trúng từ 3 kẻ địch trở lên cùng lúc, gắn hiệu ứng Ánh Nến trong 3 giây (tối đa 5 tầng), giảm Tốc độ di chuyển và tăng sát thương mục tiêu phải chịu."}]
+mysticArts: [{"name":"Kim Chung Tráo (Golden Body)","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Tạo lớp khiên bảo vệ và hồi Chân Khí. Khi khiên còn tồn tại, nhận Kiên Định và Giảm 15% sát thương chịu."},{"name":"Quỷ Bộ (Ghostly Steps)","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Giảm 40% Thể lực tiêu hao của kỹ năng né mặt đất và tăng nhẹ thời gian Vô Địch (Untargetable)."},{"name":"Lưu Tinh Hỏa Thương (Flaming Meteor)","icon":"/images/wwm/companion/mystic-arts/flaming-meteor.png","description":"Lao tới ném thương lửa phát nổ rồi giáng xuống như thiên thạch, nhận Giảm Sát Thương và Bá Thể trong lúc thi triển."},{"name":"Sư Tử Hống (Lion's Roar)","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Đập chuông lớn rồi phát tiếng gầm vang dội đánh nhiều nhịp diện rộng, nhận Giảm Sát Thương và Kiên Định."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Triều Tịch Tiêu Âm (Flute of the Tides)","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Kỳ thuật công diện rộng: thả mưa nốt nhạc rồi ống sáo bay theo phát sóng âm đánh liên tục các mục tiêu lân cận."},{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."}]
+summary: "Tank né tránh cơ động cao cho Bang Chiến: lao vào đội hình địch gây rối và rải hiệu ứng bất lợi liên tục."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/69d21ee7d9dd682fbc7a4ca7"
 ---
 
 ## Ghi chú từ tác giả
 
-Sub Weapons: 
-Stormbreaker Spear - General use for main tank builds
+**Vũ khí phụ:** Thương Phá Trận (dùng cho Tank chính) hoặc Đoạn Thủy Song Đao (combo hút vào bằng Mạch Đao rồi bật Tuyệt Kỹ Song Đao).
 
-Infernal Twinblades - Used for the deadly Thundercry>Infernal ult combo. Gather everyone then go ham with twinblades ult.
-
-IW explanations:
-Light Anew - Important debuff, combined with your special skill and ult will apply almost always apply max debuffs. Potentially freezing the tree carrier with luck at T3.
-Evasive Charge - Combine with ghostly steps, calmwaters gear set and a dodge heal gear attune to be the biggest pest in the match.
-Fury Harvest - Always good for mystic skills spam. This will help maintain the costly ghostly steps mystic skill.
-Exquisite Scenery - Block and punish, nobody will see it coming.
+**Giải thích Tâm Pháp:**
+- **Tân Đăng (Light Anew):** Gây tối đa tầng bất lợi diện rộng khi kết hợp Đặc Biệt & Tuyệt Kỹ.
+- **Thân Pháp Thoát Hiểm (Evasive Charge):** Phối hợp Quỷ Bộ, Bộ Bình Thủy và dòng hồi máu khi né để trụ cực lâu.
+- **Thu Hoạch Nộ Khí (Fury Harvest):** Giữ Sinh Khí dồi dào để spam Quỷ Bộ liên tục.
+- **Cảnh Tuyệt Đẹp (Exquisite Scenery):** Đỡ đòn và phản kích bất ngờ.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

@@ -6,37 +6,29 @@ rating: 5
 ratingCount: 4
 views: 986
 isPremium: false
-difficulty: "Advanced"
-roles: ["Melee DPS"]
-bestFor: ["PvE","Group PvE","Solo PvE","Burst","Bossing"]
-weapons: [{"name":"Strategic Sword","icon":"/images/wwm/companion/weapon-image/strategic-sword-3.png"},{"name":"Heavenquaker Spear","icon":"/images/wwm/companion/weapon-image/heavenquaker-spear-3.png"}]
-weaponSet: {"name":"Hawkwing Set","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
-armorSet: {"name":"Eaglerise Set","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
-priorityStats: ["Affinity %","Precision %","Power"]
-innerWays: [{"name":"Morale Chant","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Attacking or healing has a chance to grant Yi River, increasing Physical Penetration and damage/healing for 12 seconds, stacking up to 5 times (checked at most once every 2 seconds)."},{"name":"Sword Horizon","icon":"/images/wwm/companion/internal-arts/sword-horizon.png","description":"After casting Strategic Sword's Martial Art, Special, or Charged Skill, press the skill button at the perfect ending timing to cast Crisscrossing Swords. If the target has 5 Bleed stacks, consume them for a large Bleed burst."},{"name":"Insightful Strike","icon":"/images/wwm/companion/internal-arts/insightful-strike.png","description":"Dealing Affinity damage generates Focus. When Focus is full, enter Concentration for 10 seconds, increasing Affinity damage by 10% with a chance to reduce damage taken on hit."},{"name":"Wolfchaser's Art","icon":"/images/wwm/companion/internal-arts/wolfchaser-s-art.png","description":"Reduces the combo requirement for Heavenquaker Spear's Sober Sorrow from 5/10 to 4/8. Hitting a target you have Bleeding can increase the combo count based on Bleed stacks."}]
-mysticArts: [{"name":"Dragon's Breath","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Drink to enter Intoxicated, then breathe fire over 2 hits plus Ignition. Grants damage reduction and Fortitude."},{"name":"Drunken Poet","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Drink to enter Intoxicated. Cast repeatedly for up to 5 strikes, each consuming Vitality and inflicting Drunken Haze."},{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Meridian Touch","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Select acupoints for a chance at special effects. In combat, chance to immobilize and break Vital Points. Immobilize is ineffective against mighty enemies."},{"name":"Lion's Roar","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Slam a giant bell for damage, then unleash a deafening roar that hits many times in a large area. Grants damage reduction and Fortitude."},{"name":"Guardian Palm","icon":"/images/wwm/companion/mystic-arts/guardian-palm.png","description":"Smite the ground for AoE damage. From 3–5m height it upgrades to Lamp Light, a palm strike that knocks back targets in an area."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Ghostly Steps","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Reduces the Endurance cost of ground dodge skills by 40% and slightly increases Untargetable duration."}]
-summary: "Strategic Sword + Heavenquaker Spear Focus: High DPS, Bleed Stacking, and Burst Detonation"
+difficulty: "Nâng cao"
+roles: ["DPS Cận Chiến"]
+bestFor: ["PvE","PvE Tổ Đội","PvE Đơn","Dồn Sát Thương","Săn Boss"]
+weapons: [{"name":"Chiến Lược Kiếm","icon":"/images/wwm/companion/weapon-image/strategic-sword-3.png"},{"name":"Thiên Nhai Thương","icon":"/images/wwm/companion/weapon-image/heavenquaker-spear-3.png"}]
+weaponSet: {"name":"Bộ Ưng Dương (Hawkwing)","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
+armorSet: {"name":"Bộ Ưng Khởi (Eaglerise)","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
+priorityStats: ["Tỷ Lệ Hội Ý %","Tỷ Lệ Chính Xác %","Kình (Power)"]
+innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Kiếm Ảnh Giao Thoa (Sword Horizon)","icon":"/images/wwm/companion/internal-arts/sword-horizon.png","description":"Sau khi dùng Võ Học, Đặc Biệt hoặc Tụ Lực của Chiến Lược Kiếm, bấm đúng nhịp kết thúc để tung Giao Thoa Kiếm. Nếu mục tiêu có 5 tầng Chảy Máu, tiêu thụ để nổ sát thương lớn."},{"name":"Ngưng Thần Chương (Insightful Strike)","icon":"/images/wwm/companion/internal-arts/insightful-strike.png","description":"Gây sát thương Hội Ý tích lũy Tĩnh Tâm. Khi đầy sẽ vào trạng thái Tập Trung 10 giây, tăng 10% sát thương Hội Ý và có tỷ lệ giảm sát thương nhận vào."},{"name":"Thương Lang Nghiệp (Wolfchaser's Art)","icon":"/images/wwm/companion/internal-arts/wolfchaser-s-art.png","description":"Giảm yêu cầu liên kích của chiêu Uất Sầu (Thiên Nhai Thương) từ 5/10 xuống 4/8. Đánh trúng mục tiêu đang Chảy Máu giúp cộng thêm số liên kích theo tầng Chảy Máu."}]
+mysticArts: [{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."},{"name":"Túy Quyền (Drunken Poet)","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Uống rượu vào trạng thái Say, thi triển liên tiếp tối đa 5 đòn tiêu hao Sinh Khí và gắn hiệu ứng Túy Vụ."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Điểm Huyệt Thủ (Meridian Touch)","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Điểm huyệt gây hiệu ứng đặc biệt, có tỷ lệ định thân và phá Huyệt Đạo trong giao tranh (định thân không tác dụng lên cường địch)."},{"name":"Sư Tử Hống (Lion's Roar)","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Đập chuông lớn rồi phát tiếng gầm vang dội đánh nhiều nhịp diện rộng, nhận Giảm Sát Thương và Kiên Định."},{"name":"Như Lai Thần Chưởng (Guardian Palm)","icon":"/images/wwm/companion/mystic-arts/guardian-palm.png","description":"Đập mạnh xuống đất gây sát thương diện rộng. Khi ở độ cao 3–5m sẽ nâng cấp thành Đăng Quang Chưởng đẩy lùi kẻ địch trong vùng."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Quỷ Bộ (Ghostly Steps)","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Giảm 40% Thể lực tiêu hao của kỹ năng né mặt đất và tăng nhẹ thời gian Vô Địch (Untargetable)."}]
+summary: "Chiến Lược Kiếm + Thiên Nhai Thương: DPS cao, tích Chảy Máu và kích nổ Huyết Bạo."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/69809b8e54874190d86f5be0"
 ---
 
 ## Ghi chú từ tác giả
 
-Basic Combo Rotation
-
-This standard rotation focuses on setting up buffs before detonating "Blood Burst" (5 stacks of bleed):
-
-Strategic Sword Martial Arts Skill: Start here to apply the initial 5 stacks of bleed to your target.
-
-Heaven Quaker Spear Martial Arts Skill (Sober Sorrow): Activate this to gain the Raging Waves buff, which provides a 25% damage increase.
-
-Heaven Quaker Spear Charged Skill: Use this to apply 5 stacks of Soul Shaken, boosting your continuous damage and the power of your Blood Bursts.
-
-Dragon’s Breath (Mystic Skill): Activate this and cancel it quickly once the target begins burning to apply the burn status.
-
-Switch to Strategic Sword: Spam your Special Skill as much as possible while your buffs are active to trigger multiple Blood Bursts.
-
-Soaring Spin: Use this skill as your final finisher to maximize damage output.
+**Combo cơ bản kích nổ Huyết Bạo (5 tầng Chảy Máu):**
+1. Dùng Võ Học **Chiến Lược Kiếm** gắn 5 tầng Chảy Máu ban đầu.
+2. Bật Võ Học **Thiên Nhai Thương (Uất Sầu)** lấy buff Nộ Lãng tăng 25% sát thương.
+3. Dùng **Tụ Lực Thiên Nhai Thương** gắn 5 tầng Hồn Chấn.
+4. Bật **Long Tức** rồi hủy động tác ngay khi mục tiêu dính Thiêu Đốt.
+5. Đổi lại **Chiến Lược Kiếm**: spam Kỹ năng Đặc Biệt liên tục khi còn buff để kích nổ nhiều lần Huyết Bạo.
+6. Kết thúc bằng **Toàn Phong Thương** tối đa hóa sát thương.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

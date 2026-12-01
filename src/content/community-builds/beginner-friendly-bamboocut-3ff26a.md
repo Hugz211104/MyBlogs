@@ -6,34 +6,25 @@ rating: 5
 ratingCount: 2
 views: 862
 isPremium: false
-difficulty: "Intermediate"
-roles: ["Hybrid"]
-bestFor: ["DoT Damage","PvE","PvP","Co-op Bosses","Melee"]
-weapons: [{"name":"Mortal Rope Dart","icon":"/images/wwm/companion/weapon-image/mortal-rope-dart-3.png"},{"name":"Infernal Twinblades","icon":"/images/wwm/companion/weapon-image/infernal-twinblades-3.png"}]
-weaponSet: {"name":"Swallowcall Set","icon":"/images/wwm/companion/weapon-sets/swallowcall-set.png"}
-armorSet: {"name":"Calmwaters Set","icon":"/images/wwm/companion/armor-sets/calmwaters-set.png"}
-priorityStats: ["Power","Precision %","Affinity %"]
-innerWays: [{"name":"Echoes of Oblivion","icon":"/images/wwm/companion/internal-arts/echoes-of-oblivion.png","description":"Infernal Twinblades Light Attacks apply Sin, and Flamelash Light Attacks apply Karma. Attacking a target with both ignores a portion of Physical Defense and Bamboocut Resistance."},{"name":"Vendetta","icon":"/images/wwm/companion/internal-arts/vendetta.png","description":"Bladebound Thread's Vendetta Token lasts 5 seconds longer and restores 20 Tokens of Gratitude."},{"name":"Riptide Reflex","icon":"/images/wwm/companion/internal-arts/riptide-reflex.png","description":"Hitting an enemy with a listed Control Skill reduces the current Martial Art Skill cooldown by 1s. Triggers once every 10s."},{"name":"Bitter Seasons","icon":"/images/wwm/companion/internal-arts/bitter-seasons.png","description":"Dealing damage has a 10% chance to apply Poison for 5 seconds. The Poison reduces the target's Physical Defense, stacking up to 5 times."}]
-mysticArts: [{"name":"Meridian Touch","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Select acupoints for a chance at special effects. In combat, chance to immobilize and break Vital Points. Immobilize is ineffective against mighty enemies."},{"name":"Golden Body","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Gain a shield and Qi recovery. While the shield holds, grant Fortitude and 15% damage reduction."},{"name":"Guardian Palm","icon":"/images/wwm/companion/mystic-arts/guardian-palm.png","description":"Smite the ground for AoE damage. From 3–5m height it upgrades to Lamp Light, a palm strike that knocks back targets in an area."},{"name":"Yaksha Rush","icon":"/images/wwm/companion/mystic-arts/yaksha-rush.png","description":"Lunge forward to break the enemy's defense and knock them upward. Breaking defense deals a large amount of damage."},{"name":"Serene Breeze","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Channel Qi to recover quickly when hit. Can be used while under attack or control. Enemies hit have reduced Endurance recovery and take damage over time."},{"name":"Ghost Bind","icon":"/images/wwm/companion/mystic-arts/ghost-bind.png","description":"Flash before enemies, immobilizing up to 6 targets, dealing damage, and breaking Vital Points. Ineffective against powerful enemies and players."},{"name":"Celestial Seize","icon":"/images/wwm/companion/mystic-arts/celestial-seize.png","description":"Pulls distant objects out of combat. In combat, disarms an enemy and counters with their own weapon; damage scales with weapon weight."},{"name":"Honking Havoc","icon":"/images/wwm/companion/mystic-arts/honking-havoc.png","description":"Use a goose to deal damage in a wide area and inflict Breath-hold for 6s. The goose then flails and flees, dealing more damage in a small area."}]
-summary: "Fast bamboocut pair, allows to keep distance and spam the opponent with attacks."
+difficulty: "Trung bình"
+roles: ["Đa Năng (Hybrid)"]
+bestFor: ["Sát Thương Theo Thời Gian (DoT)","PvE","PvP","Boss Tổ Đội","Cận Chiến"]
+weapons: [{"name":"Tiêu Dây Phàm Trần","icon":"/images/wwm/companion/weapon-image/mortal-rope-dart-3.png"},{"name":"Đoạn Thủy Song Đao","icon":"/images/wwm/companion/weapon-image/infernal-twinblades-3.png"}]
+weaponSet: {"name":"Bộ Yến Minh (Swallowcall)","icon":"/images/wwm/companion/weapon-sets/swallowcall-set.png"}
+armorSet: {"name":"Bộ Bình Thủy (Calmwaters)","icon":"/images/wwm/companion/armor-sets/calmwaters-set.png"}
+priorityStats: ["Kình (Power)","Tỷ Lệ Chính Xác %","Tỷ Lệ Hội Ý %"]
+innerWays: [{"name":"Vong Xuyên Hồi Âm (Echoes of Oblivion)","icon":"/images/wwm/companion/internal-arts/echoes-of-oblivion.png","description":"Đánh thường Song Đao gắn Tội, đánh thường Roi Hỏa gắn Nghiệp. Đánh mục tiêu dính cả hai sẽ bỏ qua một phần Thủ Ngoại Công và Kháng Phá Trúc."},{"name":"Thù Oán (Vendetta)","icon":"/images/wwm/companion/internal-arts/vendetta.png","description":"Ấn Ký Thù Oán của Tiêu Dây kéo dài thêm 5 giây và hồi lại 20 Ấn Ân Oán."},{"name":"Phản Xạ Ngược Dòng (Riptide Reflex)","icon":"/images/wwm/companion/internal-arts/riptide-reflex.png","description":"Đánh trúng địch bằng kỹ năng Khống Chế giúp giảm 1 giây hồi chiêu Võ Học hiện tại (mỗi 10 giây tối đa 1 lần)."},{"name":"Khổ Tiết (Bitter Seasons)","icon":"/images/wwm/companion/internal-arts/bitter-seasons.png","description":"Gây sát thương có 10% tỷ lệ gắn Độc trong 5 giây, làm giảm Phòng Thủ Ngoại Công của mục tiêu, cộng dồn tối đa 5 tầng."}]
+mysticArts: [{"name":"Điểm Huyệt Thủ (Meridian Touch)","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Điểm huyệt gây hiệu ứng đặc biệt, có tỷ lệ định thân và phá Huyệt Đạo trong giao tranh (định thân không tác dụng lên cường địch)."},{"name":"Kim Chung Tráo (Golden Body)","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Tạo lớp khiên bảo vệ và hồi Chân Khí. Khi khiên còn tồn tại, nhận Kiên Định và Giảm 15% sát thương chịu."},{"name":"Như Lai Thần Chưởng (Guardian Palm)","icon":"/images/wwm/companion/mystic-arts/guardian-palm.png","description":"Đập mạnh xuống đất gây sát thương diện rộng. Khi ở độ cao 3–5m sẽ nâng cấp thành Đăng Quang Chưởng đẩy lùi kẻ địch trong vùng."},{"name":"Dạ Xoa Xung Kích (Yaksha Rush)","icon":"/images/wwm/companion/mystic-arts/yaksha-rush.png","description":"Lao thẳng phá phòng thủ kẻ địch và hất tung lên không, gây sát thương lớn khi phá khiên/đỡ."},{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."},{"name":"Quỷ Phược (Ghost Bind)","icon":"/images/wwm/companion/mystic-arts/ghost-bind.png","description":"Lướt nhanh định thân tối đa 6 mục tiêu, gây sát thương và phá Huyệt Đạo (không tác dụng lên Boss và người chơi)."},{"name":"Càn Khôn Nhiếp Vật (Celestial Seize)","icon":"/images/wwm/companion/mystic-arts/celestial-seize.png","description":"Kéo vật phẩm từ xa ngoài giao tranh; trong giao tranh tước vũ khí địch và phản công bằng chính vũ khí đó."},{"name":"Ngỗng Loạn Giang Hồ (Honking Havoc)","icon":"/images/wwm/companion/mystic-arts/honking-havoc.png","description":"Thả ngỗng gây sát thương diện rộng kèm Tắt Thở 6 giây, sau đó ngỗng chạy loạn gây thêm sát thương."}]
+summary: "Cặp Phá Trúc tốc độ cao dễ làm quen, giữ khoảng cách và spam đòn liên tục."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/6968575364dd57f9133ff26a"
 ---
 
 ## Ghi chú từ tác giả
 
-Rope dart:
-— light attacks allow to keep distance
-— spam ~ and deal additional rat damage all the time
-— Use Vendetta Inner Way for better Q damage
-— Jump+R is perfect to close the distance rapidly
-
-Twinblades: 
-— Three times Q to close the distance and spam the opponent with attacks
-— reduces Qi quite well
-— while cooling down switch to rope dart
-
-If you have Morale chant, use it instead of Bitter Seasons, but since it's beginner friendly, let's consider us not having enough Echo Jades for Morale Chant
+- **Tiêu Dây:** Đánh thường giữ khoảng cách, spam `~` gọi chuột gây thêm sát thương liên tục; dùng Tâm Pháp Thù Oán tăng sát thương Q; Nhảy + R để áp sát nhanh.
+- **Song Đao:** Bấm Q 3 lần áp sát spam đòn và phá Chân Khí, trong lúc hồi chiêu thì đổi về Tiêu Dây.
+*(Có Dịch Thủy Ca thì thay cho Khổ Tiết; nếu mới chơi chưa đủ Ngọc có thể giữ Khổ Tiết.)*
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

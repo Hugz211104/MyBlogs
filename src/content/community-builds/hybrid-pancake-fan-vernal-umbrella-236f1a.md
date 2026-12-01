@@ -6,40 +6,27 @@ rating: 5
 ratingCount: 3
 views: 800
 isPremium: true
-difficulty: "Intermediate"
-roles: ["Hybrid"]
-bestFor: ["Group PvE","Ranged","Support","Healing"]
-weapons: [{"name":"Vernal Umbrella","icon":"/images/wwm/companion/weapon-image/vernal-umbrella-3.png"},{"name":"Panacea Fan","icon":"/images/wwm/companion/weapon-image/panacea-fan-3.png"}]
-weaponSet: {"name":"Hawkwing Set","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
-armorSet: {"name":"Eaglerise Set","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
-priorityStats: ["Crit %","Power","Precision %"]
-innerWays: [{"name":"Morale Chant","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Attacking or healing has a chance to grant Yi River, increasing Physical Penetration and damage/healing for 12 seconds, stacking up to 5 times (checked at most once every 2 seconds)."},{"name":"Blossom Barrage","icon":"/images/wwm/companion/internal-arts/blossom-barrage.png","description":"Vernal Umbrella's Spring Sorrow can hold 2 stacks. Hitting a target increases damage taken from your ballistic skills for 10 seconds."},{"name":"Fivefold Bleed","icon":"/images/wwm/companion/internal-arts/fivefold-bleed.png","description":"Dealing damage has a 10% chance to apply Weeping Blood. At 5 stacks, Weeping Blood is consumed for a piercing burst."},{"name":"Breaking Point","icon":"/images/wwm/companion/internal-arts/breaking-point.png","description":"Dealing Critical Damage to an enemy under Spirit Depletion grants Collapse, increasing Physical Penetration and Critical Damage for 3 seconds, stacking up to 3 times."}]
-mysticArts: [{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Leaping Toad","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Flip back to knock enemies, then lunge, deal damage, and retreat. Recast to apply Toad Venom; the third cast becomes Golden Toad Crash."},{"name":"Drunken Poet","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Drink to enter Intoxicated. Cast repeatedly for up to 5 strikes, each consuming Vitality and inflicting Drunken Haze."},{"name":"Dragon's Breath","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Drink to enter Intoxicated, then breathe fire over 2 hits plus Ignition. Grants damage reduction and Fortitude."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Guardian Palm","icon":"/images/wwm/companion/mystic-arts/guardian-palm.png","description":"Smite the ground for AoE damage. From 3–5m height it upgrades to Lamp Light, a palm strike that knocks back targets in an area."},{"name":"Meridian Touch","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Select acupoints for a chance at special effects. In combat, chance to immobilize and break Vital Points. Immobilize is ineffective against mighty enemies."},{"name":"Free Morph","icon":"/images/wwm/companion/mystic-arts/free-morph.png","description":"Unleashes a storm of kicks. The first hit launches the target, followed by mid-air strikes, then a slam that deals AoE damage."}]
-summary: "This Build lets you deal pretty high damage while keeping your team alive with heals, including revives."
+difficulty: "Trung bình"
+roles: ["Đa Năng (Hybrid)"]
+bestFor: ["PvE Tổ Đội","Tầm Xa","Hỗ Trợ","Hồi Máu"]
+weapons: [{"name":"Xuân Tản","icon":"/images/wwm/companion/weapon-image/vernal-umbrella-3.png"},{"name":"Quạt Trị Liệu (Panacea)","icon":"/images/wwm/companion/weapon-image/panacea-fan-3.png"}]
+weaponSet: {"name":"Bộ Ưng Dương (Hawkwing)","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
+armorSet: {"name":"Bộ Ưng Khởi (Eaglerise)","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
+priorityStats: ["Tỷ Lệ Chí Mạng %","Kình (Power)","Tỷ Lệ Chính Xác %"]
+innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Hoa Vũ Liên Hoàn (Blossom Barrage)","icon":"/images/wwm/companion/internal-arts/blossom-barrage.png","description":"Chiêu Xuân Sầu của Xuân Tản tích được 2 lần dùng. Đánh trúng mục tiêu khiến chúng nhận thêm sát thương từ kỹ năng tầm xa trong 10 giây."},{"name":"Ngũ Trọng Chảy Máu (Fivefold Bleed)","icon":"/images/wwm/companion/internal-arts/fivefold-bleed.png","description":"Gây sát thương có 10% tỷ lệ gắn Khấp Huyết. Đủ 5 tầng sẽ kích nổ gây sát thương xuyên giáp."},{"name":"Phá Điểm (Breaking Point)","icon":"/images/wwm/companion/internal-arts/breaking-point.png","description":"Gây sát thương Chí Mạng lên kẻ địch đang cạn Chân Khí tạo hiệu ứng Sụp Đổ, tăng Xuyên Giáp và Sát thương Chí Mạng trong 3 giây (tối đa 3 tầng)."}]
+mysticArts: [{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Kim Thiềm (Leaping Toad)","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Lộn ngược đẩy lùi địch rồi lao tới gây sát thương. Tái kích hoạt gắn Độc Thiềm; lần 3 tung Kim Thiềm Trụy."},{"name":"Túy Quyền (Drunken Poet)","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Uống rượu vào trạng thái Say, thi triển liên tiếp tối đa 5 đòn tiêu hao Sinh Khí và gắn hiệu ứng Túy Vụ."},{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Như Lai Thần Chưởng (Guardian Palm)","icon":"/images/wwm/companion/mystic-arts/guardian-palm.png","description":"Đập mạnh xuống đất gây sát thương diện rộng. Khi ở độ cao 3–5m sẽ nâng cấp thành Đăng Quang Chưởng đẩy lùi kẻ địch trong vùng."},{"name":"Điểm Huyệt Thủ (Meridian Touch)","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Điểm huyệt gây hiệu ứng đặc biệt, có tỷ lệ định thân và phá Huyệt Đạo trong giao tranh (định thân không tác dụng lên cường địch)."},{"name":"Vô Định Cước (Free Morph)","icon":"/images/wwm/companion/mystic-arts/free-morph.png","description":"Tung bão liên hoàn cước: hất tung mục tiêu, đánh liên kích trên không rồi đập mạnh xuống gây sát thương diện rộng."}]
+summary: "Vừa gây sát thương cao vừa giữ mạng và hồi sinh đồng đội trong PvE tổ đội."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/697ff15cc7401848b5236f1a"
 ---
 
 ## Ghi chú từ tác giả
 
-The Vernal Umbrella/Panacea Fan Hybrid Build shines in PvE Group Content.
-You keep your teammates alive while being able to deal pretty high damage. 
+**Rotation cốt lõi (PvE Tổ Đội):**
+Mở bằng **Xuân Tản**: Xuân Sầu → Tụ Lực đến hết Thể Lực → Xuân Sầu → Bất Tàn Hoa → Đổi **Quạt Trị Liệu** → Hồi Máu Diện Rộng → Toàn Phong Thương → Long Tức → Túy Quyền (đến hết Sinh Khí) → Lặp lại.
+*(Kim Thiềm là tùy chọn thêm để phá Chân Khí Boss.)*
 
-Your Core Rotation will be:
-
-Starting with the Umbrella: Spring Sorrow -> Charged Skill (until out of Stamina) -> Spring Sorrow again -> Unfading Flower -> Switch to Panacea Fan -> Cloudburst Healing -> Soaring Spin -> Dragon's Breath -> Drunken Poet (until Vitality out) -> Repeat
-
-Naturally you will have to adjust during the fight regarding healing and such, mind your positioning a little as well.
-
-The Leaping Toad Mystic Skill is very optional. I added it since it deals nice Qi Damage (breaking the boss).
-
-
-As for the Gear Set I would go with the Hawkwing/Eaglerise Set. 
-Here for Tuning you mainly want to focus on getting your Crit up. Precision is important too -try to go for:
-100 Precision
-50+ Crit
-
-Other Tunings that are good : Agility (Boosts your Crit Rate); Affinity (Boosts your blank damage); Momentum (Boosts your Affinity Rate); Power (for Physical Attack); Physical Attack; Silkbind Attack
+**Trang bị & Chỉ số:** Dùng Bộ Ưng Dương / Ưng Khởi; ưu tiên **Chính Xác 100%**, **Chí Mạng 50%+**, kèm Thân Pháp, Hội Ý, Thế, Kình, Ngoại Công và Khiên Ty.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

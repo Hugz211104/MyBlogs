@@ -6,36 +6,32 @@ rating: 5
 ratingCount: 1
 views: 459
 isPremium: false
-difficulty: "Intermediate"
+difficulty: "Trung bình"
 roles: []
-bestFor: ["High Mobility","Tank","PvP","PvE","AoE"]
-weapons: [{"name":"Thundercry Blade","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Stormbreaker Spear","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
-weaponSet: {"name":"Rainwhisper Set","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
-armorSet: {"name":"Flawless Defense Set","icon":"/images/wwm/companion/armor-sets/flawless-defense-set.png"}
-priorityStats: ["Max HP","Phys Def","Defense","Body"]
-innerWays: [{"name":"Exquisite Scenery","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"After a successful Thundercry Blade defense, Defensive Riposte with Perception Skill or Heavy Attack instantly uses a third-stage Heavy Attack Charged Skill."},{"name":"Wildfire Surge","icon":"/images/wwm/companion/internal-arts/wildfire-surge.png","description":"Tenacity increases all damage dealt and grants damage reduction and HP Drain. The bonuses increase for each surviving nearby enemy."},{"name":"Art of Resistance","icon":"/images/wwm/companion/internal-arts/art-of-resistance.png","description":"Increases the duration of your own HP shield and the bonus effects of its source skill by 4 seconds."},{"name":"Trapped Beast","icon":"/images/wwm/companion/internal-arts/trapped-beast.png","description":"Taking damage while HP is below 30% triggers Cornered Beast, generating a shield that absorbs up to 30% of Max HP for 4 seconds. Triggers once every 300 seconds."}]
-mysticArts: [{"name":"Lion's Roar","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Slam a giant bell for damage, then unleash a deafening roar that hits many times in a large area. Grants damage reduction and Fortitude."},{"name":"Golden Body","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Gain a shield and Qi recovery. While the shield holds, grant Fortitude and 15% damage reduction."},{"name":"Flaming Meteor","icon":"/images/wwm/companion/mystic-arts/flaming-meteor.png","description":"Charge ahead, hurl an exploding blazing spear, then crash down like a meteor. Grants damage reduction and Super Armor during the skill."},{"name":"Serene Breeze","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Channel Qi to recover quickly when hit. Can be used while under attack or control. Enemies hit have reduced Endurance recovery and take damage over time."},{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Ghostly Steps","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Reduces the Endurance cost of ground dodge skills by 40% and slightly increases Untargetable duration."},{"name":"Leaping Toad","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Flip back to knock enemies, then lunge, deal damage, and retreat. Recast to apply Toad Venom; the third cast becomes Golden Toad Crash."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."}]
-summary: "Powerfull tanker especially for Guild War and HR/ST. Created by Umank"
+bestFor: ["Cơ Động Cao","Chống Chịu","PvP","PvE","Diện Rộng (AoE)"]
+weapons: [{"name":"Lôi Minh Đao","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Thương Phá Trận","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
+weaponSet: {"name":"Bộ Vũ Ngữ (Rainwhisper)","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
+armorSet: {"name":"Bộ Vô Khuyết (Flawless Defense)","icon":"/images/wwm/companion/armor-sets/flawless-defense-set.png"}
+priorityStats: ["Sinh Lực Tối Đa (HP)","Thủ Ngoại Công","Phòng Thủ","Thể Chất (Body)"]
+innerWays: [{"name":"Cảnh Tuyệt Đẹp (Exquisite Scenery)","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"Sau khi đỡ đòn thành công bằng Lôi Minh Đao, phản công bằng Cảm Tri hoặc Trọng Kích sẽ tung ngay chiêu Tụ Lực Trọng Kích tầng 3."},{"name":"Liêu Nguyên Cuồng Triều (Wildfire Surge)","icon":"/images/wwm/companion/internal-arts/wildfire-surge.png","description":"Trạng thái Bất Khuất tăng toàn bộ sát thương gây ra, giảm sát thương chịu và tăng Hút Máu — cộng thêm theo mỗi kẻ địch còn sống gần đó."},{"name":"Hộ Thuẫn Thuật (Art of Resistance)","icon":"/images/wwm/companion/internal-arts/art-of-resistance.png","description":"Kéo dài thời gian tồn tại của khiên Sinh Lực bản thân và hiệu ứng cộng thêm từ kỹ năng tạo khiên thêm 4 giây."},{"name":"Khốn Thú Chi Đấu (Trapped Beast)","icon":"/images/wwm/companion/internal-arts/trapped-beast.png","description":"Khi chịu sát thương lúc Sinh Lực dưới 30%, tạo khiên hấp thụ tối đa 30% Sinh Lực tối đa trong 4 giây. Hồi 300 giây."}]
+mysticArts: [{"name":"Sư Tử Hống (Lion's Roar)","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Đập chuông lớn rồi phát tiếng gầm vang dội đánh nhiều nhịp diện rộng, nhận Giảm Sát Thương và Kiên Định."},{"name":"Kim Chung Tráo (Golden Body)","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Tạo lớp khiên bảo vệ và hồi Chân Khí. Khi khiên còn tồn tại, nhận Kiên Định và Giảm 15% sát thương chịu."},{"name":"Lưu Tinh Hỏa Thương (Flaming Meteor)","icon":"/images/wwm/companion/mystic-arts/flaming-meteor.png","description":"Lao tới ném thương lửa phát nổ rồi giáng xuống như thiên thạch, nhận Giảm Sát Thương và Bá Thể trong lúc thi triển."},{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Quỷ Bộ (Ghostly Steps)","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Giảm 40% Thể lực tiêu hao của kỹ năng né mặt đất và tăng nhẹ thời gian Vô Địch (Untargetable)."},{"name":"Kim Thiềm (Leaping Toad)","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Lộn ngược đẩy lùi địch rồi lao tới gây sát thương. Tái kích hoạt gắn Độc Thiềm; lần 3 tung Kim Thiềm Trụy."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."}]
+summary: "Đỡ đòn siêu trâu chuyên Bang Chiến (GvG) và Phó Bản (HR/ST). Tác giả: Umank."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/6a9ec3242375888c67bef335"
 ---
 
 ## Ghi chú từ tác giả
 
-1. Use shield (S1)
-2. Cloud step
-3. Block/defense
-4. Defensive Riposte + varied combo
-5. CC (S2)
-6. Soaring spin
----- if GW, use your EX mo blade ----
-7. Switch to Spear
-8. S1
-9. S2
-10. Charge attack
-11. Switch again to mo blade
-12. Perception (S1)
-~Repeat
+1. Bật Khiên (Kỹ năng 1)
+2. Đạp Vân Bộ áp sát
+3. Giữ Thủ / Đỡ đòn
+4. Phản công phòng thủ + Biến chiêu liên hoàn
+5. Khống chế (Kỹ năng 2)
+6. Toàn Phong Thương
+*(Nếu đánh Bang Chiến, bật thêm EX Mạch Đao)*
+7. Đổi sang Thương
+8. Kỹ năng 1 → Kỹ năng 2 → Đánh Tụ Lực
+9. Đổi lại Mạch Đao → Cảm Tri (Kỹ năng 1) → Lặp lại.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

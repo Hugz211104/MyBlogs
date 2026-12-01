@@ -6,39 +6,38 @@ rating: 5
 ratingCount: 2
 views: 959
 isPremium: false
-difficulty: "Intermediate"
-roles: ["Tank","Support"]
-bestFor: ["AoE","Tank","Support"]
-weapons: [{"name":"Thundercry Blade","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Stormbreaker Spear","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
-weaponSet: {"name":"Rainwhisper Set","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
-armorSet: {"name":"Flawless Defense Set","icon":"/images/wwm/companion/armor-sets/flawless-defense-set.png"}
-priorityStats: ["Crit %","Max HP","Power"]
-innerWays: [{"name":"Exquisite Scenery","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"After a successful Thundercry Blade defense, Defensive Riposte with Perception Skill or Heavy Attack instantly uses a third-stage Heavy Attack Charged Skill."},{"name":"Art of Resistance","icon":"/images/wwm/companion/internal-arts/art-of-resistance.png","description":"Increases the duration of your own HP shield and the bonus effects of its source skill by 4 seconds."},{"name":"Fury Harvest","icon":"/images/wwm/companion/internal-arts/fury-harvest.png","description":"Certain recovery actions have a 50% chance to grant 1 bonus Vitality. No bonus Vitality is granted from attacking, taking a hit, or successful deflects."},{"name":"Vital Leech","icon":"/images/wwm/companion/internal-arts/vital-leech.png","description":"Casting an Exhaustion Execution Skill restores HP equal to 8% of the damage dealt."}]
-mysticArts: [{"name":"Serene Breeze","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Channel Qi to recover quickly when hit. Can be used while under attack or control. Enemies hit have reduced Endurance recovery and take damage over time."},{"name":"Flute of the Tides","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Offensive Area DMG skill. Unleash a starfall of notes for an area impact, then the flute follows you and releases sound-ripple sequences that strike nearby targets."},{"name":"Leaping Toad","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Flip back to knock enemies, then lunge, deal damage, and retreat. Recast to apply Toad Venom; the third cast becomes Golden Toad Crash."},{"name":"Lion's Roar","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Slam a giant bell for damage, then unleash a deafening roar that hits many times in a large area. Grants damage reduction and Fortitude."},{"name":"Golden Body","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Gain a shield and Qi recovery. While the shield holds, grant Fortitude and 15% damage reduction."},{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Flaming Meteor","icon":"/images/wwm/companion/mystic-arts/flaming-meteor.png","description":"Charge ahead, hurl an exploding blazing spear, then crash down like a meteor. Grants damage reduction and Super Armor during the skill."}]
-summary: "This build will focus on maximising survivability as a Tank in GvG."
+difficulty: "Trung bình"
+roles: ["Đỡ Đòn (Tank)","Hỗ Trợ / Hồi Máu"]
+bestFor: ["Diện Rộng (AoE)","Chống Chịu","Hỗ Trợ"]
+weapons: [{"name":"Lôi Minh Đao","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Thương Phá Trận","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
+weaponSet: {"name":"Bộ Vũ Ngữ (Rainwhisper)","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
+armorSet: {"name":"Bộ Vô Khuyết (Flawless Defense)","icon":"/images/wwm/companion/armor-sets/flawless-defense-set.png"}
+priorityStats: ["Tỷ Lệ Chí Mạng %","Sinh Lực Tối Đa (HP)","Kình (Power)"]
+innerWays: [{"name":"Cảnh Tuyệt Đẹp (Exquisite Scenery)","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"Sau khi đỡ đòn thành công bằng Lôi Minh Đao, phản công bằng Cảm Tri hoặc Trọng Kích sẽ tung ngay chiêu Tụ Lực Trọng Kích tầng 3."},{"name":"Hộ Thuẫn Thuật (Art of Resistance)","icon":"/images/wwm/companion/internal-arts/art-of-resistance.png","description":"Kéo dài thời gian tồn tại của khiên Sinh Lực bản thân và hiệu ứng cộng thêm từ kỹ năng tạo khiên thêm 4 giây."},{"name":"Thu Hoạch Nộ Khí (Fury Harvest)","icon":"/images/wwm/companion/internal-arts/fury-harvest.png","description":"Một số hành động hồi phục có 50% tỷ lệ cộng thêm 1 Sinh Khí (Vitality). Không kích hoạt từ đánh thường, chịu đòn hay đỡ đòn."},{"name":"Hấp Huyết Quyết (Vital Leech)","icon":"/images/wwm/companion/internal-arts/vital-leech.png","description":"Dùng kỹ năng Xử Quyết khi địch kiệt lực giúp hồi Sinh Lực bằng 8% sát thương gây ra."}]
+mysticArts: [{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."},{"name":"Triều Tịch Tiêu Âm (Flute of the Tides)","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Kỳ thuật công diện rộng: thả mưa nốt nhạc rồi ống sáo bay theo phát sóng âm đánh liên tục các mục tiêu lân cận."},{"name":"Kim Thiềm (Leaping Toad)","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Lộn ngược đẩy lùi địch rồi lao tới gây sát thương. Tái kích hoạt gắn Độc Thiềm; lần 3 tung Kim Thiềm Trụy."},{"name":"Sư Tử Hống (Lion's Roar)","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Đập chuông lớn rồi phát tiếng gầm vang dội đánh nhiều nhịp diện rộng, nhận Giảm Sát Thương và Kiên Định."},{"name":"Kim Chung Tráo (Golden Body)","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Tạo lớp khiên bảo vệ và hồi Chân Khí. Khi khiên còn tồn tại, nhận Kiên Định và Giảm 15% sát thương chịu."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Lưu Tinh Hỏa Thương (Flaming Meteor)","icon":"/images/wwm/companion/mystic-arts/flaming-meteor.png","description":"Lao tới ném thương lửa phát nổ rồi giáng xuống như thiên thạch, nhận Giảm Sát Thương và Bá Thể trong lúc thi triển."}]
+summary: "Tối đa khả năng sinh tồn và chống chịu ở vai trò Tank trong Bang Chiến (GvG)."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/69d1e36e37abe267a7de273e"
 ---
 
 ## Ghi chú từ tác giả
 
-Tuning Priority:
-- Body
-- Max HP
-- Critical Rate
-- Precision Rate (95-100%)
-- Max Physical Attack
-- Area DMG Mystic Skill DMG Boost
+**Ưu tiên dòng chỉ số (Tuning):**
+- Thể Chất (Body)
+- Sinh Lực Tối Đa (Max HP)
+- Tỷ Lệ Chí Mạng
+- Tỷ Lệ Chính Xác (95–100%)
+- Ngoại Công Tối Đa
+- Tăng Sát Thương Kỳ Thuật Diện Rộng
 
-Attunement Priority (PvP attunes):
-Weapon - Using and Execution Skill restores 30 Vitality and HP equal to 20% of the damage dealt.
-Weapon - Recover 50 Endurance and gain Tenacity for 3 seconds after casting Execution Skill.
-Disc - taking damage within the 1st second while casting Martial Art Skill: Predator's Shield applies Stagger to nearby enemies and grants 1 bonus Battle Will and Super Armor for 2 seconds.
-Pendant - [Charged Skill: Avalanche] deals 12% increased damage and restores 1 bar of Battle Will when it hits a non-defending unit while charged to the third stage. The Battle Will recovery can only trigger once every 5 seconds.
-Helmet - When you remove your stagger or control effect with a Control-Removing Skill, recover 30 Endurance and reduce the Control-Removing Skill's cooldown by 4 seconds.
-Chestpiece - Reduce damage taken by 28% when you are staggered.
-Greaves - After dodging an enemy attack, recover 8% of Max HP. 10-second trigger interval.
-Bracer - Recover 16 Qi upon a successful deflection. 10-second trigger interval.
+**Ưu tiên Điều luật PvP (Attunements):**
+- **Vũ khí:** Xử Quyết hồi 30 Sinh Khí + 20% sát thương thành HP; hồi 50 Thể Lực + Kiên Định 3s.
+- **Bùa (Disc):** Chịu sát thương trong 1s đầu khi bật Khiên nhận Bá Thể 2s và gây khựng xung quanh.
+- **Ngọc Bội:** Tuyệt kỹ Tụ Lực tầng 3 tăng 12% sát thương và hồi 1 thanh Chiến Ý (hồi 5s).
+- **Mũ:** Giải khống hồi 30 Thể Lực và giảm 4s hồi chiêu giải khống.
+- **Áo:** Giảm 28% sát thương chịu khi bị khựng.
+- **Giáp Chân:** Sau khi né đòn hồi 8% HP tối đa (hồi 10s).
+- **Hộ Uyển:** Hóa Giải thành công hồi 16 Chân Khí (hồi 10s).
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

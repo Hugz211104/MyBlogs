@@ -59,7 +59,7 @@ const tags = [
 
     <div class="loadout-grid">
       <div class="lo-panel">
-        <h2 class="lo-heading">Vũ khí (Weapons)</h2>
+        <h2 class="lo-heading">Vũ Khí</h2>
         {
           d.weapons.length > 0 ? (
             <div class="lo-items">
@@ -80,7 +80,7 @@ const tags = [
       </div>
 
       <div class="lo-panel">
-        <h2 class="lo-heading">Bộ trang bị (Gear Sets)</h2>
+        <h2 class="lo-heading">Bộ Trang Bị</h2>
         <div class="lo-items">
           {
             d.weaponSet ? (
@@ -89,12 +89,12 @@ const tags = [
                   <img src={d.weaponSet.icon} alt={d.weaponSet.name} width="40" height="40" class="lo-icon" />
                 )}
                 <div>
-                  <div class="lo-sub">Weapon Set</div>
+                  <div class="lo-sub">Bộ Vũ Khí</div>
                   <div class="lo-name">{d.weaponSet.name}</div>
                 </div>
               </div>
             ) : (
-              <p class="lo-empty">Chưa chọn Weapon Set.</p>
+              <p class="lo-empty">Chưa chọn bộ vũ khí.</p>
             )
           }
           {
@@ -104,12 +104,12 @@ const tags = [
                   <img src={d.armorSet.icon} alt={d.armorSet.name} width="40" height="40" class="lo-icon" />
                 )}
                 <div>
-                  <div class="lo-sub">Armor Set</div>
+                  <div class="lo-sub">Bộ Phòng Cụ</div>
                   <div class="lo-name">{d.armorSet.name}</div>
                 </div>
               </div>
             ) : (
-              <p class="lo-empty">Chưa chọn Armor Set.</p>
+              <p class="lo-empty">Chưa chọn bộ phòng cụ.</p>
             )
           }
         </div>
@@ -119,7 +119,7 @@ const tags = [
     {
       d.priorityStats.length > 0 && (
         <div class="lo-panel">
-          <h2 class="lo-heading">Chỉ số ưu tiên (Priority Stats)</h2>
+          <h2 class="lo-heading">Chỉ Số Ưu Tiên</h2>
           <div class="lo-stats">
             {d.priorityStats.map((st, idx) => (
               <span class="lo-stat-chip">
@@ -134,7 +134,7 @@ const tags = [
     {
       d.innerWays.length > 0 && (
         <div class="lo-panel">
-          <h2 class="lo-heading">Tâm Pháp — Inner Ways ({d.innerWays.length})</h2>
+          <h2 class="lo-heading">Tâm Pháp ({d.innerWays.length})</h2>
           <div class="lo-cards">
             {d.innerWays.map((ia) => (
               <div class="lo-card">
@@ -153,7 +153,7 @@ const tags = [
     {
       d.mysticArts.length > 0 && (
         <div class="lo-panel">
-          <h2 class="lo-heading">Kỳ Thuật — Mystic Arts ({d.mysticArts.length})</h2>
+          <h2 class="lo-heading">Kỳ Thuật ({d.mysticArts.length})</h2>
           <div class="lo-cards">
             {d.mysticArts.map((ma) => (
               <div class="lo-card">

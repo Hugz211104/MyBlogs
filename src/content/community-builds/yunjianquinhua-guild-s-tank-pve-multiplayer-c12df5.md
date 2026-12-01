@@ -6,34 +6,25 @@ rating: 5
 ratingCount: 1
 views: 370
 isPremium: false
-difficulty: "Intermediate"
-roles: ["Tank"]
-bestFor: ["Tank","Co-op Bosses","Group PvE"]
-weapons: [{"name":"Thundercry Blade","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Stormbreaker Spear","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
-weaponSet: {"name":"Rainwhisper Set","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
-armorSet: {"name":"Moonflare Set","icon":"/images/wwm/companion/armor-sets/moonflare-set.png"}
+difficulty: "Trung bình"
+roles: ["Đỡ Đòn (Tank)"]
+bestFor: ["Chống Chịu","Boss Tổ Đội","PvE Tổ Đội"]
+weapons: [{"name":"Lôi Minh Đao","icon":"/images/wwm/companion/weapon-image/thundercry-blade-3.png"},{"name":"Thương Phá Trận","icon":"/images/wwm/companion/weapon-image/stormbreaker-spear-3.png"}]
+weaponSet: {"name":"Bộ Vũ Ngữ (Rainwhisper)","icon":"/images/wwm/companion/weapon-sets/rainwhisper-set.png"}
+armorSet: {"name":"Bộ Nguyệt Hoa (Moonflare)","icon":"/images/wwm/companion/armor-sets/moonflare-set.png"}
 priorityStats: []
-innerWays: [{"name":"Morale Chant","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Attacking or healing has a chance to grant Yi River, increasing Physical Penetration and damage/healing for 12 seconds, stacking up to 5 times (checked at most once every 2 seconds)."},{"name":"Exquisite Scenery","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"After a successful Thundercry Blade defense, Defensive Riposte with Perception Skill or Heavy Attack instantly uses a third-stage Heavy Attack Charged Skill."},{"name":"Art of Resistance","icon":"/images/wwm/companion/internal-arts/art-of-resistance.png","description":"Increases the duration of your own HP shield and the bonus effects of its source skill by 4 seconds."},{"name":"Battle Anthem","icon":"/images/wwm/companion/internal-arts/battle-anthem.png","description":"Increases Charged Skills' damage against bosses by 10%."}]
-mysticArts: [{"name":"Meridian Touch","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Select acupoints for a chance at special effects. In combat, chance to immobilize and break Vital Points. Immobilize is ineffective against mighty enemies."},{"name":"Celestial Seize","icon":"/images/wwm/companion/mystic-arts/celestial-seize.png","description":"Pulls distant objects out of combat. In combat, disarms an enemy and counters with their own weapon; damage scales with weapon weight."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Golden Body","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Gain a shield and Qi recovery. While the shield holds, grant Fortitude and 15% damage reduction."},{"name":"Dragon's Breath","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Drink to enter Intoxicated, then breathe fire over 2 hits plus Ignition. Grants damage reduction and Fortitude."},{"name":"Drunken Poet","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Drink to enter Intoxicated. Cast repeatedly for up to 5 strikes, each consuming Vitality and inflicting Drunken Haze."}]
-summary: "Tank guide for PvE Multiplayer Placeholder (Pre Level Cap) Build."
+innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Cảnh Tuyệt Đẹp (Exquisite Scenery)","icon":"/images/wwm/companion/internal-arts/exquisite-scenery.png","description":"Sau khi đỡ đòn thành công bằng Lôi Minh Đao, phản công bằng Cảm Tri hoặc Trọng Kích sẽ tung ngay chiêu Tụ Lực Trọng Kích tầng 3."},{"name":"Hộ Thuẫn Thuật (Art of Resistance)","icon":"/images/wwm/companion/internal-arts/art-of-resistance.png","description":"Kéo dài thời gian tồn tại của khiên Sinh Lực bản thân và hiệu ứng cộng thêm từ kỹ năng tạo khiên thêm 4 giây."},{"name":"Uy Mãnh Ca (Battle Anthem)","icon":"/images/wwm/companion/internal-arts/battle-anthem.png","description":"Tăng 10% sát thương của các kỹ năng Tụ Lực (Charged Skills) lên Thủ Lĩnh (Boss)."}]
+mysticArts: [{"name":"Điểm Huyệt Thủ (Meridian Touch)","icon":"/images/wwm/companion/mystic-arts/meridian-touch.png","description":"Điểm huyệt gây hiệu ứng đặc biệt, có tỷ lệ định thân và phá Huyệt Đạo trong giao tranh (định thân không tác dụng lên cường địch)."},{"name":"Càn Khôn Nhiếp Vật (Celestial Seize)","icon":"/images/wwm/companion/mystic-arts/celestial-seize.png","description":"Kéo vật phẩm từ xa ngoài giao tranh; trong giao tranh tước vũ khí địch và phản công bằng chính vũ khí đó."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Kim Chung Tráo (Golden Body)","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Tạo lớp khiên bảo vệ và hồi Chân Khí. Khi khiên còn tồn tại, nhận Kiên Định và Giảm 15% sát thương chịu."},{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."},{"name":"Túy Quyền (Drunken Poet)","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Uống rượu vào trạng thái Say, thi triển liên tiếp tối đa 5 đòn tiêu hao Sinh Khí và gắn hiệu ứng Túy Vụ."}]
+summary: "Giáo án Tank PvE Tổ Đội của Bang YunJianQuinHua."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/6948f35f28e9626cfcc12df5"
 ---
 
 ## Ghi chú từ tác giả
 
-Equipment Sets are set as ideal. 
-Other possible Weapon sets are the Jadeware set and the Hawking set.
-Other possible Armor sets are the Formbend set and the Eaglerise set.
-While other sets are viable, for example the Agile Steps Armor set, the weapon variant obtainable within the same chest, the Swift Gale set are not. Therefore, I cannot recommend going for those sets due to stamina restrictions and the fact that the gear we use now are placeholders due to the level cap going up soon.
-If planning to use other weapons for other forms of gameplay, it may be ideal to go for the above mentions sets rather than the ideal tank sets due to possible overlap in terms of gear and progression especially considering the gear we use now are just placeholders. 
-
-Inner Ways are set as ideal. 
-Other possible Inner ways are Seasonal Edge, Adaptive Steel, and Divine Roulette.
-
-Mystic Arts are what is necessary for the Tank Role and Boss Mechanics. Due to Golden Body's high resource count, it is not recommended to use Mystic Arts for damage. Yet in those tight cases such as when there is a DPS Check Gimmick, Dragon’s Breath and Drunken Poet will do the trick. But even that the Mo Blades Heavy Charge attack still mostlikely will do more damage.
-
-On how to play the role, look up YouTube videos and practice.
+Bộ trang bị đặt sẵn là phương án chuẩn (có thể thay bằng Ngọc Đẩu / Ưng Dương cho vũ khí và Dịch Tướng / Ưng Khởi cho giáp). Không khuyên dùng Bộ Tật Phong / Bộ Khinh Bộ vì hạn chế Thể Lực.
+Tâm Pháp thay thế: Xuân Thu Phong, Thích Ứng Cương, Thiên Cơ Chuyển.
+Kỳ Thuật ưu tiên phục vụ vai trò Tank và cơ chế Boss (Kim Chung Tráo tốn nhiều tài nguyên nên chỉ dùng Long Tức + Túy Quyền khi cần pha DPS Check).
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

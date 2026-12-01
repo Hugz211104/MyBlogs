@@ -6,38 +6,36 @@ rating: 5
 ratingCount: 2
 views: 1751
 isPremium: false
-difficulty: "Beginner"
-roles: ["Ranged DPS"]
-bestFor: ["Skirmish PvP","PvP","AoE","Ranged"]
-weapons: [{"name":"Nameless Sword","icon":"/images/wwm/companion/weapon-image/nameless-sword-3.png"},{"name":"Nameless Spear","icon":"/images/wwm/companion/weapon-image/nameless-spear-3.png"}]
-weaponSet: {"name":"Hawkwing Set","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
-armorSet: {"name":"Formbend Set","icon":"/images/wwm/companion/armor-sets/formbend-set.png"}
-priorityStats: ["Max Phys","Momentum","Affinity %","Power"]
-innerWays: [{"name":"Morale Chant","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Attacking or healing has a chance to grant Yi River, increasing Physical Penetration and damage/healing for 12 seconds, stacking up to 5 times (checked at most once every 2 seconds)."},{"name":"Sword Morph","icon":"/images/wwm/companion/internal-arts/sword-morph.png","description":"When Nameless Sword's Charged Skill Vagrant Sword is charged while a Qi shield is active, it unleashes extra sword-energy attacks at the second charge stage. Charging beyond the second stage no longer consumes Endurance; unleashing consumes extra Endurance to increase damage."},{"name":"Mountain's Might","icon":"/images/wwm/companion/internal-arts/mountain-s-might.png","description":"Nameless Spear Martial Art Skill Mountain Sweep grants Endless Gale, increasing the Endurance cost reduction to 20% for 5 seconds."},{"name":"Breaking Point","icon":"/images/wwm/companion/internal-arts/breaking-point.png","description":"Dealing Critical Damage to an enemy under Spirit Depletion grants Collapse, increasing Physical Penetration and Critical Damage for 3 seconds, stacking up to 3 times."}]
-mysticArts: [{"name":"Serene Breeze","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Channel Qi to recover quickly when hit. Can be used while under attack or control. Enemies hit have reduced Endurance recovery and take damage over time."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Leaping Toad","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Flip back to knock enemies, then lunge, deal damage, and retreat. Recast to apply Toad Venom; the third cast becomes Golden Toad Crash."},{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Flute of the Tides","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Offensive Area DMG skill. Unleash a starfall of notes for an area impact, then the flute follows you and releases sound-ripple sequences that strike nearby targets."},{"name":"Ghostly Steps","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Reduces the Endurance cost of ground dodge skills by 40% and slightly increases Untargetable duration."},{"name":"Lion's Roar","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Slam a giant bell for damage, then unleash a deafening roar that hits many times in a large area. Grants damage reduction and Fortitude."},{"name":"Dragon's Breath","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Drink to enter Intoxicated, then breathe fire over 2 hits plus Ignition. Grants damage reduction and Fortitude."}]
-summary: "Last updated: June 2026"
+difficulty: "Cơ bản"
+roles: ["DPS Tầm Xa"]
+bestFor: ["Giao Tranh PvP","PvP","Diện Rộng (AoE)","Tầm Xa"]
+weapons: [{"name":"Vô Danh Kiếm","icon":"/images/wwm/companion/weapon-image/nameless-sword-3.png"},{"name":"Thương Vô Danh","icon":"/images/wwm/companion/weapon-image/nameless-spear-3.png"}]
+weaponSet: {"name":"Bộ Ưng Dương (Hawkwing)","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
+armorSet: {"name":"Bộ Dịch Tướng (Formbend)","icon":"/images/wwm/companion/armor-sets/formbend-set.png"}
+priorityStats: ["Ngoại Công Tối Đa","Thế (Momentum)","Tỷ Lệ Hội Ý %","Kình (Power)"]
+innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Biến Hình Kiếm (Sword Morph)","icon":"/images/wwm/companion/internal-arts/sword-morph.png","description":"Khi tụ lực Vô Danh Kiếm lúc đang có Khiên Chân Khí, phóng thêm nhiều đợt kiếm khí ở giai đoạn gồng 2. Giữ gồng sau giai đoạn 2 không tốn Thể lực; xả chiêu tiêu hao thêm Thể lực để tăng sát thương."},{"name":"Pháp Thiên Sơn (Mountain's Might)","icon":"/images/wwm/companion/internal-arts/mountain-s-might.png","description":"Kỹ năng Võ Học Hoành Tảo của Thương Vô Danh kích hoạt Cuồng Phong Vô Tận, tăng mức giảm tiêu hao Thể lực lên 20% trong 5 giây."},{"name":"Phá Điểm (Breaking Point)","icon":"/images/wwm/companion/internal-arts/breaking-point.png","description":"Gây sát thương Chí Mạng lên kẻ địch đang cạn Chân Khí tạo hiệu ứng Sụp Đổ, tăng Xuyên Giáp và Sát thương Chí Mạng trong 3 giây (tối đa 3 tầng)."}]
+mysticArts: [{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Kim Thiềm (Leaping Toad)","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Lộn ngược đẩy lùi địch rồi lao tới gây sát thương. Tái kích hoạt gắn Độc Thiềm; lần 3 tung Kim Thiềm Trụy."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Triều Tịch Tiêu Âm (Flute of the Tides)","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Kỳ thuật công diện rộng: thả mưa nốt nhạc rồi ống sáo bay theo phát sóng âm đánh liên tục các mục tiêu lân cận."},{"name":"Quỷ Bộ (Ghostly Steps)","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Giảm 40% Thể lực tiêu hao của kỹ năng né mặt đất và tăng nhẹ thời gian Vô Địch (Untargetable)."},{"name":"Sư Tử Hống (Lion's Roar)","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Đập chuông lớn rồi phát tiếng gầm vang dội đánh nhiều nhịp diện rộng, nhận Giảm Sát Thương và Kiên Định."},{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."}]
+summary: "Cập nhật mới nhất: Tháng 6/2026"
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/6a25fbfda7a5731114706e42"
 ---
 
 ## Ghi chú từ tác giả
 
-Stat priority:
-Max Phys > Momentum > Affinity > Power > Precision > Art of Sword >  Boost vs Slayer > Max Bellstrike > All Martial Arts Increase
+**Thứ tự ưu tiên chỉ số:**
+Ngoại Công Tối Đa > Thế > Hội Ý > Kình > Chính Xác > Võ Học Kiếm > Sát thương lên Người Chơi > Minh Kim Tối Đa > Tăng toàn bộ Võ Học.
 
-Attunements:
-Weapon 1 - Endurance + Tenacity on execute
-Weapon 2 - Physical Pen
-Pendant - Vagrant sword 12% bonus HP damage
-Charm - Physical Pen
-Helm - Gain 2.8s tenacity upon using a control removing skill
-Greaves - Nameless sword charged skill boost 
-Armor - Reduce damage when hit with martial skill
-Bracers - Nameless sword charged skill boost
+**Điều luật trang bị (Attunements):**
+- **Vũ khí 1:** Hồi Thể Lực + Kiên Định khi Xử Quyết
+- **Vũ khí 2:** Xuyên Giáp Ngoại Công
+- **Ngọc Bội:** Vô Danh Kiếm Tụ Lực tăng 12% sát thương Sinh Lực
+- **Bùa (Charm):** Xuyên Giáp Ngoại Công
+- **Mũ:** Nhận 2.8 giây Kiên Định sau khi dùng chiêu giải khống
+- **Giáp Chân:** Tăng sát thương Tụ Lực Vô Danh Kiếm
+- **Áo:** Giảm sát thương chịu khi trúng chiêu Võ Học
+- **Hộ Uyển:** Tăng sát thương Tụ Lực Vô Danh Kiếm
 
-The goal here is to maximize nameless sword charged damage output without giving up any essential PvP talents. Bracer Qi management is dropped since skilled guilds should be able to efficiently rotate nameless shield, and vitality management on execute is dropped because nameless sword's AOE damage serves as a mitigation for lack of vitality.
-
-Substitute Formbend set for Calmwater if your guild lack nameless sword users.
+Mục tiêu của build là tối đa sát thương kiếm khí tụ lực của Vô Danh Kiếm mà không bỏ lỡ các thiên phú PvP thiết yếu. Có thể đổi Bộ Dịch Tướng sang Bộ Bình Thủy nếu bang thiếu người chơi Vô Danh Kiếm.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*

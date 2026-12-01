@@ -6,50 +6,29 @@ rating: 5
 ratingCount: 2
 views: 699
 isPremium: false
-difficulty: "Intermediate"
-roles: ["Melee DPS"]
-bestFor: ["PvE","DoT Damage","Burst","High Mobility","Bossing"]
-weapons: [{"name":"Strategic Sword","icon":"/images/wwm/companion/weapon-image/strategic-sword-3.png"},{"name":"Heavenquaker Spear","icon":"/images/wwm/companion/weapon-image/heavenquaker-spear-3.png"}]
-weaponSet: {"name":"Hawkwing Set","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
-armorSet: {"name":"Eaglerise Set","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
-priorityStats: ["Crit %","Power","Affinity %"]
-innerWays: [{"name":"Morale Chant","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Attacking or healing has a chance to grant Yi River, increasing Physical Penetration and damage/healing for 12 seconds, stacking up to 5 times (checked at most once every 2 seconds)."},{"name":"Sword Horizon","icon":"/images/wwm/companion/internal-arts/sword-horizon.png","description":"After casting Strategic Sword's Martial Art, Special, or Charged Skill, press the skill button at the perfect ending timing to cast Crisscrossing Swords. If the target has 5 Bleed stacks, consume them for a large Bleed burst."},{"name":"Wolfchaser's Art","icon":"/images/wwm/companion/internal-arts/wolfchaser-s-art.png","description":"Reduces the combo requirement for Heavenquaker Spear's Sober Sorrow from 5/10 to 4/8. Hitting a target you have Bleeding can increase the combo count based on Bleed stacks."},{"name":"Insightful Strike","icon":"/images/wwm/companion/internal-arts/insightful-strike.png","description":"Dealing Affinity damage generates Focus. When Focus is full, enter Concentration for 10 seconds, increasing Affinity damage by 10% with a chance to reduce damage taken on hit."}]
-mysticArts: [{"name":"Dragon's Breath","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Drink to enter Intoxicated, then breathe fire over 2 hits plus Ignition. Grants damage reduction and Fortitude."},{"name":"Drunken Poet","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Drink to enter Intoxicated. Cast repeatedly for up to 5 strikes, each consuming Vitality and inflicting Drunken Haze."},{"name":"Soaring Spin","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Channel Qi into a roaring thrust, then a spiraling follow-up strike. Deals damage and inflicts Healing Reduction."},{"name":"Free Morph","icon":"/images/wwm/companion/mystic-arts/free-morph.png","description":"Unleashes a storm of kicks. The first hit launches the target, followed by mid-air strikes, then a slam that deals AoE damage."},{"name":"Wolflike Frenzy","icon":"/images/wwm/companion/mystic-arts/wolflike-frenzy.png","description":"Knocks an enemy down, then rains a rapid series of strikes, finishing with an upward swing. Effective against cavalry and unstable poise."},{"name":"Ghost Bind","icon":"/images/wwm/companion/mystic-arts/ghost-bind.png","description":"Flash before enemies, immobilizing up to 6 targets, dealing damage, and breaking Vital Points. Ineffective against powerful enemies and players."},{"name":"Cloud Steps","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Leap high to slam down or hold breath to jump to marked spots. In combat, stomps on an enemy's shoulders. Effective against cavalry and unstable poise."},{"name":"Golden Body","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Gain a shield and Qi recovery. While the shield holds, grant Fortitude and 15% damage reduction."}]
-summary: "a straightforward, rotation-focused playstyle, with flexible inner way choices and situational mystic skills tailored to enemy or puzzle mechanics."
+difficulty: "Trung bình"
+roles: ["DPS Cận Chiến"]
+bestFor: ["PvE","Sát Thương Theo Thời Gian (DoT)","Dồn Sát Thương","Cơ Động Cao","Săn Boss"]
+weapons: [{"name":"Chiến Lược Kiếm","icon":"/images/wwm/companion/weapon-image/strategic-sword-3.png"},{"name":"Thiên Nhai Thương","icon":"/images/wwm/companion/weapon-image/heavenquaker-spear-3.png"}]
+weaponSet: {"name":"Bộ Ưng Dương (Hawkwing)","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
+armorSet: {"name":"Bộ Ưng Khởi (Eaglerise)","icon":"/images/wwm/companion/armor-sets/eaglerise-set.png"}
+priorityStats: ["Tỷ Lệ Chí Mạng %","Kình (Power)","Tỷ Lệ Hội Ý %"]
+innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Kiếm Ảnh Giao Thoa (Sword Horizon)","icon":"/images/wwm/companion/internal-arts/sword-horizon.png","description":"Sau khi dùng Võ Học, Đặc Biệt hoặc Tụ Lực của Chiến Lược Kiếm, bấm đúng nhịp kết thúc để tung Giao Thoa Kiếm. Nếu mục tiêu có 5 tầng Chảy Máu, tiêu thụ để nổ sát thương lớn."},{"name":"Thương Lang Nghiệp (Wolfchaser's Art)","icon":"/images/wwm/companion/internal-arts/wolfchaser-s-art.png","description":"Giảm yêu cầu liên kích của chiêu Uất Sầu (Thiên Nhai Thương) từ 5/10 xuống 4/8. Đánh trúng mục tiêu đang Chảy Máu giúp cộng thêm số liên kích theo tầng Chảy Máu."},{"name":"Ngưng Thần Chương (Insightful Strike)","icon":"/images/wwm/companion/internal-arts/insightful-strike.png","description":"Gây sát thương Hội Ý tích lũy Tĩnh Tâm. Khi đầy sẽ vào trạng thái Tập Trung 10 giây, tăng 10% sát thương Hội Ý và có tỷ lệ giảm sát thương nhận vào."}]
+mysticArts: [{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."},{"name":"Túy Quyền (Drunken Poet)","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Uống rượu vào trạng thái Say, thi triển liên tiếp tối đa 5 đòn tiêu hao Sinh Khí và gắn hiệu ứng Túy Vụ."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Vô Định Cước (Free Morph)","icon":"/images/wwm/companion/mystic-arts/free-morph.png","description":"Tung bão liên hoàn cước: hất tung mục tiêu, đánh liên kích trên không rồi đập mạnh xuống gây sát thương diện rộng."},{"name":"Lang Bạo Liên Kích (Wolflike Frenzy)","icon":"/images/wwm/companion/mystic-arts/wolflike-frenzy.png","description":"Quật ngã kẻ địch rồi tung mưa đòn liên tiếp, kết thúc bằng cú hất ngược; hiệu quả với kỵ binh và mục tiêu mất thăng bằng."},{"name":"Quỷ Phược (Ghost Bind)","icon":"/images/wwm/companion/mystic-arts/ghost-bind.png","description":"Lướt nhanh định thân tối đa 6 mục tiêu, gây sát thương và phá Huyệt Đạo (không tác dụng lên Boss và người chơi)."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Kim Chung Tráo (Golden Body)","icon":"/images/wwm/companion/mystic-arts/golden-body.png","description":"Tạo lớp khiên bảo vệ và hồi Chân Khí. Khi khiên còn tồn tại, nhận Kiên Định và Giảm 15% sát thương chịu."}]
+summary: "Lối chơi xoay quanh rotation chuẩn, linh hoạt Tâm Pháp và Kỳ Thuật theo Boss/giải đố."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/697b5ef1d133851b2fe7146d"
 ---
 
 ## Ghi chú từ tác giả
 
-core rotation:
-Q with sword (avoid triggering crisscrossing sword) → switch to spear → Q with spear → charge heavy with spear until 5 hits → dragon’s breath (cancel with E) → switch back to sword → spam ~ on sword until endurance runs out → soaring spin → repeat.
+**Rotation cốt lõi (~25 giây/vòng):**
+Q Kiếm (tránh kích Giao Thoa Kiếm) → đổi Thương → Q Thương → Gồng Trọng Kích Thương đủ 5 hit → Long Tức (hủy bằng E) → đổi lại Kiếm → spam `~` trên Kiếm đến hết Thể Lực → Toàn Phong Thương → Lặp lại.
+*Mẹo:* Hủy động tác mỗi lần bấm `~` bằng phím E để rút ngắn thời gian vòng lặp.
 
-this rotation prioritizes bellstrike uptime and blood burst effect while minimizing unnecessary vitality usage.
-
-a full rotation takes ~25 seconds, and can be faster with proper animation canceling by pressing E each time you use ~ on sword.
-
------------------------------------------
-
-mystic skills (situational):
-- 6th slot: cloudstep (sword trial / heroes realm) or ghost bind (path trial)
-
-- 7th slot: puzzle skill based on content (e.g. specific boss-countering or puzzle-solving skill)
-
-mystic skills are mainly used to fill damage or utility gaps when the full rotation cannot be executed.
-
-if you prefer instant burst over sustain, you can replace golden body with dragon head or flaming meteor. you can even run two or all three by swapping out other mystic skills from the build if you like.
-
-that said, forcing this build into a full burst setup results in a sharp damage spike, but also creates noticeable downtime due to heavy vitality consumption, making the overall rotation less efficient.
-
------------------------------------------
-
-inner way:
-the 4th slot (insightful strike) is flexible. you can replace it with breaking point, seasonal edge, or t6 envigorated warrior, depending on your build preference.
-
------------------------------------------
-
-p.s. feedback and suggestions are always welcome—feel free to discuss or ask about the build in the comments.
+**Tùy biến:**
+- Ô Kỳ Thuật 6–7 thay đổi theo phụ bản (Đạp Vân Bộ, Quỷ Phược hoặc chiêu giải đố). Nếu muốn dồn sát thương nhanh hơn có thể thay Kim Chung Tráo bằng Long Thủ Chưởng hoặc Lưu Tinh Hỏa Thương.
+- Tâm Pháp thứ 4 (Ngưng Thần Chương) có thể thay bằng Phá Điểm, Xuân Thu Phong hoặc Chấn Phấn Chiến Ý T6.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
-*Chưa có hướng dẫn chi tiết tiếng Việt — bạn có thể chỉnh sửa trực tiếp file `.md` này để bổ sung rotation, combo hoặc lưu ý thực chiến.*
+*Chưa có hướng dẫn chi tiết bổ sung — bạn có thể chỉnh sửa trực tiếp file `.md` này để thêm rotation, combo hoặc lưu ý thực chiến.*
