@@ -141,6 +141,10 @@ Nếu **Ngưng Thần Chương** chưa đạt Lv6, hãy thay bằng 2 tâm pháp
 
 - **Dịch Thủy Ca:** Tăng thẳng **5%** mọi nguồn sát thương và lượng trị liệu khi duy trì tần suất tấn công liên tục (không ngắt quãng quá 8 giây).
 
+![Tâm pháp Nguyệt Dũng Phương Viên](/images/wwm/companion/internal-arts/nguyet-dung-phuong-vien.png)
+
+> **Cập nhật sau bản 2.4:** **Nguyệt Dũng Phương Viên** sẽ thay thế **Dịch Thủy Ca** trong bộ Tâm pháp này.
+
 ![Tâm pháp Liêu Nguyên Tinh Hỏa](/images/wwm/vo-danh/image8.png)
 
 - **Liêu Nguyên Tinh Hỏa:** Tập trung duy trì tài nguyên và sinh tồn, nâng mức hồi Thể lực từ chiêu Thương Q lên tới **60 điểm** (thay vì 30 điểm cơ bản).
