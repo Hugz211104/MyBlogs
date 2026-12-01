@@ -334,7 +334,7 @@ const allDifficulties = Array.from(
   })();
 </script>
 
-<style>
+<style is:global>
   .cb-header {
     padding-bottom: var(--space-5);
     margin-bottom: var(--space-6);
@@ -384,9 +384,23 @@ const allDifficulties = Array.from(
     padding: 0 var(--space-3);
     border-radius: var(--radius-control);
     border: 1px solid var(--border);
-    background-color: var(--bg-card);
+    background-color: var(--bg-deepest);
     color: var(--text-primary);
     font-size: var(--text-sm);
+  }
+
+  .cb-select {
+    color-scheme: dark;
+    cursor: pointer;
+  }
+
+  :root[data-theme='light'] .cb-select {
+    color-scheme: light;
+  }
+
+  .cb-select option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
   }
 
   .cb-input {
