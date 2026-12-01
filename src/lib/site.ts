@@ -8,7 +8,7 @@ export const SITE = {
   quote: 'Code today, chill tomorrow.',
   about:
     'Hưng — Sinh viên IT, ghi lại kinh nghiệm tối ưu build Where Winds Meet, backend/AI và các công cụ tự viết.',
-  url: 'https://myblogs.nhokhungtg182.workers.dev',
+  url: 'https://myblogs.vhug.workers.dev',
   ogImage: '/og-default.png',
   socials: {
     github: 'https://github.com/Hugz211104/MyBlogs',

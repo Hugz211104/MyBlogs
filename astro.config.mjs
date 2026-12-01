@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://myblogs.nhokhungtg182.workers.dev',
+  site: 'https://myblogs.vhug.workers.dev',
   output: 'static',
   compressHTML: true,
   markdown: {
