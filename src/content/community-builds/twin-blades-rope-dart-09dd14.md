@@ -8,27 +8,27 @@ views: 1225
 isPremium: false
 difficulty: "Cơ bản"
 roles: []
-bestFor: ["PvE","Đơn Mục Tiêu","Sát Thương Theo Thời Gian (DoT)","PvE Đơn","PvP"]
-weapons: [{"name":"Đoạn Thủy Song Đao","icon":"/images/wwm/companion/weapon-image/infernal-twinblades-3.png"},{"name":"Tiêu Dây Phàm Trần","icon":"/images/wwm/companion/weapon-image/mortal-rope-dart-3.png"}]
-weaponSet: {"name":"Bộ Yến Minh (Swallowcall)","icon":"/images/wwm/companion/weapon-sets/swallowcall-set.png"}
-armorSet: {"name":"Bộ Bình Thủy (Calmwaters)","icon":"/images/wwm/companion/armor-sets/calmwaters-set.png"}
-priorityStats: ["Tỷ Lệ Chí Mạng %","Tỷ Lệ Hội Ý %","Kình (Power)"]
-innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Vong Xuyên Hồi Âm (Echoes of Oblivion)","icon":"/images/wwm/companion/internal-arts/echoes-of-oblivion.png","description":"Đánh thường Song Đao gắn Tội, đánh thường Roi Hỏa gắn Nghiệp. Đánh mục tiêu dính cả hai sẽ bỏ qua một phần Thủ Ngoại Công và Kháng Phá Trúc."},{"name":"Thù Oán (Vendetta)","icon":"/images/wwm/companion/internal-arts/vendetta.png","description":"Ấn Ký Thù Oán của Tiêu Dây kéo dài thêm 5 giây và hồi lại 20 Ấn Ân Oán."},{"name":"Ngũ Trọng Chảy Máu (Fivefold Bleed)","icon":"/images/wwm/companion/internal-arts/fivefold-bleed.png","description":"Gây sát thương có 10% tỷ lệ gắn Khấp Huyết. Đủ 5 tầng sẽ kích nổ gây sát thương xuyên giáp."}]
-mysticArts: [{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."},{"name":"Túy Quyền (Drunken Poet)","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Uống rượu vào trạng thái Say, thi triển liên tiếp tối đa 5 đòn tiêu hao Sinh Khí và gắn hiệu ứng Túy Vụ."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."}]
-summary: "Cặp Phá Trúc DPS cao, combo dễ đánh cho cả PvE và PvP dựa trên chuột Tiêu Dây cộng hưởng tốc đánh Song Đao."
+bestFor: ["PvE","Đơn Mục Tiêu","Sát Thương Duy Trì","PvE Đơn","PvP"]
+weapons: [{"name":"Nê Lê Tam Cấu","icon":"/images/wwm/companion/weapon-image/infernal-twinblades-3.png"},{"name":"Túc Tử Du Trần","icon":"/images/wwm/companion/weapon-image/mortal-rope-dart-3.png"}]
+weaponSet: {"name":"Bộ Yến Quy","icon":"/images/wwm/companion/weapon-sets/swallowcall-set.png"}
+armorSet: {"name":"Bộ Giang Ninh","icon":"/images/wwm/companion/armor-sets/calmwaters-set.png"}
+priorityStats: ["Tỷ Lệ Bạo Kích %","Tỷ Lệ Hiểu Ý %","Kình"]
+innerWays: [{"name":"Dịch Thủy Ca","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Mỗi lần Tấn công hoặc Hồi phục (2s CD) nhận 1 tầng Dễ nước (+2 Xuyên phá ngoại công, +1% Sát thương và Hồi phục gây ra, 12s, tối đa 5 tầng)."},{"name":"Vong Xuyên Tuyệt Hưởng","icon":"/images/wwm/companion/internal-arts/echoes-of-oblivion.png","description":"Khinh Kích thường Nê Lê Tam Cấu cộng dồn Ác Thân, trạng thái Xích Diễm cộng dồn Khổ Quả. Đánh mục tiêu chịu cả hai sẽ bỏ qua 10% Phòng thủ ngoại công và 10 điểm Kháng Phá Trúc."},{"name":"Tâm Di Nê Ngư","icon":"/images/wwm/companion/internal-arts/vendetta.png","description":"Thời gian duy trì Lệnh báo thù của Túc Tử Du Trần, Chuột chuột sinh uy và Tư thế tích lực triệu hồi chuột kéo dài đến 15 giây, và hồi phục 20 điểm Bài ân."},{"name":"Cực Lạc Khấp Huyết","icon":"/images/wwm/companion/internal-arts/fivefold-bleed.png","description":"Mỗi lần gây sát thương có 15% thêm 1 tầng Khóc máu (5s, tối đa 5 tầng); đủ 5 tầng sẽ xóa và gây 1 lần Đâm thương mạnh."}]
+mysticArts: [{"name":"Thần Long Phun Lửa·Cháy Tối","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu mạnh vào trạng thái Say rượu, phun rượu vào gậy lửa hóa thành Rồng lửa gây Thiêu Đốt phía trước."},{"name":"Thái Bạch Túy Nguyệt","icon":"/images/wwm/companion/mystic-arts/drunken-poet.png","description":"Uống hết rượu mạnh vào trạng thái Say rượu, nhấp chuột liên tục thực hiện tối đa 5 lần tấn công (mỗi lần 6 Tinh nguyên), gắn Hơi rượu."},{"name":"Lăng Vân Đạp","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Ngoài chiến đấu: nhảy cao hoặc bay tới điểm đánh dấu. Trong chiến đấu: giẫm lên hai vai địch gây sát thương và đánh ngã."},{"name":"Thanh Phong Tế Nguyệt","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Dẫn chân khí bài trừ chướng khí, dùng được khi bị khống chế/im lặng; làm giảm tốc độ hồi sức bền mục tiêu và gây sát thương."}]
+summary: "Cặp Phá Trúc DPS cao, combo dễ đánh cho cả PvE và PvP dựa trên chuột Túc Tử Du Trần cộng hưởng tốc đánh Nê Lê Tam Cấu."
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/693696920c30b1032209dd14"
 ---
 
 ## Ghi chú từ tác giả
 
 **Rotation PvE:**
-1. Mở bằng Tiêu Dây gồng 1.5s lấy chiêu cường hóa rồi hủy động tác bằng Shift/Đỡ.
-2. Áp sát (Đạp Vân Bộ nếu cần) → Q Tiêu Dây gắn bất lợi → `~` Tiêu Dây gọi chuột.
-3. Nhấn Tab đổi Song Đao → 3× Đánh thường rồi Q đến khi đầy thanh Nộ.
-4. Đổi lại Tiêu Dây làm mới buff/debuff (lặp 4 bước đầu).
-5. Đổi Song Đao bật Cuồng Nộ (R) và spam Đánh thường đến hết → Chèn Long Tức (hủy động tác sau khi bén lửa) / Túy Quyền → Lặp lại.
+1. Mở bằng Túc Tử Du Trần gồng 1.5s lấy chiêu cường hóa rồi hủy động tác bằng Shift/Giải thế.
+2. Áp sát (Lăng Vân Đạp nếu cần) → Q Thằng Tiêu gắn bất lợi → `~` Thằng Tiêu gọi chuột.
+3. Nhấn Tab đổi Nê Lê Tam Cấu → 3× Đòn Nhẹ rồi Q đến khi đầy thanh Nộ.
+4. Đổi lại Thằng Tiêu làm mới buff/debuff (lặp 4 bước đầu).
+5. Đổi Song Đao bật Cuồng Nộ (R) và spam Đòn Nhẹ đến hết → Chèn Thần Long Phun Lửa (hủy động tác sau khi bén lửa) / Thái Bạch Túy Nguyệt → Lặp lại.
 
-*Trong PvP:* không lao thẳng đầu trận, gồng Tiêu Dây trước rồi canh Q bắt người; mang Thanh Phong Giải Khống để thoát combo.
+*Trong PvP:* không lao thẳng đầu trận, gồng Thằng Tiêu trước rồi canh Q bắt người; mang Thanh Phong Tế Nguyệt để thoát combo.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 

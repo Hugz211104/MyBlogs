@@ -8,13 +8,13 @@ views: 1751
 isPremium: false
 difficulty: "Cơ bản"
 roles: ["DPS Tầm Xa"]
-bestFor: ["Giao Tranh PvP","PvP","Diện Rộng (AoE)","Tầm Xa"]
-weapons: [{"name":"Vô Danh Kiếm","icon":"/images/wwm/companion/weapon-image/nameless-sword-3.png"},{"name":"Thương Vô Danh","icon":"/images/wwm/companion/weapon-image/nameless-spear-3.png"}]
-weaponSet: {"name":"Bộ Ưng Dương (Hawkwing)","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
-armorSet: {"name":"Bộ Dịch Tướng (Formbend)","icon":"/images/wwm/companion/armor-sets/formbend-set.png"}
-priorityStats: ["Ngoại Công Tối Đa","Thế (Momentum)","Tỷ Lệ Hội Ý %","Kình (Power)"]
-innerWays: [{"name":"Dịch Thủy Ca (Morale Chant)","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Tấn công hoặc hồi máu có tỷ lệ nhận Dịch Thủy, tăng Xuyên Giáp Ngoại Công và sát thương/trị liệu trong 12 giây, cộng dồn tối đa 5 tầng (mỗi 2 giây tối đa 1 lần)."},{"name":"Biến Hình Kiếm (Sword Morph)","icon":"/images/wwm/companion/internal-arts/sword-morph.png","description":"Khi tụ lực Vô Danh Kiếm lúc đang có Khiên Chân Khí, phóng thêm nhiều đợt kiếm khí ở giai đoạn gồng 2. Giữ gồng sau giai đoạn 2 không tốn Thể lực; xả chiêu tiêu hao thêm Thể lực để tăng sát thương."},{"name":"Pháp Thiên Sơn (Mountain's Might)","icon":"/images/wwm/companion/internal-arts/mountain-s-might.png","description":"Kỹ năng Võ Học Hoành Tảo của Thương Vô Danh kích hoạt Cuồng Phong Vô Tận, tăng mức giảm tiêu hao Thể lực lên 20% trong 5 giây."},{"name":"Phá Điểm (Breaking Point)","icon":"/images/wwm/companion/internal-arts/breaking-point.png","description":"Gây sát thương Chí Mạng lên kẻ địch đang cạn Chân Khí tạo hiệu ứng Sụp Đổ, tăng Xuyên Giáp và Sát thương Chí Mạng trong 3 giây (tối đa 3 tầng)."}]
-mysticArts: [{"name":"Thanh Phong Giải Khống (Serene Breeze)","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Vận khí thoát khống chế ngay cả khi đang bị đánh; kẻ địch trúng đòn bị giảm hồi Thể lực và chịu sát thương theo thời gian."},{"name":"Đạp Vân Bộ (Cloud Steps)","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Bật nhảy cao áp sát hoặc giậm lên vai kẻ địch; hiệu quả với kỵ binh và kẻ địch mất thế."},{"name":"Kim Thiềm (Leaping Toad)","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Lộn ngược đẩy lùi địch rồi lao tới gây sát thương. Tái kích hoạt gắn Độc Thiềm; lần 3 tung Kim Thiềm Trụy."},{"name":"Toàn Phong Thương (Soaring Spin)","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Vận khí đâm xoáy kèm đòn bồi xoay vòng, gây sát thương cao và giảm khả năng hồi máu của địch."},{"name":"Triều Tịch Tiêu Âm (Flute of the Tides)","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Kỳ thuật công diện rộng: thả mưa nốt nhạc rồi ống sáo bay theo phát sóng âm đánh liên tục các mục tiêu lân cận."},{"name":"Quỷ Bộ (Ghostly Steps)","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Giảm 40% Thể lực tiêu hao của kỹ năng né mặt đất và tăng nhẹ thời gian Vô Địch (Untargetable)."},{"name":"Sư Tử Hống (Lion's Roar)","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Đập chuông lớn rồi phát tiếng gầm vang dội đánh nhiều nhịp diện rộng, nhận Giảm Sát Thương và Kiên Định."},{"name":"Long Tức (Dragon's Breath)","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu vào trạng thái Say rồi phun lửa 2 nhịp kèm Thiêu Đốt; nhận Giảm Sát Thương và Kiên Định."}]
+bestFor: ["Giao Tranh PvP","PvP","Phạm Vi (AoE)","Tầm Xa"]
+weapons: [{"name":"Kiếm Pháp Vô Danh","icon":"/images/wwm/companion/weapon-image/nameless-sword-3.png"},{"name":"Vô Danh Thương Pháp","icon":"/images/wwm/companion/weapon-image/nameless-spear-3.png"}]
+weaponSet: {"name":"Bộ Chim Cắt Bay","icon":"/images/wwm/companion/weapon-sets/hawkwing-set.png"}
+armorSet: {"name":"Bộ Dị Tướng","icon":"/images/wwm/companion/armor-sets/formbend-set.png"}
+priorityStats: ["Tấn Công Ngoại Công Tối Đa","Thế","Tỷ Lệ Hiểu Ý %","Kình"]
+innerWays: [{"name":"Dịch Thủy Ca","icon":"/images/wwm/companion/internal-arts/morale-chant.png","description":"Mỗi lần Tấn công hoặc Hồi phục (2s CD) nhận 1 tầng Dễ nước (+2 Xuyên phá ngoại công, +1% Sát thương và Hồi phục gây ra, 12s, tối đa 5 tầng)."},{"name":"Vô Danh Tâm Pháp","icon":"/images/wwm/companion/internal-arts/sword-morph.png","description":"Cường hóa kỹ năng tích lực Không nơi nương tựa (Kiếm Pháp Vô Danh): khi có Chân khí hộ thuẫn, tích lực đoạn 2 phóng thêm nhiều luồng kiếm khí và cho phép phóng bồi ngay trong 5s."},{"name":"Thiên Sơn Pháp","icon":"/images/wwm/companion/internal-arts/mountain-s-might.png","description":"Khi dùng Định càn khôn (Vô Danh Thương Pháp), tăng hồi thể lực lên 60 điểm, kéo dài Trường Phong lên 12s, giảm tiêu hao sức bền lên 20% và tăng Tỷ lệ Hiểu ý trực tiếp."},{"name":"Kết Cấu Đoạn Thạch","icon":"/images/wwm/companion/internal-arts/breaking-point.png","description":"Gây sát thương chí mạng lên kẻ thù kiệt sức nhận 1 tầng phân rã (3s, tối đa 3 tầng): mỗi tầng tăng 5 điểm xuyên phá ngoại công và 5% sát thương chí mạng."}]
+mysticArts: [{"name":"Thanh Phong Tế Nguyệt","icon":"/images/wwm/companion/mystic-arts/serene-breeze.png","description":"Dẫn chân khí bài trừ chướng khí, dùng được khi bị khống chế/im lặng; làm giảm tốc độ hồi sức bền mục tiêu và gây sát thương."},{"name":"Lăng Vân Đạp","icon":"/images/wwm/companion/mystic-arts/cloud-steps.png","description":"Ngoài chiến đấu: nhảy cao hoặc bay tới điểm đánh dấu. Trong chiến đấu: giẫm lên hai vai địch gây sát thương và đánh ngã."},{"name":"Kim Thiềm Đằng Dược·Nộ","icon":"/images/wwm/companion/mystic-arts/leaping-toad.png","description":"Nhảy lùi đẩy lùi kẻ thù gần đó và lao tới mục tiêu gây sát thương, tái kích hoạt gắn Độc Thiềm và kích hoạt nhảy lùi sau đó."},{"name":"Kỵ Long Hồi Mã","icon":"/images/wwm/companion/mystic-arts/soaring-spin.png","description":"Đâm ra rồi bất ngờ chuyển thế xoay vòng đâm kích chế ngự kẻ địch, gây sát thương và giảm hồi phục của mục tiêu."},{"name":"Tiêu Ngâm Thiên Lãng","icon":"/images/wwm/companion/mystic-arts/flute-of-the-tides.png","description":"Thổi ống tiêu kéo âm luật tạo xung kích phạm vi; sau đó ống tiêu bay theo liên tục phát âm luật tấn công mục tiêu xung quanh."},{"name":"Âm Dương Mê Tông Bộ","icon":"/images/wwm/companion/mystic-arts/ghostly-steps.png","description":"Di chuyển linh hoạt nhận trạng thái Mê tung: kỹ năng Tránh né trên mặt đất giảm tiêu hao sức bền."},{"name":"Sư Hống Chính Thanh·Trịch","icon":"/images/wwm/companion/mystic-arts/lion-s-roar.png","description":"Mượn Kim Cương Hồng Chung đập xuống gây sát thương rồi phát âm thanh chấn động như sư tử uy phục bách thú."},{"name":"Thần Long Phun Lửa·Cháy Tối","icon":"/images/wwm/companion/mystic-arts/dragon-s-breath.png","description":"Uống rượu mạnh vào trạng thái Say rượu, phun rượu vào gậy lửa hóa thành Rồng lửa gây Thiêu Đốt phía trước."}]
 summary: "Cập nhật mới nhất: Tháng 6/2026"
 sourceUrl: "https://wherewindsmeet-companion.com/community-builds/6a25fbfda7a5731114706e42"
 ---
@@ -22,19 +22,19 @@ sourceUrl: "https://wherewindsmeet-companion.com/community-builds/6a25fbfda7a573
 ## Ghi chú từ tác giả
 
 **Thứ tự ưu tiên chỉ số:**
-Ngoại Công Tối Đa > Thế > Hội Ý > Kình > Chính Xác > Võ Học Kiếm > Sát thương lên Người Chơi > Minh Kim Tối Đa > Tăng toàn bộ Võ Học.
+Tấn Công Ngoại Công Tối Đa > Thế > Hiểu Ý > Kình > Chính Xác > Võ Học Kiếm > Sát thương lên Người Chơi > Minh Kim Tối Đa > Tăng hiệu quả toàn bộ Võ Học.
 
 **Điều luật trang bị (Attunements):**
-- **Vũ khí 1:** Hồi Thể Lực + Kiên Định khi Xử Quyết
-- **Vũ khí 2:** Xuyên Giáp Ngoại Công
-- **Ngọc Bội:** Vô Danh Kiếm Tụ Lực tăng 12% sát thương Sinh Lực
-- **Bùa (Charm):** Xuyên Giáp Ngoại Công
-- **Mũ:** Nhận 2.8 giây Kiên Định sau khi dùng chiêu giải khống
-- **Giáp Chân:** Tăng sát thương Tụ Lực Vô Danh Kiếm
+- **Vũ khí 1:** Hồi Sức Bền + Kiên Cường khi Xử Quyết
+- **Vũ khí 2:** Xuyên Phá Ngoại Công
+- **Ngọc Bội:** Kiếm Pháp Vô Danh Tụ Lực tăng 12% sát thương Khí Huyết
+- **Bùa (Charm):** Xuyên Phá Ngoại Công
+- **Mũ:** Nhận 2.8 giây Kiên Cường sau khi dùng chiêu giải khống
+- **Giáp Chân:** Tăng sát thương Tụ Lực Kiếm Pháp Vô Danh
 - **Áo:** Giảm sát thương chịu khi trúng chiêu Võ Học
-- **Hộ Uyển:** Tăng sát thương Tụ Lực Vô Danh Kiếm
+- **Hộ Uyển:** Tăng sát thương Tụ Lực Kiếm Pháp Vô Danh
 
-Mục tiêu của build là tối đa sát thương kiếm khí tụ lực của Vô Danh Kiếm mà không bỏ lỡ các thiên phú PvP thiết yếu. Có thể đổi Bộ Dịch Tướng sang Bộ Bình Thủy nếu bang thiếu người chơi Vô Danh Kiếm.
+Mục tiêu của build là tối đa sát thương kiếm khí tụ lực của Kiếm Pháp Vô Danh mà không bỏ lỡ các thiên phú PvP thiết yếu. Có thể đổi Bộ Dị Tướng sang Bộ Giang Ninh nếu bang thiếu người chơi Kiếm Pháp Vô Danh.
 
 ## Hướng dẫn chi tiết & Ghi chú cá nhân
 
