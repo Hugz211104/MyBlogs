@@ -39,6 +39,7 @@ const allDifficulties = Array.from(
         </div>
 
         <div class="cb-actions">
+          <a href="/builds/community/new" class="btn-primary">+ Tạo Build mới</a>
           <a href="/builds" class="btn-secondary">← Giáo án của Hưng</a>
           <a href="/builds/calculator" class="btn-secondary">Máy tính sát thương</a>
         </div>
@@ -234,6 +235,102 @@ const allDifficulties = Array.from(
       el?.addEventListener('input', applyFilterAndSort);
       el?.addEventListener('change', applyFilterAndSort);
     });
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadUserBuilds() {
+      try {
+        const res = await fetch('/api/builds');
+        if (!res.ok) return;
+        const { builds } = await res.json();
+        if (!Array.isArray(builds) || builds.length === 0) return;
+
+        for (const b of builds) {
+          const roles = JSON.parse(b.roles_json || '[]');
+          const bestFor = JSON.parse(b.best_for_json || '[]');
+          const weapons = JSON.parse(b.weapons_json || '[]');
+          const ws = b.weapon_set_json ? JSON.parse(b.weapon_set_json) : null;
+          const as = b.armor_set_json ? JSON.parse(b.armor_set_json) : null;
+          const iws = JSON.parse(b.inner_ways_json || '[]');
+          const mas = JSON.parse(b.mystic_arts_json || '[]');
+
+          const a = document.createElement('a');
+          a.href = `/builds/community/view?id=${encodeURIComponent(b.id)}`;
+          a.className = 'cb-card surface';
+          a.dataset.search = [
+            b.title,
+            b.owner_name,
+            b.summary,
+            ws?.name || '',
+            as?.name || '',
+            ...weapons.map((w) => w.name),
+            ...roles,
+            ...bestFor,
+          ]
+            .join(' ')
+            .toLowerCase();
+          a.dataset.weapons = weapons.map((w) => w.name.toLowerCase()).join('|');
+          a.dataset.roles = roles.map((r) => r.toLowerCase()).join('|');
+          a.dataset.diff = (b.difficulty || '').toLowerCase();
+          a.dataset.date = String(new Date(b.created_at).getTime());
+          a.dataset.views = '0';
+          a.dataset.rating = '0';
+
+          a.innerHTML = `
+            <div class="cb-card-top">
+              <span class="cb-author">Tác giả: ${esc(b.owner_name)}</span>
+              <span class="cb-metrics num">Cộng đồng mới</span>
+            </div>
+            <h2 class="cb-card-title">${esc(b.title)}</h2>
+            ${
+              weapons.length
+                ? `<div class="cb-weapons">${weapons
+                    .map(
+                      (w) => `<span class="cb-weapon-pill">${w.icon ? `<img src="${esc(w.icon)}" alt="" width="20" height="20" loading="lazy" />` : ''}<span>${esc(w.name)}</span></span>`
+                    )
+                    .join('')}</div>`
+                : ''
+            }
+            ${
+              ws || as
+                ? `<div class="cb-sets">${ws ? `<span class="cb-set-pill">${ws.icon ? `<img src="${esc(ws.icon)}" alt="" width="18" height="18" loading="lazy" />` : ''}<span>${esc(ws.name)}</span></span>` : ''}${as ? `<span class="cb-set-pill">${as.icon ? `<img src="${esc(as.icon)}" alt="" width="18" height="18" loading="lazy" />` : ''}<span>${esc(as.name)}</span></span>` : ''}</div>`
+                : ''
+            }
+            ${
+              iws.length || mas.length
+                ? `<div class="cb-icons-row">${iws
+                    .slice(0, 4)
+                    .map((ia) => `<span class="cb-mini-icon">${ia.icon ? `<img src="${esc(ia.icon)}" alt="" width="24" height="24" loading="lazy" />` : ''}</span>`)
+                    .join('')}${mas
+                    .slice(0, 4)
+                    .map((ma) => `<span class="cb-mini-icon">${ma.icon ? `<img src="${esc(ma.icon)}" alt="" width="24" height="24" loading="lazy" />` : ''}</span>`)
+                    .join('')}</div>`
+                : ''
+            }
+            <div class="cb-card-foot">
+              <div class="cb-tags">
+                ${b.difficulty ? `<span class="cb-tag">${esc(b.difficulty)}</span>` : ''}
+                ${roles.slice(0, 2).map((r) => `<span class="cb-tag">${esc(r)}</span>`).join('')}
+              </div>
+              <span class="cb-date num">${new Date(b.created_at).toLocaleDateString('vi-VN')}</span>
+            </div>
+          `;
+          cards.unshift(a);
+          grid.prepend(a);
+        }
+        applyFilterAndSort();
+      } catch {
+        // Ignore if Worker API is not yet bound
+      }
+    }
+
+    loadUserBuilds();
   })();
 </script>
 

@@ -1,5 +1,6 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
+import CommentsBox from '@/components/CommentsBox.astro';
 import ArticleLayout from '@/layouts/ArticleLayout.astro';
 import { estimateReadingMinutes } from '@/lib/posts';
 
@@ -171,6 +172,7 @@ const tags = [
   </section>
 
   <Content />
+  <CommentsBox buildId={entry.slug} />
 </ArticleLayout>
 
 <style>

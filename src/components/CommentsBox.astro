@@ -1,0 +1,333 @@
+---
+interface Props {
+  buildId: string;
+}
+
+const { buildId } = Astro.props;
+---
+
+<section class="comments-box" id="comments-root" data-build-id={buildId} aria-label="Bình luận">
+  <div class="cmt-head">
+    <h2 class="cmt-title">Bình luận (<span id="cmt-count">0</span>)</h2>
+    <div class="cmt-auth" id="cmt-auth">
+      <a href="#" id="cmt-login-btn" class="btn-secondary cmt-discord-btn">
+        Đăng nhập bằng Discord
+      </a>
+    </div>
+  </div>
+
+  <form class="cmt-form" id="cmt-form" hidden>
+    <textarea
+      id="cmt-input"
+      class="cmt-textarea"
+      rows="3"
+      maxlength="1000"
+      placeholder="Viết bình luận, góp ý rotation hoặc hỏi về bộ build này..."
+      required
+    ></textarea>
+    <div class="cmt-form-foot">
+      <span class="cmt-hint" id="cmt-status"></span>
+      <button type="submit" class="btn-primary cmt-submit">Gửi bình luận</button>
+    </div>
+  </form>
+
+  <p class="cmt-login-note" id="cmt-login-note">
+    Đăng nhập bằng tài khoản Discord để bình luận hoặc tạo build mới.
+  </p>
+
+  <div class="cmt-list" id="cmt-list">
+    <p class="cmt-empty">Đang tải bình luận...</p>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('comments-root');
+    if (!root) return;
+
+    const authEl = document.getElementById('cmt-auth');
+    const formEl = document.getElementById('cmt-form');
+    const inputEl = document.getElementById('cmt-input');
+    const statusEl = document.getElementById('cmt-status');
+    const loginNoteEl = document.getElementById('cmt-login-note');
+    const listEl = document.getElementById('cmt-list');
+    const countEl = document.getElementById('cmt-count');
+
+    let currentUser = null;
+
+    function getBuildId() {
+      const explicit = root.getAttribute('data-build-id') || '';
+      if (explicit) return explicit;
+      return new URLSearchParams(window.location.search).get('id') || '';
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatTime(iso) {
+      try {
+        return new Date(iso).toLocaleString('vi-VN', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function renderAuth() {
+      const returnTo = encodeURIComponent(window.location.pathname + window.location.search);
+      if (!authEl) return;
+      if (currentUser) {
+        authEl.innerHTML = `
+          <div class="cmt-user">
+            <img src="${esc(currentUser.avatar)}" alt="" width="24" height="24" class="cmt-avatar" />
+            <span>${esc(currentUser.globalName || currentUser.username)}</span>
+            <button type="button" id="cmt-logout-btn" class="cmt-logout">Đăng xuất</button>
+          </div>
+        `;
+        document.getElementById('cmt-logout-btn')?.addEventListener('click', async () => {
+          await fetch('/api/auth/logout', { method: 'POST' });
+          window.location.reload();
+        });
+        if (formEl) formEl.hidden = false;
+        if (loginNoteEl) loginNoteEl.hidden = true;
+      } else {
+        authEl.innerHTML = `<a href="/api/auth/discord?returnTo=${returnTo}" class="btn-secondary cmt-discord-btn">Đăng nhập bằng Discord</a>`;
+        if (formEl) formEl.hidden = true;
+        if (loginNoteEl) loginNoteEl.hidden = false;
+      }
+    }
+
+    function renderComments(comments) {
+      if (countEl) countEl.textContent = String(comments.length);
+      if (!listEl) return;
+      if (comments.length === 0) {
+        listEl.innerHTML = '<p class="cmt-empty">Chưa có bình luận nào. Hãy là người đầu tiên góp ý!</p>';
+        return;
+      }
+      listEl.innerHTML = comments
+        .map((c) => {
+          const canDelete = currentUser && (currentUser.id === c.user_id || currentUser.isAdmin);
+          return `
+            <article class="cmt-item" data-id="${esc(c.id)}">
+              <div class="cmt-item-head">
+                <div class="cmt-user">
+                  ${c.avatar ? `<img src="${esc(c.avatar)}" alt="" width="24" height="24" class="cmt-avatar" />` : ''}
+                  <strong>${esc(c.username)}</strong>
+                </div>
+                <div class="cmt-item-right">
+                  <span class="cmt-time num">${esc(formatTime(c.created_at))}</span>
+                  ${canDelete ? `<button type="button" class="cmt-del" data-del-id="${esc(c.id)}">Xóa</button>` : ''}
+                </div>
+              </div>
+              <p class="cmt-body">${esc(c.body).replace(/\n/g, '<br />')}</p>
+            </article>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-del-id]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const cid = btn.getAttribute('data-del-id');
+          if (!cid || !confirm('Xóa bình luận này?')) return;
+          const res = await fetch(`/api/comments?id=${encodeURIComponent(cid)}`, { method: 'DELETE' });
+          if (res.ok) loadAll();
+        });
+      });
+    }
+
+    async function loadAll() {
+      const bid = getBuildId();
+      try {
+        const [meRes, cmtRes] = await Promise.all([
+          fetch('/api/auth/me'),
+          bid ? fetch(`/api/comments?buildId=${encodeURIComponent(bid)}`) : Promise.resolve(null),
+        ]);
+        if (meRes.ok) {
+          const meData = await meRes.json();
+          currentUser = meData.user || null;
+        }
+        renderAuth();
+        if (cmtRes && cmtRes.ok) {
+          const cmtData = await cmtRes.json();
+          renderComments(cmtData.comments || []);
+        } else if (listEl) {
+          listEl.innerHTML = '<p class="cmt-empty">Chưa kết nối API bình luận (D1 chưa cấu hình).</p>';
+        }
+      } catch {
+        renderAuth();
+        if (listEl) listEl.innerHTML = '<p class="cmt-empty">Không tải được bình luận.</p>';
+      }
+    }
+
+    formEl?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const bid = getBuildId();
+      const body = (inputEl?.value || '').trim();
+      if (!bid || !body) return;
+      if (statusEl) statusEl.textContent = 'Đang gửi...';
+      try {
+        const res = await fetch('/api/comments', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ buildId: bid, body }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (statusEl) statusEl.textContent = data.error || 'Gửi bình luận thất bại.';
+          return;
+        }
+        if (inputEl) inputEl.value = '';
+        if (statusEl) statusEl.textContent = '';
+        await loadAll();
+      } catch {
+        if (statusEl) statusEl.textContent = 'Lỗi kết nối máy chủ.';
+      }
+    });
+
+    loadAll();
+  })();
+</script>
+
+<style>
+  .comments-box {
+    margin-top: var(--space-8);
+    padding: var(--space-5);
+    border-radius: var(--radius-card, 12px);
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+  }
+
+  .cmt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-4);
+  }
+
+  .cmt-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+  }
+
+  .cmt-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+  }
+
+  .cmt-avatar {
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .cmt-logout,
+  .cmt-del {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+
+  .cmt-logout:hover,
+  .cmt-del:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+  }
+
+  .cmt-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .cmt-textarea {
+    width: 100%;
+    padding: var(--space-3);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-subtle, rgba(255, 255, 255, 0.03));
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    resize: vertical;
+  }
+
+  .cmt-form-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .cmt-hint {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cmt-login-note,
+  .cmt-empty {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .cmt-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cmt-item {
+    padding: var(--space-3);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-subtle, rgba(255, 255, 255, 0.02));
+  }
+
+  .cmt-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .cmt-item-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cmt-time {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .cmt-body {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--text-secondary);
+    word-break: break-word;
+  }
+</style>

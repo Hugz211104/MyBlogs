@@ -1,0 +1,331 @@
+---
+import CommentsBox from '@/components/CommentsBox.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Chi tiết Bộ Build Cộng Đồng — Where Winds Meet"
+  description="Xem chi tiết Vũ khí, Bộ trang bị, Chỉ số ưu tiên, Tâm Pháp, Kỳ Thuật và bình luận."
+>
+  <div class="container page-wrap">
+    <div class="vb-nav">
+      <a href="/builds/community" class="vb-back">← Thư viện Community Builds</a>
+      <div class="vb-owner-actions" id="vb-owner-actions" hidden>
+        <a href="#" id="vb-edit-link" class="btn-secondary">Chỉnh sửa</a>
+        <button type="button" id="vb-del-btn" class="vb-del-btn">Xóa build</button>
+      </div>
+    </div>
+
+    <div id="vb-root">
+      <p class="vb-loading">Đang tải thông tin bộ build...</p>
+    </div>
+
+    <CommentsBox buildId="" />
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const id = new URLSearchParams(window.location.search).get('id') || '';
+    const root = document.getElementById('vb-root');
+    const actionsEl = document.getElementById('vb-owner-actions');
+    const editLink = document.getElementById('vb-edit-link');
+    const delBtn = document.getElementById('vb-del-btn');
+
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function load() {
+      if (!id || !root) {
+        if (root) root.innerHTML = '<p class="vb-loading">Không tìm thấy ID bộ build.</p>';
+        return;
+      }
+
+      try {
+        const [meRes, bRes] = await Promise.all([
+          fetch('/api/auth/me'),
+          fetch(`/api/builds/item?id=${encodeURIComponent(id)}`),
+        ]);
+        if (!bRes.ok) {
+          root.innerHTML = '<p class="vb-loading">Bộ build không tồn tại hoặc đã bị xóa.</p>';
+          return;
+        }
+        const { build } = await bRes.json();
+        const me = meRes.ok ? (await meRes.json()).user : null;
+
+        document.title = `${build.title} — Hưng's Blog`;
+
+        if (me && (me.id === build.owner_id || me.isAdmin) && actionsEl) {
+          actionsEl.hidden = false;
+          if (editLink) editLink.href = `/builds/community/new?edit=${encodeURIComponent(build.id)}`;
+          delBtn?.addEventListener('click', async () => {
+            if (!confirm('Bạn chắc chắn muốn xóa bộ build này?')) return;
+            const r = await fetch(`/api/builds?id=${encodeURIComponent(build.id)}`, { method: 'DELETE' });
+            if (r.ok) window.location.href = '/builds/community';
+          });
+        }
+
+        const roles = JSON.parse(build.roles_json || '[]');
+        const bestFor = JSON.parse(build.best_for_json || '[]');
+        const weapons = JSON.parse(build.weapons_json || '[]');
+        const ws = build.weapon_set_json ? JSON.parse(build.weapon_set_json) : null;
+        const as = build.armor_set_json ? JSON.parse(build.armor_set_json) : null;
+        const stats = JSON.parse(build.priority_stats_json || '[]');
+        const innerWays = JSON.parse(build.inner_ways_json || '[]');
+        const mysticArts = JSON.parse(build.mystic_arts_json || '[]');
+
+        root.innerHTML = `
+          <header class="vb-header">
+            <h1 class="vb-title">${esc(build.title)}</h1>
+            ${build.summary ? `<p class="vb-summary">${esc(build.summary)}</p>` : ''}
+            <div class="vb-meta">
+              <span class="lo-pill">Tác giả: ${esc(build.owner_name)}</span>
+              ${build.difficulty ? `<span class="lo-pill">Độ khó: ${esc(build.difficulty)}</span>` : ''}
+              ${roles.map((r) => `<span class="lo-pill">${esc(r)}</span>`).join('')}
+              ${bestFor.map((b) => `<span class="lo-pill">${esc(b)}</span>`).join('')}
+            </div>
+          </header>
+
+          <section class="loadout-box">
+            <div class="loadout-grid">
+              <div class="lo-panel">
+                <h2 class="lo-heading">Vũ Khí</h2>
+                <div class="lo-items">
+                  ${
+                    weapons.length
+                      ? weapons
+                          .map(
+                            (w, idx) => `
+                        <div class="lo-item">
+                          ${w.icon ? `<img src="${esc(w.icon)}" alt="" width="40" height="40" class="lo-icon" />` : ''}
+                          <div>
+                            <div class="lo-sub">${idx === 0 ? 'Vũ khí chính' : 'Vũ khí phụ'}</div>
+                            <div class="lo-name">${esc(w.name)}</div>
+                          </div>
+                        </div>`
+                          )
+                          .join('')
+                      : '<p class="lo-empty">Chưa chọn vũ khí.</p>'
+                  }
+                </div>
+              </div>
+
+              <div class="lo-panel">
+                <h2 class="lo-heading">Bộ Trang Bị</h2>
+                <div class="lo-items">
+                  ${
+                    ws
+                      ? `<div class="lo-item">${ws.icon ? `<img src="${esc(ws.icon)}" width="40" height="40" class="lo-icon" alt="" />` : ''}<div><div class="lo-sub">Bộ Vũ Khí</div><div class="lo-name">${esc(ws.name)}</div></div></div>`
+                      : '<p class="lo-empty">Chưa chọn bộ vũ khí.</p>'
+                  }
+                  ${
+                    as
+                      ? `<div class="lo-item">${as.icon ? `<img src="${esc(as.icon)}" width="40" height="40" class="lo-icon" alt="" />` : ''}<div><div class="lo-sub">Bộ Phòng Cụ</div><div class="lo-name">${esc(as.name)}</div></div></div>`
+                      : '<p class="lo-empty">Chưa chọn bộ phòng cụ.</p>'
+                  }
+                </div>
+              </div>
+            </div>
+
+            ${
+              stats.length
+                ? `<div class="lo-panel"><h2 class="lo-heading">Chỉ Số Ưu Tiên</h2><div class="lo-stats">${stats
+                    .map((s, i) => `<span class="lo-stat-chip"><span class="num">${i + 1}.</span> ${esc(s)}</span>`)
+                    .join('')}</div></div>`
+                : ''
+            }
+
+            ${
+              innerWays.length
+                ? `<div class="lo-panel"><h2 class="lo-heading">Tâm Pháp (${innerWays.length})</h2><div class="lo-cards">${innerWays
+                    .map(
+                      (ia) => `<div class="lo-card"><div class="lo-card-head">${ia.icon ? `<img src="${esc(ia.icon)}" width="40" height="40" class="lo-icon" alt="" />` : ''}<strong class="lo-name">${esc(ia.name)}</strong></div>${ia.description ? `<p class="lo-desc">${esc(ia.description)}</p>` : ''}</div>`
+                    )
+                    .join('')}</div></div>`
+                : ''
+            }
+
+            ${
+              mysticArts.length
+                ? `<div class="lo-panel"><h2 class="lo-heading">Kỳ Thuật (${mysticArts.length})</h2><div class="lo-cards">${mysticArts
+                    .map(
+                      (ma) => `<div class="lo-card"><div class="lo-card-head">${ma.icon ? `<img src="${esc(ma.icon)}" width="40" height="40" class="lo-icon" alt="" />` : ''}<strong class="lo-name">${esc(ma.name)}</strong></div>${ma.description ? `<p class="lo-desc">${esc(ma.description)}</p>` : ''}</div>`
+                    )
+                    .join('')}</div></div>`
+                : ''
+            }
+
+            ${
+              build.description
+                ? `<div class="lo-panel"><h2 class="lo-heading">Hướng dẫn & Rotation</h2><div class="vb-desc">${esc(build.description).replace(/\n/g, '<br />')}</div></div>`
+                : ''
+            }
+          </section>
+        `;
+      } catch {
+        root.innerHTML = '<p class="vb-loading">Không thể tải bộ build.</p>';
+      }
+    }
+
+    load();
+  })();
+</script>
+
+<style>
+  .vb-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+  }
+  .vb-back {
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .vb-owner-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .vb-del-btn {
+    padding: 6px 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid #d46a6a;
+    background: transparent;
+    color: #e28787;
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+  .vb-header {
+    margin-bottom: var(--space-5);
+  }
+  .vb-title {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 500;
+  }
+  .vb-summary {
+    margin: 0 0 var(--space-3);
+    color: var(--text-secondary);
+  }
+  .vb-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .vb-desc {
+    font-size: var(--text-sm);
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+  .vb-loading {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+  .loadout-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .loadout-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .lo-panel {
+    padding: var(--space-4);
+    border-radius: var(--radius-card, 12px);
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+  }
+  .lo-heading {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 500;
+  }
+  .lo-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .lo-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .lo-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .lo-sub {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+  .lo-name {
+    font-size: var(--text-sm);
+  }
+  .lo-pill {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .lo-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lo-stat-chip {
+    padding: 4px 10px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+  .lo-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .lo-card {
+    padding: var(--space-3);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+  }
+  .lo-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .lo-desc {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  @media (max-width: 760px) {
+    .loadout-grid,
+    .lo-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
