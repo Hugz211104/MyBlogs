@@ -187,4 +187,28 @@ Nếu **Ngưng Thần Chương** chưa đạt Lv6, hãy thay bằng 2 tâm pháp
 
 Dùng đòn tụ lực nối tiếp sau **Q Thương** hoặc **Q Kiếm** thay vì đứng chờ toàn bộ hoạt ảnh kết thúc giúp vào vòng xoay DPS nhanh hơn đáng kể. Tuy nhiên, không phải kỹ năng nào cũng nên ngắt ngay lập tức — hãy xác nhận hiệu ứng (như *Trường Phong*) đã được áp dụng rồi mới giải thế/ngắt hoạt ảnh để tránh mất buff.
 
+### Video Rotation Thực Chiến (1 Phút · 79–82 Kiếm / 108k)
+
+<div class="video-embed">
+  <div class="video-frame">
+    <iframe
+      src="https://drive.google.com/file/d/1kRMLAjmJ9Lay9hGTB5SUzgHvDEbpn3vP/preview"
+      title="Video Rotation Vô Danh 1 Phút (79–82 Kiếm · 108k)"
+      loading="lazy"
+      allow="autoplay; fullscreen"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <div class="video-caption">
+    <span>Rotation Vô Danh 1 phút · 79–82 Kiếm / 108k (1080p)</span>
+    <a
+      href="https://drive.google.com/file/d/1kRMLAjmJ9Lay9hGTB5SUzgHvDEbpn3vP/view?usp=drivesdk"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Mở trên Google Drive
+    </a>
+  </div>
+</div>
+
 ![Meme dẫn đường kho báu](/images/wwm/vo-danh/image11.png)
