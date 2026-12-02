@@ -48,7 +48,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           <span id="cd-next-meta" class="cd-next-meta"></span>
         </div>
         <div class="cd-quick-actions">
-          <button type="button" id="cd-copy-next" class="btn-primary">Copy &amp; Đánh dấu đã dùng</button>
+          <button type="button" id="cd-pip-btn" class="btn-primary">Chế độ nổi (PiP) · Nhập từng code</button>
+          <button type="button" id="cd-copy-next" class="btn-secondary">Copy &amp; Tiếp theo</button>
           <button type="button" id="cd-copy-all" class="btn-secondary">Copy tất cả chưa dùng</button>
         </div>
       </div>
@@ -73,6 +74,23 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     <div id="cd-status" class="cd-status">Đang tải danh sách giftcode...</div>
     <div id="cd-grid" class="cd-grid"></div>
   </div>
+
+  <div id="cd-hud" class="surface cd-hud" hidden aria-live="polite">
+    <div class="cd-hud-top">
+      <span id="cd-hud-prog" class="cd-hud-prog num">0 / 0</span>
+      <span class="cd-hud-hint">Bấm 1 chạm để copy &amp; chuyển code</span>
+      <button type="button" id="cd-hud-close" class="cd-hud-close" aria-label="Đóng thanh nhập nhanh">✕</button>
+    </div>
+    <div class="cd-hud-mid">
+      <code id="cd-hud-code" class="cd-hud-code">...</code>
+      <span id="cd-hud-copied" class="cd-hud-copied" hidden>Đã copy!</span>
+    </div>
+    <div class="cd-hud-actions">
+      <button type="button" id="cd-hud-prev" class="cd-hud-sub">← Lùi</button>
+      <button type="button" id="cd-hud-next" class="cd-hud-main">Copy &amp; Tiếp →</button>
+      <button type="button" id="cd-hud-skip" class="cd-hud-sub">Bỏ qua</button>
+    </div>
+  </div>
 </BaseLayout>
 
 <script is:inline>
@@ -87,7 +105,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     const nextMetaEl = document.getElementById('cd-next-meta');
     const copyNextBtn = document.getElementById('cd-copy-next');
     const copyAllBtn = document.getElementById('cd-copy-all');
+    const pipBtn = document.getElementById('cd-pip-btn');
     const resetBtn = document.getElementById('cd-reset-used');
+    const hudEl = document.getElementById('cd-hud');
+    const hudCodeEl = document.getElementById('cd-hud-code');
+    const hudProgEl = document.getElementById('cd-hud-prog');
+    const hudCopiedEl = document.getElementById('cd-hud-copied');
+    const hudNextBtn = document.getElementById('cd-hud-next');
+    const hudPrevBtn = document.getElementById('cd-hud-prev');
+    const hudSkipBtn = document.getElementById('cd-hud-skip');
+    const hudCloseBtn = document.getElementById('cd-hud-close');
+
+    let pipWin = null;
+    let queueHistory = [];
 
     let activeList = [];
     let expiredList = [];
@@ -132,15 +162,107 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       return days > 0 ? `Còn ${days} ngày` : `Còn ${hrs} giờ`;
     }
 
-    async function copyText(text, btn) {
+    async function reliableCopy(text, targetDoc = document) {
+      const win = targetDoc.defaultView || window;
       try {
-        await navigator.clipboard.writeText(text);
-        if (btn) {
-          const old = btn.textContent;
-          btn.textContent = 'Đã copy!';
-          setTimeout(() => { btn.textContent = old; }, 1200);
+        if (win.navigator?.clipboard?.writeText) {
+          await win.navigator.clipboard.writeText(text);
+          return true;
         }
       } catch {}
+      try {
+        if (navigator?.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {}
+      try {
+        const ta = targetDoc.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+        targetDoc.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = targetDoc.execCommand('copy');
+        targetDoc.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function copyText(text, btn) {
+      const ok = await reliableCopy(text, document);
+      if (ok && btn) {
+        const old = btn.textContent;
+        btn.textContent = 'Đã copy!';
+        setTimeout(() => { btn.textContent = old; }, 1200);
+      }
+    }
+
+    function getCurrentQueueCode() {
+      const unused = activeList.filter((x) => !usedSet.has(x.code));
+      return unused.length > 0 ? unused[0].code : null;
+    }
+
+    function syncMiniViews(justCopiedCode = '') {
+      const total = activeList.length;
+      const usedCount = activeList.filter((x) => usedSet.has(x.code)).length;
+      const current = getCurrentQueueCode();
+      const progText = total ? `${usedCount}/${total} đã dùng · còn ${total - usedCount}` : '0/0';
+
+      if (hudEl && !hudEl.hidden) {
+        hudProgEl.textContent = progText;
+        hudCodeEl.textContent = current || 'Đã hết code chưa dùng!';
+        hudNextBtn.disabled = !current;
+        hudSkipBtn.disabled = !current;
+        hudPrevBtn.disabled = queueHistory.length === 0;
+        if (justCopiedCode) {
+          hudCopiedEl.textContent = `Đã copy: ${justCopiedCode}`;
+          hudCopiedEl.hidden = false;
+        }
+      }
+
+      if (pipWin && !pipWin.closed) {
+        const d = pipWin.document;
+        const pProg = d.getElementById('pip-prog');
+        const pCode = d.getElementById('pip-code');
+        const pMsg = d.getElementById('pip-msg');
+        const pNext = d.getElementById('pip-next');
+        const pSkip = d.getElementById('pip-skip');
+        const pPrev = d.getElementById('pip-prev');
+        if (pProg) pProg.textContent = progText;
+        if (pCode) pCode.textContent = current || 'Đã hết code chưa dùng!';
+        if (pNext) pNext.disabled = !current;
+        if (pSkip) pSkip.disabled = !current;
+        if (pPrev) pPrev.disabled = queueHistory.length === 0;
+        if (pMsg && justCopiedCode) {
+          pMsg.textContent = `✓ Đã copy ${justCopiedCode} — dán vào game rồi bấm tiếp!`;
+        }
+      }
+    }
+
+    async function advanceQueue({ copy = true, docForCopy = document } = {}) {
+      const current = getCurrentQueueCode();
+      if (!current) return;
+      if (copy) {
+        await reliableCopy(current, docForCopy);
+      }
+      queueHistory.push(current);
+      usedSet.add(current);
+      saveUsed();
+      render();
+      syncMiniViews(copy ? current : '');
+    }
+
+    function rewindQueue() {
+      const prev = queueHistory.pop();
+      if (!prev) return;
+      usedSet.delete(prev);
+      saveUsed();
+      render();
+      syncMiniViews('');
     }
 
     function updateStats() {
@@ -162,6 +284,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         nextCodeEl.textContent = 'Đã dùng hết!';
         nextMetaEl.textContent = '';
       }
+      syncMiniViews('');
     }
 
     function render() {
@@ -243,14 +366,84 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       }
     });
 
-    copyNextBtn?.addEventListener('click', async () => {
-      const unused = activeList.filter((x) => !usedSet.has(x.code));
-      if (!unused.length) return;
-      const code = unused[0].code;
-      await copyText(code, copyNextBtn);
-      usedSet.add(code);
-      saveUsed();
-      render();
+    copyNextBtn?.addEventListener('click', () => advanceQueue({ copy: true, docForCopy: document }));
+
+    hudNextBtn?.addEventListener('click', () => advanceQueue({ copy: true, docForCopy: document }));
+    hudSkipBtn?.addEventListener('click', () => advanceQueue({ copy: false }));
+    hudPrevBtn?.addEventListener('click', rewindQueue);
+    hudCloseBtn?.addEventListener('click', () => { hudEl.hidden = true; });
+
+    pipBtn?.addEventListener('click', async () => {
+      if ('documentPictureInPicture' in window) {
+        try {
+          if (pipWin && !pipWin.closed) {
+            pipWin.focus();
+            return;
+          }
+          pipWin = await window.documentPictureInPicture.requestWindow({ width: 360, height: 230 });
+          const d = pipWin.document;
+          d.head.innerHTML = `
+            <meta charset="utf-8" />
+            <title>Nhập Code WWM (PiP)</title>
+            <style>
+              * { box-sizing: border-box; }
+              body {
+                margin: 0; padding: 14px;
+                font-family: system-ui, -apple-system, sans-serif;
+                background: #161c1a; color: #e3e2da;
+                display: flex; flex-direction: column; gap: 10px; height: 100vh;
+              }
+              .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #9ea69c; }
+              .code {
+                padding: 10px 12px; border-radius: 8px;
+                background: #0f1412; border: 1px solid rgba(227,226,218,0.16);
+                color: #9fc7b8; font-family: ui-monospace, monospace;
+                font-size: 18px; font-weight: 700; text-align: center;
+                letter-spacing: 0.05em; user-select: all;
+              }
+              .msg { font-size: 11px; color: #9fc7b8; min-height: 15px; text-align: center; }
+              .row { display: flex; gap: 8px; margin-top: auto; }
+              button {
+                appearance: none; border-radius: 8px; padding: 10px 12px;
+                font-size: 13px; font-weight: 600; cursor: pointer;
+              }
+              button:disabled { opacity: 0.45; cursor: not-allowed; }
+              .main { flex: 1; background: #9fc7b8; color: #161c1a; border: none; }
+              .main:hover:not(:disabled) { filter: brightness(1.06); }
+              .sub { background: #1f2725; color: #e3e2da; border: 1px solid rgba(227,226,218,0.16); }
+            </style>
+          `;
+          d.body.innerHTML = `
+            <div class="top">
+              <span id="pip-prog">0/0</span>
+              <span>Always-on-top · Enter để copy</span>
+            </div>
+            <div id="pip-code" class="code">...</div>
+            <div id="pip-msg" class="msg">Bấm nút dưới để copy &amp; chuyển code tiếp</div>
+            <div class="row">
+              <button type="button" id="pip-prev" class="sub">← Lùi</button>
+              <button type="button" id="pip-next" class="main">Copy &amp; Tiếp →</button>
+              <button type="button" id="pip-skip" class="sub">Bỏ qua</button>
+            </div>
+          `;
+          d.getElementById('pip-next').addEventListener('click', () => advanceQueue({ copy: true, docForCopy: d }));
+          d.getElementById('pip-skip').addEventListener('click', () => advanceQueue({ copy: false }));
+          d.getElementById('pip-prev').addEventListener('click', rewindQueue);
+          d.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              advanceQueue({ copy: true, docForCopy: d });
+            }
+          });
+          syncMiniViews('');
+          return;
+        } catch {}
+      }
+
+      // Fallback cho Mobile / Safari / Firefox: mở Mini-HUD nổi cố định dưới màn hình
+      hudEl.hidden = false;
+      hudCopiedEl.hidden = true;
+      syncMiniViews('');
     });
 
     copyAllBtn?.addEventListener('click', async () => {
@@ -503,6 +696,87 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   .cd-exp { color: var(--accent); font-weight: 500; }
   .cd-exp--dead { color: #fca5a5; }
   .cd-date { font-family: var(--font-mono); color: var(--text-muted); }
+
+  .cd-hud {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    width: min(440px, calc(100vw - 24px));
+    padding: 12px 14px;
+    z-index: 900;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    border: 1px solid var(--border-hover);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cd-hud[hidden] { display: none; }
+  .cd-hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .cd-hud-prog { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+  .cd-hud-close {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  .cd-hud-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-control);
+    background-color: var(--bg-deepest);
+    border: 1px solid var(--border);
+  }
+  .cd-hud-code {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    word-break: break-all;
+  }
+  .cd-hud-copied { font-size: 11px; color: var(--accent); font-weight: 600; flex-shrink: 0; }
+  .cd-hud-actions { display: flex; gap: 8px; }
+  .cd-hud-main {
+    appearance: none;
+    flex: 1;
+    min-height: 46px;
+    padding: 8px 14px;
+    border-radius: var(--radius-control);
+    border: none;
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cd-hud-main:disabled { opacity: 0.45; cursor: not-allowed; }
+  .cd-hud-sub {
+    appearance: none;
+    min-height: 46px;
+    padding: 8px 12px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-deepest);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cd-hud-sub:disabled { opacity: 0.45; cursor: not-allowed; }
 
   @media (max-width: 960px) {
     .cd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
