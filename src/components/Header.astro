@@ -20,6 +20,7 @@ const searchIndex = allPosts.map((p) => ({
 const isTips = pathname.startsWith('/tips');
 const isBuilds = pathname.startsWith('/builds') && !pathname.startsWith('/builds/calculator');
 const isTools = pathname.startsWith('/tools');
+const isCodes = pathname.startsWith('/codes');
 const isChangelog = pathname.startsWith('/changelog');
 ---
 
@@ -126,6 +127,10 @@ const isChangelog = pathname.startsWith('/changelog');
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="nav__item">
+        <a href="/codes" class="nav__link" aria-current={isCodes ? 'page' : undefined}>Code</a>
       </div>
 
       <div class="nav__item">

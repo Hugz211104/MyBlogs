@@ -689,6 +689,30 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
     return json({ ok: true });
   }
 
+  // --- WWM Giftcodes Proxy (cached 5m) ---
+  if (path === '/api/wwm-codes' && method === 'GET') {
+    const upstream = await fetch('https://codes-backend-prod.wwmcodes.workers.dev/v1/codes', {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; HungBlog/1.0)',
+        Accept: 'application/json',
+      },
+      cf: { cacheTtl: 300, cacheEverything: true },
+    } as RequestInit);
+
+    if (!upstream.ok) {
+      return json({ error: `Không thể tải danh sách code (${upstream.status}).` }, 502);
+    }
+
+    const body = await upstream.text();
+    return new Response(body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  }
+
   return json({ error: 'Not found' }, 404);
 }
 
