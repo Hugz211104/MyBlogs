@@ -1,40 +1,93 @@
 ---
-title: 'CodeLoader — Tool Nhập Code Where Winds Meet'
-date: 2026-11-18
-version: 'v1.0.0'
+title: 'CodeLoader WWM (PC) — Tool Tự Động Nhập Giftcode'
+date: 2026-12-02
+version: 'v2.1.1'
 os: ['Windows 10', 'Windows 11']
 cover: '/images/posts/tools-codeloader-wwm.webp'
 badge: 'Mới'
-drive_url: 'https://drive.usercontent.google.com/download?id=1kmd_bMzg-ly6Eq_v14YCIspPxPQi5MZ-&export=download&confirm=t'
-sha256: '814e7f557429634ecc876e6dfdd82e51939179d001da5a5bb82cd0cfd8e922e5'
-filename: 'Codeloader.rar'
-tags: ['Tool', 'Where Winds Meet', 'Auto', 'Windows']
-summary: 'Tool tự động nhập gift code Where Winds Meet (Cày Nhà Là Vườn - Hưng Vô Vi): lưu 3 vị trí click (F1/F2/F3), nạp danh sách từ codes.txt và tùy chỉnh độ trễ ms.'
+drive_url: 'https://github.com/Hugz211104/codeloader_exe/releases/download/v2.1.1/CodeLoaderWWM.exe'
+github_release_url: 'https://github.com/Hugz211104/codeloader_exe/releases/tag/v2.1.1'
+sha256: 'b4c2da4f7c1d6072c6b8f924a6652a85147533c346fdf97aeb6b7a239e69a087'
+filename: 'CodeLoaderWWM.exe'
+tags: ['Tool', 'Where Winds Meet', 'Windows', 'Auto', 'Open Source']
+summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Where Winds Meet, giao diện Dark Jade hiện đại, tùy chỉnh linh hoạt 1–6 tọa độ (F1–F6), tự dán Ctrl+V và chạy/dừng tức thì bằng F8/F9.'
 ---
 
-**CodeLoader** là công cụ nhỏ gọn giúp nhập hàng loạt mã gift code trong **Where Winds Meet** hoàn toàn tự động, không cần copy–paste thủ công từng mã một.
+**CodeLoader WWM (PC)** là phiên bản Windows 10/11 hoàn toàn mới (viết gọn thành **1 file `.exe` duy nhất ~133 KB**, không cần cài thêm Python hay thư viện ngoài), phát triển theo hướng **mã nguồn mở & phi lợi nhuận**. Tool kết nối trực tiếp Live API từ trang [Giftcode WWM](/codes) để tự động tải và nhập hàng loạt mã đổi thưởng trong **Where Winds Meet** cũng như nhiều game PC khác.
 
-### Tính năng chính
+### Tính năng nổi bật
 
-- **Nhập Code Tự Động:** Lưu sẵn 3 tọa độ thao tác trong game rồi tự động chạy lần lượt toàn bộ danh sách mã.
-- **Tùy Chỉnh Linh Hoạt:** Chỉnh được thời gian chờ mở bảng (`ms`), chờ sau khi paste (`ms`) và chờ nhận kết quả (`ms`) để khớp với tốc độ mạng/máy.
-- **Nạp & Lưu danh sách mã:** Hỗ trợ **Nạp từ `codes.txt`** hoặc **Lưu ra `codes.txt`** (mỗi dòng 1 mã, tự động bỏ qua dòng ghi chú bắt đầu bằng `#`).
-- **Theo Dõi Trực Quan:** Có thanh tiến trình, tỷ lệ hoàn thành, tùy chọn **Luôn trên cùng** và khung **Nhật ký hoạt động** theo thời gian thực.
+- **Đồng bộ Live API trực tiếp:** Tự động tải toàn bộ danh sách giftcode còn hạn từ `myblogs.vhug.workers.dev/api/wwm-codes`, lưu trạng thái đã dùng cục bộ (`config.json`) để lần sau chỉ chạy tiếp mã mới.
+- **Quản lý danh sách mã trực quan:** Thống kê nhanh 3 chỉ số **Còn hạn / Chưa dùng / Đã dùng**, có 3 tab lọc, ô tìm kiếm nhanh, nhấp đúp để Copy ngay 1 mã, đồng thời hỗ trợ **Nạp `.txt`**, **+ Dán tay** và **Lưu `.txt`**.
+- **Tùy chỉnh linh hoạt `1–6` điểm chạm & chọn điểm tự dán (`Ctrl+V`):** Phù hợp cho cả *Where Winds Meet* lẫn các game PC có số bước bấm khác nhau. Có tùy chọn tự bấm `Ctrl+A` xóa sạch chữ cũ trước khi dán.
+- **Gán tọa độ siêu nhanh ngay trong game:** Chỉ cần rê chuột vào đúng nút trong game rồi bấm phím tắt **`F1`–`F6`** (hoặc dùng nút **`Lấy (3s)`** đếm ngược), không cần Alt-Tab qua lại.
+- **Giao diện Dark Jade gọn đẹp & luôn trên cùng:** Hỗ trợ ghim cửa sổ đè lên game (**Ghim: Bật/Tắt**), thanh tiến độ mượt, highlight đúng bước đang chạy và **Nhật ký hoạt động** theo thời gian thực.
+- **Tự kiểm tra bản cập nhật từ GitHub:** Nút **Cập nhật** tự đối chiếu bản mới nhất trên [GitHub Releases](https://github.com/Hugz211104/codeloader_exe/releases).
 
-### Hướng dẫn sử dụng nhanh
+### Hướng dẫn tải & khởi chạy
 
-1. Tải tệp **`Codeloader.rar`** từ nút Google Drive phía trên, đối chiếu đúng mã **SHA-256** trước khi giải nén và chạy tool.
-2. Mở màn hình nhập Gift Code trong **Where Winds Meet**, bật **Luôn trên cùng** nếu cần rồi thiết lập 3 tọa độ click:
-   - **Vị trí 1 (`F1 / PgUp`):** Nơi **"Mã đổi thưởng"**.
-   - **Vị trí 2 (`F2 / PgDn`):** Ô **nội dung nhập code**.
-   - **Vị trí 3 (`F3 / Insert`):** Nút **"Xác nhận"**.
-3. Dán danh sách mã vào khung **Danh sách mã code** (hoặc bấm **Nạp từ `codes.txt`**).
-4. Điều chỉnh **Cài đặt tự trễ** (mặc định: chờ mở bảng `700 ms`, chờ sau khi paste `300 ms`, chờ nhận kết quả `1300 ms`).
-5. Nhấn **Bắt đầu chạy Auto (`F8`)** — cần dừng giữa chừng bấm **`F9`**.
+1. Bấm nút **Tải trực tiếp (.exe)** hoặc **GitHub Releases** ở hộp tải phía trên để tải tệp **`CodeLoaderWWM.exe`** (có thể đối chiếu mã **SHA-256** để đảm bảo file nguyên bản build trực tiếp từ GitHub Actions).
+2. Đặt `CodeLoaderWWM.exe` vào một thư mục riêng (ví dụ `D:\Tools\CodeLoaderWWM\`) để file cấu hình `config.json` được lưu gọn cùng chỗ.
+3. Nhấp đúp mở **`CodeLoaderWWM.exe`**:
+   - Nếu **Windows SmartScreen** hiện thông báo *"Windows protected your PC"* do tệp mã nguồn mở chưa mua chứng chỉ ký số thương mại, bấm **More info (Thông tin thêm) → Run anyway (Vẫn chạy)**.
+   - **Mẹo quan trọng:** Nếu game *Where Winds Meet* đang chạy dưới quyền Quản trị viên, hãy **nhấp chuột phải vào `CodeLoaderWWM.exe` → Run as administrator** để chuột ảo và phím tắt `F1`–`F9` hoạt động ổn định trong game.
 
-### Changelog
+### Hướng dẫn cấu hình & lấy tọa độ (`1–6` điểm)
+
+1. **Chọn số điểm & điểm dán ở khung *Cấu hình điểm chạm & tốc độ*:**
+   - **Số điểm (`1–6`):** Bấm nút `− / +` để chọn tổng số bước click cho 1 vòng nhập mã (với *Where Winds Meet* khuyến nghị **`4 điểm`**).
+   - **Điểm dán `Ctrl+V` (`0–N`):** Chọn bước sẽ tự động dán giftcode (mặc định **Điểm `2`**, hiện dấu `2* · Tự dán Ctrl+V`; chỉnh về `0` nếu chỉ muốn auto click không dán).
+   - **Tốc độ (độ trễ):**
+     - **Trễ điểm:** `450 ms` (thời gian nghỉ giữa mỗi cú click).
+     - **Sau dán:** `250 ms` (chờ ô nhập nhận đủ chữ sau khi `Ctrl+V`).
+     - **Vòng:** `1200 ms` (thời gian nghỉ sau mỗi mã để game xử lý thông báo trước khi qua mã tiếp theo — nếu mạng chậm nên tăng lên `1500–2000 ms`).
+   - Giữ bật dấu tick **Tự `Ctrl+A` xóa ô trước khi dán** để tránh trường hợp mã cũ chưa xóa bị dán chồng lên mã mới.
+
+2. **Lấy tọa độ các nút trong game:**
+   - Mở game **Where Winds Meet** (khuyến nghị chế độ **Borderless / Cửa sổ không viền**), vào màn hình **Thông Tin Tài Khoản → Mã đổi thưởng**.
+   - Đảm bảo nút **Ghim: Bật** trên thanh tiêu đề tool (hoặc cứ đứng trong game).
+   - **Cách nhanh nhất:** Rê con trỏ chuột vào đúng từng vị trí bên dưới rồi bấm phím tắt tương ứng **`F1` → `F4`** (tool sẽ tự lưu tọa độ ngay lập tức và báo trong Nhật ký):
+     - **Điểm `1` (`F1`):** Nút mũi tên mở bảng **Mã đổi thưởng (`>>`)**.
+     - **Điểm `2*` (`F2`):** Ô **nhập mã code** (tool sẽ tự click, `Ctrl+A` và `Ctrl+V` mã tại đây).
+     - **Điểm `3` (`F3`):** Nút **Xác nhận / Đổi**.
+     - **Điểm `4` (`F4`):** Nút **Đóng thông báo / Xác nhận nhận quà** (hoặc vùng trống để đóng popup kết quả).
+   - *(Ngoài phím tắt `F1`–`F6`, bạn cũng có thể bấm nút **`Lấy (3s)`** trên từng dòng rồi rê chuột sang cửa sổ game trong 3 giây đếm ngược.)*
+
+### Hướng dẫn đồng bộ code & chạy Auto
+
+1. Khi mở tool, danh sách giftcode còn hạn sẽ tự động tải từ **Live API** (hoặc bấm **Đồng bộ API** bất cứ lúc nào để lấy mã mới nhất). Bạn cũng có thể nạp thêm danh sách riêng bằng **Nạp `.txt`** hoặc **+ Dán tay**.
+2. Kiểm tra lại số mã ở ô **CHƯA DÙNG** và xác nhận đủ tọa độ ở cột trái.
+3. Nhấn phím **`F8`** (hoặc bấm **▶ BẮT ĐẦU AUTO (F8)**) để tool tự động nhập lần lượt toàn bộ mã chưa dùng.
+4. Cần tạm dừng giữa chừng chỉ cần nhấn **`F9`** (hoặc bấm **⏹ DỪNG NGAY (F9)**) — các mã đã chạy qua sẽ tự động được đánh dấu **Đã dùng**.
+
+### Phím tắt nhanh
+
+| Phím tắt | Chức năng |
+| :--- | :--- |
+| **`F1` – `F6`** | Lưu nhanh tọa độ chuột hiện tại cho Điểm 1 đến Điểm 6 |
+| **`F8`** | Bắt đầu chạy Auto nhập toàn bộ mã chưa dùng |
+| **`F9`** | Dừng Auto ngay lập tức |
+| **Nhấp đúp vào mã** | Copy nhanh mã đó vào Clipboard |
+
+### Xử lý nhanh các lỗi thường gặp
+
+- **Tool chạy nhưng chuột không click được vào trong game:** Tắt tool, nhấp chuột phải vào `CodeLoaderWWM.exe` chọn **Run as administrator**, đồng thời chuyển game sang chế độ **Borderless Windowed (Không viền)** thay vì Exclusive Fullscreen.
+- **Mã dán ra bị lỗi font hoặc gõ thiếu ký tự:** Tắt bộ gõ tiếng Việt (UniKey/EVKey sang chế độ **E**) trước khi bấm `F8`, hoặc tăng nhẹ mục **Sau dán** lên `350–400 ms`.
+- **Game lag khiến bấm trượt popup:** Tăng **Trễ điểm** lên `600 ms` và **Vòng** lên `1500–2000 ms`.
+- **Chơi trên điện thoại Android hoặc giả lập LDPlayer:** Bạn có thể dùng bản [CodeLoader WWM cho Android](/tools/codeloader-wwm-android) hoặc chế độ nổi **PiP** trực tiếp trên trang [Giftcode WWM](/codes).
+
+### Mã nguồn & Nhật ký phiên bản
+
+Mã nguồn mở công khai & build tự động qua GitHub Actions tại: [github.com/Hugz211104/codeloader_exe](https://github.com/Hugz211104/codeloader_exe)
+
+#### `v2.1.1` (02/12/2026)
+- Sửa lỗi crash lúc khởi động trên `v2.1.0` (`SupportsTransparentBackColor` trên `GlowProgressBar`) và bổ sung bảo vệ GDI+ khi thu nhỏ cửa sổ.
+- Hoàn thiện giao diện **Dark Jade** với thanh tiêu đề tối Windows 10/11, avatar nhúng trực tiếp, nút bo góc chuyển màu mượt, bộ tăng/giảm `− / +` thay cho ô mũi tên mặc định, thanh tiến độ shimmer và 3 thẻ thống kê KPI.
+
+#### `v2.0.0` (02/12/2026)
+- Viết lại hoàn toàn bản PC thành 1 tệp `CodeLoaderWWM.exe` duy nhất, chuyển phát hành chính thức sang **GitHub Releases** kèm nút tự kiểm tra bản cập nhật.
+- Tích hợp **Live API Giftcode** trực tiếp từ blog, quản lý mã **Tất cả / Chưa dùng / Đã dùng**, tìm kiếm và nhấp đúp Copy.
+- Mở rộng tùy chỉnh linh hoạt **`1–6` điểm chạm (`F1–F6`)** và chọn bước tự dán `Ctrl+V` (`0–N`) giống bản Android.
 
 #### `v1.0.0` (18/11/2026)
-- Phát hành bản đầu tiên cho Windows 10/11 (`Codeloader.rar`).
-- Hỗ trợ gán 3 điểm click bằng phím tắt (`F1`/`PgUp`, `F2`/`PgDn`, `F3`/`Insert`) và chạy/dừng nhanh (`F8`/`F9`).
-- Hỗ trợ nạp/lưu file `codes.txt` (bỏ qua dòng `#`) và log nhật ký chi tiết.
+- Phát hành bản đầu tiên cho Windows 10/11 (`Codeloader.rar`) với 3 tọa độ cố định và nạp file `codes.txt`.
