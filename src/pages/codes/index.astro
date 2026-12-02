@@ -227,12 +227,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       if (pipWin && !pipWin.closed) {
         const d = pipWin.document;
         const pProg = d.getElementById('pip-prog');
+        const pBar = d.getElementById('pip-bar');
         const pCode = d.getElementById('pip-code');
         const pMsg = d.getElementById('pip-msg');
         const pNext = d.getElementById('pip-next');
         const pSkip = d.getElementById('pip-skip');
         const pPrev = d.getElementById('pip-prev');
         if (pProg) pProg.textContent = progText;
+        if (pBar) pBar.style.width = total ? `${Math.round((usedCount / total) * 100)}%` : '0%';
         if (pCode) pCode.textContent = current || 'Đã hết code chưa dùng!';
         if (pNext) pNext.disabled = !current;
         if (pSkip) pSkip.disabled = !current;
@@ -381,52 +383,71 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
             pipWin.focus();
             return;
           }
-          pipWin = await window.documentPictureInPicture.requestWindow({ width: 360, height: 230 });
+          pipWin = await window.documentPictureInPicture.requestWindow({ width: 440, height: 260 });
           const d = pipWin.document;
           d.head.innerHTML = `
             <meta charset="utf-8" />
             <title>Nhập Code WWM (PiP)</title>
             <style>
               * { box-sizing: border-box; }
+              html, body { height: 100%; margin: 0; }
               body {
-                margin: 0; padding: 14px;
-                font-family: system-ui, -apple-system, sans-serif;
+                padding: 16px 18px;
+                font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
                 background: #161c1a; color: #e3e2da;
-                display: flex; flex-direction: column; gap: 10px; height: 100vh;
+                display: flex; flex-direction: column; gap: 12px;
               }
-              .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #9ea69c; }
+              .head { display: flex; flex-direction: column; gap: 8px; }
+              .top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #a7afa6; }
+              .top strong { color: #e3e2da; font-family: ui-monospace, monospace; }
+              .track { height: 5px; width: 100%; border-radius: 99px; background: rgba(227,226,218,0.1); overflow: hidden; }
+              .bar { height: 100%; width: 0%; border-radius: 99px; background: #9fc7b8; transition: width 0.2s ease; }
+              .stage {
+                flex: 1;
+                display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+                padding: 16px 14px; border-radius: 12px;
+                background: #0f1412; border: 1px solid rgba(227,226,218,0.14);
+                cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease;
+              }
+              .stage:hover { border-color: rgba(159,199,184,0.45); background: #121816; }
               .code {
-                padding: 10px 12px; border-radius: 8px;
-                background: #0f1412; border: 1px solid rgba(227,226,218,0.16);
-                color: #9fc7b8; font-family: ui-monospace, monospace;
-                font-size: 18px; font-weight: 700; text-align: center;
-                letter-spacing: 0.05em; user-select: all;
+                color: #9fc7b8; font-family: ui-monospace, Consolas, monospace;
+                font-size: 26px; font-weight: 800; text-align: center;
+                letter-spacing: 0.08em; line-height: 1.2; word-break: break-all;
               }
-              .msg { font-size: 11px; color: #9fc7b8; min-height: 15px; text-align: center; }
-              .row { display: flex; gap: 8px; margin-top: auto; }
+              .msg { font-size: 13px; color: #b7c2b9; text-align: center; line-height: 1.35; }
+              .row { display: flex; gap: 10px; }
               button {
-                appearance: none; border-radius: 8px; padding: 10px 12px;
-                font-size: 13px; font-weight: 600; cursor: pointer;
+                appearance: none; border-radius: 10px; height: 46px; padding: 0 16px;
+                font-size: 14px; font-weight: 700; cursor: pointer;
+                transition: filter 0.15s ease, border-color 0.15s ease;
               }
-              button:disabled { opacity: 0.45; cursor: not-allowed; }
-              .main { flex: 1; background: #9fc7b8; color: #161c1a; border: none; }
-              .main:hover:not(:disabled) { filter: brightness(1.06); }
-              .sub { background: #1f2725; color: #e3e2da; border: 1px solid rgba(227,226,218,0.16); }
+              button:disabled { opacity: 0.42; cursor: not-allowed; }
+              .main { flex: 1; background: #9fc7b8; color: #161c1a; border: none; font-size: 15px; }
+              .main:hover:not(:disabled) { filter: brightness(1.07); }
+              .sub { background: #1f2725; color: #e3e2da; border: 1px solid rgba(227,226,218,0.18); }
+              .sub:hover:not(:disabled) { border-color: rgba(227,226,218,0.38); }
             </style>
           `;
           d.body.innerHTML = `
-            <div class="top">
-              <span id="pip-prog">0/0</span>
-              <span>Always-on-top · Enter để copy</span>
+            <div class="head">
+              <div class="top">
+                <strong id="pip-prog">0/0</strong>
+                <span>Always-on-top · Enter / Space để copy</span>
+              </div>
+              <div class="track"><div id="pip-bar" class="bar"></div></div>
             </div>
-            <div id="pip-code" class="code">...</div>
-            <div id="pip-msg" class="msg">Bấm nút dưới để copy &amp; chuyển code tiếp</div>
+            <div id="pip-stage" class="stage" title="Bấm để copy & chuyển code tiếp">
+              <div id="pip-code" class="code">...</div>
+              <div id="pip-msg" class="msg">Nhấp khung này hoặc nút dưới để copy &amp; chuyển tiếp</div>
+            </div>
             <div class="row">
               <button type="button" id="pip-prev" class="sub">← Lùi</button>
               <button type="button" id="pip-next" class="main">Copy &amp; Tiếp →</button>
               <button type="button" id="pip-skip" class="sub">Bỏ qua</button>
             </div>
           `;
+          d.getElementById('pip-stage').addEventListener('click', () => advanceQueue({ copy: true, docForCopy: d }));
           d.getElementById('pip-next').addEventListener('click', () => advanceQueue({ copy: true, docForCopy: d }));
           d.getElementById('pip-skip').addEventListener('click', () => advanceQueue({ copy: false }));
           d.getElementById('pip-prev').addEventListener('click', rewindQueue);
