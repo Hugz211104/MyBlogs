@@ -696,6 +696,7 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
         'User-Agent': 'Mozilla/5.0 (compatible; HungBlog/1.0)',
         Accept: 'application/json',
       },
+      signal: AbortSignal.timeout(8000),
       cf: { cacheTtl: 300, cacheEverything: true },
     } as RequestInit);
 

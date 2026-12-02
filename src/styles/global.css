@@ -12,6 +12,25 @@
   padding: 0 var(--space-6);
 }
 
+@media (max-width: 640px) {
+  .flow-page .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 767px) {
+  .flow-page input,
+  .flow-page select,
+  .flow-page textarea {
+    font-size: max(16px, 1em);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 44px;
+  }
+}
+
 .page-wrap {
   width: 100%;
 }

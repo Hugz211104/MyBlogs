@@ -162,33 +162,42 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       return days > 0 ? `Còn ${days} ngày` : `Còn ${hrs} giờ`;
     }
 
-    async function reliableCopy(text, targetDoc = document) {
-      const win = targetDoc.defaultView || window;
-      try {
-        if (win.navigator?.clipboard?.writeText) {
-          await win.navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch {}
-      try {
-        if (navigator?.clipboard?.writeText) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch {}
+    function copySyncFallback(text, targetDoc = document) {
       try {
         const ta = targetDoc.createElement('textarea');
         ta.value = text;
         ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+        ta.contentEditable = 'true';
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;opacity:0;font-size:16px;';
         targetDoc.body.appendChild(ta);
+        ta.focus();
         ta.select();
+        const range = targetDoc.createRange();
+        range.selectNodeContents(ta);
+        const sel = (targetDoc.defaultView || window).getSelection();
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
         ta.setSelectionRange(0, text.length);
         const ok = targetDoc.execCommand('copy');
         targetDoc.body.removeChild(ta);
         return ok;
       } catch {
         return false;
+      }
+    }
+
+    async function reliableCopy(text, targetDoc = document) {
+      // Run synchronous fallback first if Clipboard API is unavailable (preserves mobile gesture token)
+      const win = targetDoc.defaultView || window;
+      const clip = win.navigator?.clipboard || navigator?.clipboard;
+      if (!clip?.writeText) return copySyncFallback(text, targetDoc);
+      try {
+        await clip.writeText(text);
+        return true;
+      } catch {
+        return copySyncFallback(text, targetDoc);
       }
     }
 
@@ -214,7 +223,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
       if (hudEl && !hudEl.hidden) {
         hudProgEl.textContent = progText;
-        hudCodeEl.textContent = current || 'Đã hết code chưa dùng!';
+        hudCodeEl.textContent = current || (total ? 'Đã hết code chưa dùng!' : 'Đang tải danh sách code...');
         hudNextBtn.disabled = !current;
         hudSkipBtn.disabled = !current;
         hudPrevBtn.disabled = queueHistory.length === 0;
@@ -370,6 +379,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
     copyNextBtn?.addEventListener('click', () => advanceQueue({ copy: true, docForCopy: document }));
 
+    hudCodeEl?.addEventListener('click', () => advanceQueue({ copy: true, docForCopy: document }));
     hudNextBtn?.addEventListener('click', () => advanceQueue({ copy: true, docForCopy: document }));
     hudSkipBtn?.addEventListener('click', () => advanceQueue({ copy: false }));
     hudPrevBtn?.addEventListener('click', rewindQueue);
@@ -722,12 +732,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   .cd-hud {
     position: fixed;
     left: 50%;
-    bottom: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
     transform: translateX(-50%);
     width: min(440px, calc(100vw - 24px));
     padding: 12px 14px;
-    z-index: 900;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     border: 1px solid var(--border-hover);
     display: flex;
     flex-direction: column;
@@ -748,7 +758,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     border: none;
     background: transparent;
     color: var(--text-muted);
-    font-size: 14px;
+    font-size: 16px;
+    min-width: 36px;
+    min-height: 36px;
     cursor: pointer;
     padding: 2px 6px;
   }
@@ -757,25 +769,26 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 10px 12px;
     border-radius: var(--radius-control);
     background-color: var(--bg-deepest);
     border: 1px solid var(--border);
   }
   .cd-hud-code {
     font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--accent);
     letter-spacing: 0.04em;
     word-break: break-all;
+    cursor: pointer;
   }
   .cd-hud-copied { font-size: 11px; color: var(--accent); font-weight: 600; flex-shrink: 0; }
   .cd-hud-actions { display: flex; gap: 8px; }
   .cd-hud-main {
     appearance: none;
     flex: 1;
-    min-height: 46px;
+    min-height: 48px;
     padding: 8px 14px;
     border-radius: var(--radius-control);
     border: none;
@@ -788,7 +801,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   .cd-hud-main:disabled { opacity: 0.45; cursor: not-allowed; }
   .cd-hud-sub {
     appearance: none;
-    min-height: 46px;
+    min-height: 48px;
     padding: 8px 12px;
     border-radius: var(--radius-control);
     border: 1px solid var(--border);
@@ -805,6 +818,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   }
   @media (max-width: 640px) {
     .cd-grid { grid-template-columns: 1fr; }
-    .cd-search { width: 100%; }
+    .cd-search { width: 100%; min-height: 44px; }
+    .cd-tab, .cd-reset-btn, .cd-btn-copy, .cd-btn-mark { min-height: 40px; }
+    .cd-quick-actions { width: 100%; }
+    .cd-quick-actions > button { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .cd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   }
 </style>
