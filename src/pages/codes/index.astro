@@ -374,7 +374,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     hudCloseBtn?.addEventListener('click', () => { hudEl.hidden = true; });
 
     pipBtn?.addEventListener('click', async () => {
-      if ('documentPictureInPicture' in window) {
+      const isDesktopPointer = !window.matchMedia('(pointer: coarse)').matches && window.innerWidth >= 768;
+      if (isDesktopPointer && 'documentPictureInPicture' in window) {
         try {
           if (pipWin && !pipWin.closed) {
             pipWin.focus();
