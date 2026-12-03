@@ -1,16 +1,16 @@
 ---
 title: 'CodeLoader WWM (PC) — Tool Tự Động Nhập Giftcode'
-date: 2026-12-02
-version: 'v2.1.1'
+date: 2026-12-03
+version: 'v2.2.0'
 os: ['Windows 10', 'Windows 11']
 cover: '/images/posts/tools-codeloader-wwm.webp'
 badge: 'Mới'
-drive_url: 'https://github.com/Hugz211104/codeloader_exe/releases/download/v2.1.1/CodeLoaderWWM.exe'
-github_release_url: 'https://github.com/Hugz211104/codeloader_exe/releases/tag/v2.1.1'
-sha256: 'b4c2da4f7c1d6072c6b8f924a6652a85147533c346fdf97aeb6b7a239e69a087'
+drive_url: 'https://github.com/Hugz211104/codeloader_exe/releases/download/v2.2.0/CodeLoaderWWM.exe'
+github_release_url: 'https://github.com/Hugz211104/codeloader_exe/releases/tag/v2.2.0'
+sha256: '6e3c83faf20d16668d707938a278e7efbaf7809f1e6be7c26784f980e32c6971'
 filename: 'CodeLoaderWWM.exe'
 tags: ['Tool', 'Where Winds Meet', 'Windows', 'Auto', 'Open Source']
-summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Where Winds Meet, giao diện Dark Jade hiện đại, tùy chỉnh linh hoạt 1–6 tọa độ (F1–F6), tự dán Ctrl+V và chạy/dừng tức thì bằng F8/F9.'
+summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Where Winds Meet, giao diện tối tương phản cao responsive (bảng 5 cột khi phóng to), hiện badge Mới / thời hạn còn lại, bộ lọc Sắp hết hạn & Sắp xếp, tùy chỉnh 1–6 điểm (F1–F6).'
 ---
 
 **CodeLoader WWM (PC)** là phiên bản Windows 10/11 hoàn toàn mới (viết gọn thành **1 file `.exe` duy nhất ~133 KB**, không cần cài thêm Python hay thư viện ngoài), phát triển theo hướng **mã nguồn mở & phi lợi nhuận**. Tool kết nối trực tiếp Live API từ trang [Giftcode WWM](/codes) để tự động tải và nhập hàng loạt mã đổi thưởng trong **Where Winds Meet** cũng như nhiều game PC khác.
@@ -18,7 +18,7 @@ summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Wher
 ### Tính năng nổi bật
 
 - **Đồng bộ Live API trực tiếp:** Tự động tải toàn bộ danh sách giftcode còn hạn từ `myblogs.vhug.workers.dev/api/wwm-codes`, lưu trạng thái đã dùng cục bộ (`config.json`) để lần sau chỉ chạy tiếp mã mới.
-- **Quản lý danh sách mã trực quan:** Thống kê nhanh 3 chỉ số **Còn hạn / Chưa dùng / Đã dùng**, có 3 tab lọc, ô tìm kiếm nhanh, nhấp đúp để Copy ngay 1 mã, đồng thời hỗ trợ **Nạp `.txt`**, **+ Dán tay** và **Lưu `.txt`**.
+- **Quản lý danh sách mã chi tiết & thông minh:** Thống kê nhanh 4 chỉ số **Còn hạn / Chưa dùng / Sắp hết hạn / Đã dùng**, hiển thị rõ badge **`MỚI`**, **thời hạn còn lại** (`Còn X ngày`, `Còn X giờ`, `Vĩnh viễn` với màu cảnh báo), **nguồn/tag** (`hutuo`, `Dài hạn`, `Thủ công`), kèm 4 tab lọc, nút **Sắp xếp** (*Mới nhất / Sắp hết hạn / Chưa dùng / A → Z*) và tự chuyển sang **bảng 5 cột đầy đủ** khi phóng to toàn màn hình.
 - **Tùy chỉnh linh hoạt `1–6` điểm chạm & chọn điểm tự dán (`Ctrl+V`):** Phù hợp cho cả *Where Winds Meet* lẫn các game PC có số bước bấm khác nhau. Có tùy chọn tự bấm `Ctrl+A` xóa sạch chữ cũ trước khi dán.
 - **Gán tọa độ siêu nhanh ngay trong game:** Chỉ cần rê chuột vào đúng nút trong game rồi bấm phím tắt **`F1`–`F6`** (hoặc dùng nút **`Lấy (3s)`** đếm ngược), không cần Alt-Tab qua lại.
 - **Giao diện Dark Jade gọn đẹp & luôn trên cùng:** Hỗ trợ ghim cửa sổ đè lên game (**Ghim: Bật/Tắt**), thanh tiến độ mượt, highlight đúng bước đang chạy và **Nhật ký hoạt động** theo thời gian thực.
@@ -79,6 +79,11 @@ summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Wher
 ### Mã nguồn & Nhật ký phiên bản
 
 Mã nguồn mở công khai & build tự động qua GitHub Actions tại: [github.com/Hugz211104/codeloader_exe](https://github.com/Hugz211104/codeloader_exe)
+
+#### `v2.2.0` (03/12/2026)
+- **Nâng cấp bảng màu tương phản cao (Obsidian Slate + Emerald):** Nút hành động chính nổi bật, phân cấp rõ viền/card, thanh cuộn Dark Mode chuẩn Windows 10/11.
+- **Responsive toàn diện khi phóng to toàn màn hình:** Cột danh sách code tự chuyển sang **bảng 5 cột** (*Mã Giftcode / Phân loại & Nguồn / Ngày thêm / Thời hạn / Trạng thái*), loại bỏ hoàn toàn lỗi cắt nút đáy, vỡ chữ ô `450ms`/`1200ms` và khoảng trống thừa bên trái.
+- **Chi tiết từng mã code + Lọc & Sắp xếp:** Hiển thị badge **`MỚI`**, **thời hạn còn lại** kèm màu cảnh báo (`Còn X giờ` đỏ, `Còn X ngày` vàng cam, `Vĩnh viễn` tím), thêm thẻ KPI & tab **Sắp hết hạn**, nút **Sắp xếp** theo thứ tự chạy Auto và bộ nhớ đệm `api_cache.json` giúp mở app lên mã tức thì.
 
 #### `v2.1.1` (02/12/2026)
 - Sửa lỗi crash lúc khởi động trên `v2.1.0` (`SupportsTransparentBackColor` trên `GlowProgressBar`) và bổ sung bảo vệ GDI+ khi thu nhỏ cửa sổ.
