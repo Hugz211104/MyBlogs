@@ -1,16 +1,16 @@
 ---
 title: 'CodeLoader WWM (Android) — App Tự Động Nhập Giftcode'
-date: 2026-12-02
-version: 'v1.3.0'
+date: 2026-12-05
+version: 'v2.0.0'
 os: ['Android 7.0+', 'LDPlayer 9 / Giả lập Android']
 cover: '/images/posts/tools-codeloader-wwm-android.webp'
 badge: 'Mới'
-drive_url: 'https://github.com/Hugz211104/codeloader_apk/releases/download/v1.3.0/CodeLoaderWWM.apk'
-github_release_url: 'https://github.com/Hugz211104/codeloader_apk/releases/tag/v1.3.0'
-sha256: '3732a2810e912ab8a7c40c5b9d29c90c1cdd5901094716ec6430eeb5ef39ff6a'
+drive_url: 'https://github.com/Hugz211104/codeloader_apk/releases/download/v2.0.0/CodeLoaderWWM.apk'
+github_release_url: 'https://github.com/Hugz211104/codeloader_apk/releases/tag/v2.0.0'
+sha256: '8aeed790af170be91ca2b1fea3d7d62ff4d68d2bf36c5e62fec6a3bd8bfa17ae'
 filename: 'CodeLoaderWWM.apk'
 tags: ['Tool', 'Where Winds Meet', 'Android', 'Auto', 'Open Source']
-summary: 'App Android mã nguồn mở tự đồng bộ API Giftcode Where Winds Meet trực tiếp, nổi khung điều khiển đè lên game, tùy chỉnh 1–6 tọa độ chấm nhỏ 26dp và tự động dán + xác nhận hàng loạt.'
+summary: 'App Android mã nguồn mở giao diện Warm Black & Gold đồng bộ PC v3.0.0: tự đồng bộ Live API Giftcode, 4 thẻ KPI bấm lọc trực tiếp, badge Mới / thời hạn còn lại, thêm mã thủ công, sắp xếp thứ tự chạy và Khung Nổi 1–6 tọa độ có thanh tiến độ trực tiếp.'
 ---
 
 **CodeLoader WWM (Android)** là phiên bản di động (và giả lập Android như **LDPlayer 9**) của bộ công cụ nhập giftcode tự động cho **Where Winds Meet**, phát triển theo hướng **mã nguồn mở & phi lợi nhuận**. App kết nối trực tiếp Live API từ trang [Giftcode WWM](/codes) nên không cần tự chép tay file `codes.txt`.
@@ -18,8 +18,8 @@ summary: 'App Android mã nguồn mở tự đồng bộ API Giftcode Where Wind
 ### Tính năng nổi bật
 
 - **Đồng bộ Live API trực tiếp:** Tự động tải danh sách toàn bộ giftcode còn hạn từ `myblogs.vhug.workers.dev/api/wwm-codes`, lưu cục bộ và ghi nhớ chính xác những mã bạn đã nhập.
-- **Quản lý danh sách code trực quan trong app:** Có 3 tab lọc **Tất cả / Chưa dùng / Đã dùng**, ô tìm kiếm nhanh, gạch ngang mã đã dùng kèm nút **Đã dùng / Bỏ dấu** và **Copy** ngay từng dòng.
-- **Khung nổi (Floating Overlay) nhỏ gọn:** Kéo thả tự do ở góc màn hình game, thu gọn thành nút tròn `WWM` khi không cần, tích hợp song song cả chế độ **▶ Chạy Auto** lẫn **Copy & Tiếp →** thủ công.
+- **Quản lý danh sách code chi tiết & thông minh:** Giao diện **Warm Black & Gold** đồng bộ bản PC `v3.0.0` với **4 thẻ KPI bấm lọc trực tiếp** (*Còn hạn / Chưa dùng / Sắp hết / Đã dùng*), hiển thị badge **`MỚI`**, **thời hạn còn lại** (`Còn X giờ`, `Còn X ngày`, `Vĩnh viễn` kèm màu cảnh báo), **nguồn/tag** (`Dài hạn`, `hutuo`, `Thủ công`), hỗ trợ **`+ Dán tay`** thêm mã riêng, nút **Sắp xếp** (*Mới nhất / Sắp hết hạn / Chưa dùng / A → Z*) và nút **Copy** đổi sang `✓` tại chỗ.
+- **Khung nổi (Floating Overlay) nâng cấp có thanh tiến độ trực tiếp:** Viền vàng kim dễ nhận diện, hiển thị mã hiện tại kèm thời hạn, thanh tiến độ thực tế, trạng thái từng bước (`Bước #2* (Dán)`), nút `▶ Chạy Auto / ⏹ Dừng` đổi màu rõ ràng và thu gọn thành bong bóng tròn `WWM / RUN` kéo thả tự do.
 - **Linh hoạt `1` – `6` điểm chạm & chọn điểm tự dán (`*`):** Chấm tọa độ kích thước siêu gọn `26dp` bán trong suốt giúp nhìn xuyên thấy đúng nút bên dưới. Tự động dán mã vào ô nhập qua dịch vụ Trợ năng (`ACTION_SET_TEXT` + fallback `ACTION_PASTE`), dùng tốt cho cả *Where Winds Meet* lẫn các game di động khác.
 - **Tự kiểm tra bản cập nhật từ GitHub:** Tự báo khi có phiên bản mới trên [GitHub Releases](https://github.com/Hugz211104/codeloader_apk/releases) và tự tắt Khung Nổi trước khi mở bộ cài để không bị Android khóa nút Cài đặt.
 
@@ -60,6 +60,11 @@ summary: 'App Android mã nguồn mở tự đồng bộ API Giftcode Where Wind
 ### Mã nguồn & Nhật ký phiên bản
 
 Mã nguồn công khai tại: [github.com/Hugz211104/codeloader_apk](https://github.com/Hugz211104/codeloader_apk)
+
+#### `v2.0.0` (05/12/2026)
+- **Lột xác giao diện Warm Black & Gold đồng bộ PC `v3.0.0`:** Thanh trạng thái tối liền mạch, avatar bo tròn viền vàng, phản hồi chạm mượt, 4 thẻ KPI bấm lọc trực tiếp và tự ẩn nút cấp quyền sau khi đã bật xong.
+- **Chi tiết từng mã code + Lọc & Sắp xếp + Dán tay:** Đọc đầy đủ `addedAt`, `expiresAt`, `tags` từ Live API; hiện badge **`MỚI`**, **thời hạn còn lại** có vạch/màu cảnh báo (`Còn X giờ` đỏ, `Còn X ngày` cam, `Vĩnh viễn` ngọc bích); thêm tab **Sắp hết**, nút **Sắp xếp** (Auto chạy đúng thứ tự đang chọn), nút **`+ Dán tay`** và 2 thanh chỉnh riêng **Trễ giữa mỗi điểm** & **Nghỉ giữa mỗi mã**.
+- **Nâng cấp Khung Nổi Overlay:** Thêm thanh tiến độ trực tiếp, hiện nguồn & hạn dùng ngay dưới mã, nút Auto chuyển màu đỏ rõ khi đang chạy và bong bóng thu gọn đổi nhãn `RUN` khi chạy ngầm.
 
 #### `v1.3.0` (02/12/2026)
 - Cho phép tùy chỉnh linh hoạt từ **`1` đến `6` điểm chạm** và chọn **điểm tự dán code (`0–N`)** phù hợp với nhiều game khác nhau.
