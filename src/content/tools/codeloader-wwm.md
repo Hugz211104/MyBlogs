@@ -1,19 +1,19 @@
 ---
 title: 'CodeLoader WWM (PC) — Tool Tự Động Nhập Giftcode'
-date: 2026-12-03
-version: 'v2.2.0'
+date: 2026-12-05
+version: 'v3.0.0'
 os: ['Windows 10', 'Windows 11']
 cover: '/images/posts/tools-codeloader-wwm.webp'
 badge: 'Mới'
-drive_url: 'https://github.com/Hugz211104/codeloader_exe/releases/download/v2.2.0/CodeLoaderWWM.exe'
-github_release_url: 'https://github.com/Hugz211104/codeloader_exe/releases/tag/v2.2.0'
-sha256: '6e3c83faf20d16668d707938a278e7efbaf7809f1e6be7c26784f980e32c6971'
+drive_url: 'https://github.com/Hugz211104/codeloader_exe/releases/download/v3.0.0/CodeLoaderWWM.exe'
+github_release_url: 'https://github.com/Hugz211104/codeloader_exe/releases/tag/v3.0.0'
+sha256: 'b7c41b24d7837e27f9e57f6f202c3fff84ab1f3c0dab76718f528f4f87debfa2'
 filename: 'CodeLoaderWWM.exe'
 tags: ['Tool', 'Where Winds Meet', 'Windows', 'Auto', 'Open Source']
-summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Where Winds Meet, giao diện tối tương phản cao responsive (bảng 5 cột khi phóng to), hiện badge Mới / thời hạn còn lại, bộ lọc Sắp hết hạn & Sắp xếp, tùy chỉnh 1–6 điểm (F1–F6).'
+summary: 'Tool Windows WPF GPU-accelerated (1 file .exe ~187 KB) tự đồng bộ Live API Giftcode Where Winds Meet, giao diện Warm Black & Gold sắc nét, chế độ Mini-HUD nổi gọn đè game, bảng 5 cột responsive kèm Copy/Đã dùng trực tiếp từng dòng và tùy chỉnh 1–6 điểm (F1–F6).'
 ---
 
-**CodeLoader WWM (PC)** là phiên bản Windows 10/11 hoàn toàn mới (viết gọn thành **1 file `.exe` duy nhất ~133 KB**, không cần cài thêm Python hay thư viện ngoài), phát triển theo hướng **mã nguồn mở & phi lợi nhuận**. Tool kết nối trực tiếp Live API từ trang [Giftcode WWM](/codes) để tự động tải và nhập hàng loạt mã đổi thưởng trong **Where Winds Meet** cũng như nhiều game PC khác.
+**CodeLoader WWM (PC)** là phiên bản Windows 10/11 hoàn toàn mới xây dựng bằng **WPF tăng tốc phần cứng (1 file `.exe` duy nhất ~187 KB**, không cần cài thêm Python hay thư viện ngoài), phát triển theo hướng **mã nguồn mở & phi lợi nhuận**. Tool kết nối trực tiếp Live API từ trang [Giftcode WWM](/codes) để tự động tải và nhập hàng loạt mã đổi thưởng trong **Where Winds Meet** cũng như nhiều game PC khác.
 
 ### Tính năng nổi bật
 
@@ -21,7 +21,8 @@ summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Wher
 - **Quản lý danh sách mã chi tiết & thông minh:** Thống kê nhanh 4 chỉ số **Còn hạn / Chưa dùng / Sắp hết hạn / Đã dùng**, hiển thị rõ badge **`MỚI`**, **thời hạn còn lại** (`Còn X ngày`, `Còn X giờ`, `Vĩnh viễn` với màu cảnh báo), **nguồn/tag** (`hutuo`, `Dài hạn`, `Thủ công`), kèm 4 tab lọc, nút **Sắp xếp** (*Mới nhất / Sắp hết hạn / Chưa dùng / A → Z*) và tự chuyển sang **bảng 5 cột đầy đủ** khi phóng to toàn màn hình.
 - **Tùy chỉnh linh hoạt `1–6` điểm chạm & chọn điểm tự dán (`Ctrl+V`):** Phù hợp cho cả *Where Winds Meet* lẫn các game PC có số bước bấm khác nhau. Có tùy chọn tự bấm `Ctrl+A` xóa sạch chữ cũ trước khi dán.
 - **Gán tọa độ siêu nhanh ngay trong game:** Chỉ cần rê chuột vào đúng nút trong game rồi bấm phím tắt **`F1`–`F6`** (hoặc dùng nút **`Lấy (3s)`** đếm ngược), không cần Alt-Tab qua lại.
-- **Giao diện Dark Jade gọn đẹp & luôn trên cùng:** Hỗ trợ ghim cửa sổ đè lên game (**Ghim: Bật/Tắt**), thanh tiến độ mượt, highlight đúng bước đang chạy và **Nhật ký hoạt động** theo thời gian thực.
+- **Chế độ Mini-HUD nổi gọn đè game (`▣ Thu gọn HUD`):** Thu gọn toàn bộ app thành 1 thanh nổi mảnh bo góc kéo thả tự do ở góc màn hình game, hiển thị tiến trình hiện tại kèm nút `▶ F8`, `⏹ F9` và `⤢ Mở rộng`.
+- **Giao diện WPF Warm Black & Gold sắc nét trên mọi DPI:** Tương phản cao chuẩn kiếm hiệp (nền obsidian `#0B0A09` + điểm nhấn vàng kim `#D9B15F`), thanh cuộn tối siêu mảnh 6px, nút Copy / Đánh dấu trực tiếp trên từng dòng code và thông báo Toast trượt mượt.
 - **Tự kiểm tra bản cập nhật từ GitHub:** Nút **Cập nhật** tự đối chiếu bản mới nhất trên [GitHub Releases](https://github.com/Hugz211104/codeloader_exe/releases).
 
 ### Hướng dẫn tải & khởi chạy
@@ -79,6 +80,11 @@ summary: 'Tool Windows mã nguồn mở tự đồng bộ Live API Giftcode Wher
 ### Mã nguồn & Nhật ký phiên bản
 
 Mã nguồn mở công khai & build tự động qua GitHub Actions tại: [github.com/Hugz211104/codeloader_exe](https://github.com/Hugz211104/codeloader_exe)
+
+#### `v3.0.0` (05/12/2026)
+- **Viết lại toàn bộ trên nền WPF (DirectX GPU-accelerated, 187 KB single-file `.exe`):** Chữ ClearType sắc nét ở mọi mức DPI (100%–200%), thanh cuộn tối siêu mảnh 6px, hiệu ứng hover/press và thanh tiến trình mượt 60fps.
+- **Áp dụng bảng màu Warm Black & Gold tương phản cao:** Đồng bộ tinh thần *Where Winds Meet*, nâng cấp 4 thẻ KPI bấm lọc trực tiếp, nút **Copy** (đổi sang `✓` tại chỗ) và **Đã dùng** ngay trên từng dòng, thanh tìm kiếm có nút `✕` xóa nhanh và Toast thông báo trượt góc dưới.
+- **Thêm chế độ `▣ Thu gọn HUD`:** Thu gọn thành thanh nổi nhỏ gọn kéo thả đè lên cửa sổ game với nút `▶ F8 / ⏹ F9` và tiến trình trực tiếp.
 
 #### `v2.2.0` (03/12/2026)
 - **Nâng cấp bảng màu tương phản cao (Obsidian Slate + Emerald):** Nút hành động chính nổi bật, phân cấp rõ viền/card, thanh cuộn Dark Mode chuẩn Windows 10/11.
