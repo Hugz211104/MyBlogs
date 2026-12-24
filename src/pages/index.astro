@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ThreeHeroBg from '@/components/ThreeHeroBg.astro';
 import { getAllUnifiedPosts } from '@/lib/posts';
 
 const allPosts = await getAllUnifiedPosts();
@@ -99,8 +100,9 @@ const statusCodeMap: Record<string, { abbr: string; tone: string }> = {
 ---
 
 <BaseLayout home={true}>
-  <!-- Screen 1: Collage Hero -->
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-title">
+  <!-- Screen 1: Collage Hero with Interactive Three.js 3D Astrolabe -->
+  <section class="hero hero--collage hero--3d-enhanced" data-enter aria-labelledby="hero-title">
+    <ThreeHeroBg />
     <div class="wrap">
       <div class="grid hero__grid hero-text">
         <div class="hero__text span-5">
@@ -108,7 +110,7 @@ const statusCodeMap: Record<string, { abbr: string; tone: string }> = {
             Mới phát hành: <strong>VH Translator v1.2.0</strong> · Hit Roll Lv.100
           </p>
 
-          <h1 id="hero-title">Dịch màn hình game và cẩm nang WWM</h1>
+          <h1 id="hero-title">Dịch màn hình game và <span class="fx-grad-text">cẩm nang WWM</span></h1>
 
           <p class="hero__lead">
             Dịch game độ trễ thấp với mặt nạ chữ AVX2, OCR GRAY8 và mô phỏng chỉ số Raid Bậc 100 theo Hai Bể Roll.
@@ -214,7 +216,7 @@ const statusCodeMap: Record<string, { abbr: string; tone: string }> = {
         <a class="link" href="/builds">Mở danh mục bài viết</a>
       </div>
 
-      <div class="frame fill bg-field bg-bleed workspace-panel" data-visual>
+      <div class="frame fill bg-field bg-bleed workspace-panel" data-visual data-fx-reveal>
         <div class="ui ui-panel ui-win workspace-win" data-ui="window">
           <div class="ui-win__bar">
             <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -268,8 +270,8 @@ const statusCodeMap: Record<string, { abbr: string; tone: string }> = {
 
         <div class="grid guides-grid">
           {
-            featuredCards.slice(0, 2).map((item) => (
-              <article class="card card--row span-6 guide-card">
+            featuredCards.slice(0, 2).map((item, idx) => (
+              <article class="card card--row span-6 guide-card" data-fx-reveal data-fx-delay={String(idx + 1)}>
                 <div class="guide-card__top">
                   <span class="cat-tag">{item.tag}</span>
                   <h3>{item.title}</h3>
@@ -288,8 +290,8 @@ const statusCodeMap: Record<string, { abbr: string; tone: string }> = {
       <div class="group">
         <div class="grid guides-grid">
           {
-            featuredCards.slice(2, 4).map((item) => (
-              <article class="card card--row span-6 guide-card">
+            featuredCards.slice(2, 4).map((item, idx) => (
+              <article class="card card--row span-6 guide-card" data-fx-reveal data-fx-delay={String(idx + 1)}>
                 <div class="guide-card__top">
                   <span class="cat-tag">{item.tag}</span>
                   <h3>{item.title}</h3>
@@ -328,7 +330,7 @@ const statusCodeMap: Record<string, { abbr: string; tone: string }> = {
         </div>
 
         <div class="span-6 start-7">
-          <div class="frame frame--split calc-diagram-frame">
+          <div class="frame frame--split calc-diagram-frame" data-fx-reveal>
             <div class="dg" data-icon-base="/assets/icons/" data-diagram={hitRollDiagramSpec}></div>
           </div>
         </div>

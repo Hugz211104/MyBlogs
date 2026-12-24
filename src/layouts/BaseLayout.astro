@@ -4,6 +4,7 @@ import Header from '@/components/Header.astro';
 import { SITE } from '@/lib/site';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
+import '@/styles/fx-3d.css';
 
 interface Props {
   title?: string;
@@ -152,7 +153,11 @@ const fullOgImage = new URL(ogImage, SITE.url).href;
         if (tc) tc.setAttribute('content', theme === 'light' ? '#eef0f3' : '#161c1a');
       } catch {}
       document.documentElement.classList.add('m-enter');
+      document.documentElement.classList.add('fx-js');
       setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+      setTimeout(() => {
+        document.querySelectorAll('[data-fx-reveal]').forEach((el) => el.classList.add('is-visible'));
+      }, 2200);
     </script>
     <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
     {
@@ -165,6 +170,12 @@ const fullOgImage = new URL(ogImage, SITE.url).href;
     }
   </head>
   <body class:list={[{ 'flow-page': !home }]}>
+    <div class="fx-scroll-bar" aria-hidden="true"></div>
+    <div class="fx-ambient-orbs" aria-hidden="true">
+      <span class="fx-orb fx-orb--1"></span>
+      <span class="fx-orb fx-orb--2"></span>
+      <span class="fx-orb fx-orb--3"></span>
+    </div>
     <Header />
 
     {
@@ -185,6 +196,7 @@ const fullOgImage = new URL(ogImage, SITE.url).href;
 
     <script type="module" src="/assets/system.js"></script>
     <script type="module" src="/assets/motion/motion.js"></script>
+    <script is:inline defer src="/js/fx-3d.js"></script>
     {
       home && (
         <>
