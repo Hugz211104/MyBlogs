@@ -1,0 +1,469 @@
+{
+  "updatedAt": "2026-12-26",
+  "source": "Winds Meet Guide (Global 2.5)",
+  "slots": [
+    { "slot": "Ô 1", "cost": "Tự động mở" },
+    { "slot": "Ô 2", "cost": "4 Điểm Thiên Phú" },
+    { "slot": "Ô 3", "cost": "6 Điểm Thiên Phú" },
+    { "slot": "Ô 4", "cost": "9 Điểm Thiên Phú" },
+    { "slot": "Ô 5", "cost": "11 Điểm Thiên Phú" },
+    { "slot": "Ô 6", "cost": "13 Điểm Thiên Phú" },
+    { "slot": "Ô 7", "cost": "16 Điểm Thiên Phú" },
+    { "slot": "Ô 8", "cost": "19 Điểm Thiên Phú" }
+  ],
+  "routes": [
+    {
+      "id": "tai-chi",
+      "viName": "Thái Cực",
+      "enName": "Tai Chi",
+      "cnName": "太極 / 太极",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Thâu Sư · Hướng dẫn đầu game",
+      "anchor": "Verdant Wilds, Thanh Hà",
+      "icon": "/images/wwm/companion/mystic-arts/tai-chi.png",
+      "steps": [
+        "Tiếp tục cốt truyện mở đầu Thanh Hà, nói chuyện với Wayfarer ở Verdant Wilds và theo dõi nhiệm vụ A Bear of a Task.",
+        "Lại gần con gấu đang với tổ ong, quan sát và bấm đúng nút hiển thị khi vòng Thâu Sư (Skill Theft) chuyển vàng.",
+        "Trang bị Thái Cực vừa học, xoay camera hướng con gấu về phía tảng đá gần đó và để động tác ném hoàn tất."
+      ],
+      "tip": "Lựa chọn 50 Echo Jade của Wayfarer là mua Wulin Journal, không phải Thái Cực. Nếu không thấy nút bấm, hãy nói hết thoại với ông ta trước; nếu lỗi ở co-op, thử lại ở chế độ solo."
+    },
+    {
+      "id": "meridian-touch",
+      "viName": "Kim Ngọc Thủ",
+      "enName": "Meridian Touch",
+      "cnName": "金玉手",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Jianghu Legacy 03 · Yan Qiren",
+      "anchor": "Stonewash Strand · Nhà hoang & bãi tượng",
+      "icon": "/images/wwm/companion/mystic-arts/meridian-touch.png",
+      "steps": [
+        "Hỏi Wayfarer ở Verdant Wilds về Jianghu Legacy 03, sau đó theo dõi mục tiêu Meridian Touch.",
+        "Đi theo tuyến Stonewash Strand tới căn nhà đổ nát giữa đám người hóa đá, kiểm tra NPC Yan Qiren đang đứng như tượng phía trước.",
+        "Dùng kỹ năng được mượn tạm, chọn Immobilized (nhãn cũ: Yangbai), nói chuyện lại với Yan Qiren rồi kiểm tra mục Collection báo Learned."
+      ],
+      "tip": "Nếu kỹ năng biến mất thì đó mới là bản dùng thử của nhiệm vụ. Hãy nói chuyện xong với Yan Qiren rồi mở Develop > Mystic Skills để xác nhận."
+    },
+    {
+      "id": "leaping-toad",
+      "viName": "Kim Thiềm Đằng Dược·Nộ",
+      "enName": "Leaping Toad",
+      "cnName": "金蟾騰躍",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Quan sát động vật · Thâu Sư",
+      "anchor": "Phía tây nam General's Shrine, Thanh Hà",
+      "icon": "/images/wwm/companion/mystic-arts/leaping-toad.png",
+      "steps": [
+        "Đi lên mặt đất phía tây nam General's Shrine và tìm Liang Xiaolong đang bắt chước dáng cóc gần lối ra.",
+        "Nói chuyện với Liang để đẩy nhiệm vụ phụ Skill Theft: Amazing Toad, sau đó khóa mục tiêu vào con cóc thật bên cạnh (không phải NPC).",
+        "Bấm nút hiển thị khi vòng quan sát chuyển vàng; lặp lại đến khi thanh lĩnh ngộ đầy sẽ tự động mở khóa Kim Thiềm Đằng Dược."
+      ],
+      "tip": "Nếu toàn bộ NPC ở đền biến mất sau Blazing Moon, hãy kiểm tra xem có đang dính nhiệm vụ Twisted Destiny không và hoàn thành nó trước."
+    },
+    {
+      "id": "celestial-seize",
+      "viName": "Chụp Sao Lấy Trăng",
+      "enName": "Celestial Seize",
+      "cnName": "攝星拿月",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Nhiệm vụ Foul Play (Chìa khóa bắt buộc)",
+      "anchor": "Heaven's Pier, Thanh Hà",
+      "icon": "/images/wwm/companion/mystic-arts/celestial-seize.png",
+      "steps": [
+        "Gặp Qiu Yuehai — người đàn ông đang uống rượu cạnh cầu thang tại Heaven's Pier — để nhận nhiệm vụ Foul Play.",
+        "Dùng tương tác nhiệm vụ để lấy Nullifying Pill của Hu Wei, sau đó thách đấu với hắn.",
+        "Sau đoạn cắt cảnh gian lận, quay lại gặp Qiu Yuehai trả nhiệm vụ để giữ vĩnh viễn Chụp Sao Lấy Trăng."
+      ],
+      "tip": "Hãy nhắm đúng viên Nullifying Pill theo mục tiêu, đừng lấy túi tiền của Hu Wei. Kỹ năng này BẮT BUỘC phải học trước khi đi lấy Vô Tướng Kim Thân và Thần Long Phun Lửa."
+    },
+    {
+      "id": "lions-roar",
+      "viName": "Sư Hống Chính Thanh·Trịch",
+      "enName": "Lion's Roar",
+      "cnName": "獅吼正聲",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Tương tác 4 chuông đồng",
+      "anchor": "Khắp bản đồ Thanh Hà",
+      "icon": "/images/wwm/companion/mystic-arts/lion-s-roar.png",
+      "steps": [
+        "Gõ chuông đồng ở tường tây General's Shrine và chuông riêng trên ngọn đồi ngay phía nam.",
+        "Gõ chuông thứ ba ở phía nam Buddha Fort (đông bắc Thanh Hà).",
+        "Gõ chuông thứ tư trong căn nhà bỏ hoang ở Witherwilds — đủ 4 chuông khác nhau sẽ tự động mở khóa Sư Hống."
+      ],
+      "tip": "Không cần NPC trả nhiệm vụ. Nếu một chuông không hiện nút bấm nghĩa là đã ghi nhận trước đó; nếu bị mất vật thể ở co-op, hãy chuyển về solo."
+    },
+    {
+      "id": "ghost-bind",
+      "viName": "Bách Quỷ Đả Huyệt Thủ",
+      "enName": "Ghost Bind",
+      "cnName": "百鬼打穴手",
+      "region": "khai-phong",
+      "regionLabel": "Khai Phong (Kaifeng)",
+      "routeType": "Nhiệm vụ nhà ẩn",
+      "anchor": "Forsaken Quarter, đông nam Khai Phong",
+      "icon": "/images/wwm/companion/mystic-arts/ghost-bind.png",
+      "steps": [
+        "Đi bộ qua khu Forsaken Quarter cho tới khi kích hoạt cắt cảnh ném sỏi tại một ngôi nhà.",
+        "Vòng ra phía sau nhà và nói chuyện với NPC bí ẩn qua cửa sổ.",
+        "Hoàn thành nhiệm vụ Unwanted Hospitality để nhận Bách Quỷ Đả Huyệt Thủ."
+      ],
+      "tip": "Đừng tìm biểu tượng rương; hãy đi xuyên qua con hẻm sau khi đã mở khu Khai Phong và Forsaken Quarter. Lưu ý bản dịch cũ từng gọi nhầm chiêu này là Touch of Death."
+    },
+    {
+      "id": "golden-body",
+      "viName": "Vô Tướng Kim Thân",
+      "enName": "Golden Body",
+      "cnName": "無相金身",
+      "region": "khai-phong",
+      "regionLabel": "Khai Phong (Kaifeng)",
+      "routeType": "Dùng Chụp Sao Lấy Trăng (lén lút)",
+      "anchor": "Grand Imperial Temple, Khai Phong",
+      "icon": "/images/wwm/companion/mystic-arts/golden-body.png",
+      "steps": [
+        "Học trước Chụp Sao Lấy Trăng (Celestial Seize) trước khi tới chùa.",
+        "Chỉnh giờ trong game về khoảng giờ Thìn – Ngọ (Chen – Wu), sau đó tìm tiểu tăng Shi Yi ở khu vườn đông bắc Grand Imperial Temple.",
+        "Dùng Chụp Sao Lấy Trăng khi không bị phát hiện để lấy bí kíp Vô Tướng Kim Thân."
+      ],
+      "tip": "Nếu lấy thành công nhưng kỹ năng vẫn khóa, mở Bag > Develop tìm cuộn bí kíp màu vàng rồi bấm Cultivate."
+    },
+    {
+      "id": "drunken-poet",
+      "viName": "Thái Bạch Túy Nguyệt",
+      "enName": "Drunken Poet",
+      "cnName": "太白醉月",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Mua rượu & kích hoạt say",
+      "anchor": "Blissful Retreat / Harvestfall Village",
+      "icon": "/images/wwm/companion/mystic-arts/drunken-poet.png",
+      "steps": [
+        "Tìm Honest Merchant tại Blissful Retreat (sau cốt truyện ông ta chuyển sang Harvestfall Village).",
+        "Mua rượu từ ông ta và uống trực tiếp trong hành trang.",
+        "Uống liên tiếp cho đến khi hiện đồng thời trạng thái Wasted và Alcohol Poisoning để mở khóa Thái Bạch Túy Nguyệt."
+      ],
+      "tip": "Tỷ lệ kích hoạt là ngẫu nhiên nên có thể tốn vài bình rượu. Nếu không thấy thương nhân ở Blissful Retreat hãy kiểm tra Harvestfall Village."
+    },
+    {
+      "id": "flaming-meteor",
+      "viName": "Lưu Tinh Trụy Hỏa",
+      "enName": "Flaming Meteor",
+      "cnName": "流星墜火",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Thử thách boss Ye Wanshan",
+      "anchor": "Bodhi Sea (Campaign Challenge)",
+      "icon": "/images/wwm/companion/mystic-arts/flaming-meteor.png",
+      "steps": [
+        "Hoàn thành chiến dịch Bodhi Sea và hạ Ye Wanshan bản thường để mở chế độ Challenge.",
+        "Vào Campaign Challenge: Bodhi Sea và xác nhận thấy vòng mắt lĩnh ngộ cạnh thanh máu boss.",
+        "Đỡ đòn (Deflect) cú bổ đỏ từ trên không của Ye Wanshan tới khi đầy vòng mắt rồi hạ boss để nhận Lưu Tinh Trụy Hỏa."
+      ],
+      "tip": "Không thấy biểu tượng mắt nghĩa là vào sai chế độ. Đòn đỏ thường không lên thanh — phải canh đúng cú lao từ trên không có lóe đỏ trễ."
+    },
+    {
+      "id": "yaksha-rush",
+      "viName": "Dược Xoa Phá Ma",
+      "enName": "Yaksha Rush",
+      "cnName": "藥叉破魔",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Phần thưởng cốt truyện The Promised Light",
+      "anchor": "Halo Peak, Sundara Land",
+      "icon": "/images/wwm/companion/mystic-arts/yaksha-rush.png",
+      "steps": [
+        "Hoàn thành Bodhi Sea và Palace of Annals, đạt 6.000 điểm thám hiểm Thanh Hà và gặp Wayfarer ở Sundara Land.",
+        "Theo dõi The Promised Light, đặt Light Jade lên đỉnh Buddha's Light Pagoda vào giờ Ngọ (Wu Hour), dùng Kim Ngọc Thủ xoay tượng gương chiếu tia sáng vào ký hiệu trên tường.",
+        "Đánh bại Tian Ying bản cốt truyện, thoát qua đường dưới nước và hoàn thành nhiệm vụ để nhận Dược Xoa Phá Ma."
+      ],
+      "tip": "Đừng nhầm với Free Morph: nhiệm vụ cốt truyện cho Dược Xoa Phá Ma, còn tái đấu Challenge pha 2 của Tian Ying mới cho Tự Tại Vô Ngại."
+    },
+    {
+      "id": "serene-breeze",
+      "viName": "Thanh Phong Tế Nguyệt",
+      "enName": "Serene Breeze",
+      "cnName": "清風霽月 / 清风霁月",
+      "region": "thien-phu",
+      "regionLabel": "Thiên Phú & Tiến Trình",
+      "routeType": "Mở khóa tại cây Thiên Phú Cơ Bản",
+      "anchor": "Develop > Talents > Basic",
+      "icon": "/images/wwm/companion/mystic-arts/serene-breeze.png",
+      "steps": [
+        "Mở Develop > Talents > Basic và lần theo nhánh nối tới nút Serene Breeze.",
+        "Đầu tư tối thiểu 12 Điểm Thiên Phú vào nhánh Basic (và chừa lại 1 điểm để mở nút).",
+        "Mở nút Serene Breeze rồi trang bị trong Develop > Mystic Skills."
+      ],
+      "tip": "12 điểm chưa tiêu không được tính — bắt buộc phải là 12 điểm ĐÃ đầu tư vào nhánh Basic (không tính điểm Arena hay Boss Talent)."
+    },
+    {
+      "id": "dragon-head",
+      "viName": "Diệp Long Tương Thủ",
+      "enName": "Dragon Head",
+      "cnName": "葉龍驤首 / 叶龙骧首",
+      "region": "thien-phu",
+      "regionLabel": "Thiên Phú & Tiến Trình",
+      "routeType": "Bộ sưu tập 35 Kỳ Thuật khác",
+      "anchor": "Develop > Mystic Skills",
+      "icon": "/images/wwm/companion/mystic-arts/dragon-head.png",
+      "steps": [
+        "Mở Develop > Mystic Skills và đếm số lượng kỹ năng ĐÃ HỌC khác nhau (không tính cấp bậc nâng hay ô đang khóa).",
+        "Hoàn thành các tuyến nhiệm vụ, Thâu Sư, thám hiểm và Thiên Phú để sở hữu đủ 35 kỳ thuật khác.",
+        "Mở lại danh sách để tự động nhận Diệp Long Tương Thủ và kiểm tra mức yêu cầu 100 Vitality khi thi triển."
+      ],
+      "tip": "Bản Global yêu cầu 35 kỹ năng khác (không phải 32 như video beta cũ). Đây là chiêu tách biệt hoàn toàn với Thần Long Phun Lửa (Dragon's Breath)."
+    },
+    {
+      "id": "free-morph",
+      "viName": "Tự Tại Vô Ngại",
+      "enName": "Free Morph",
+      "cnName": "自在無礙",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Tái đấu boss Tian Ying (Pha 2)",
+      "anchor": "Halo Peak, Sundara Land",
+      "icon": "/images/wwm/companion/mystic-arts/free-morph.png",
+      "steps": [
+        "Hoàn thành nhiệm vụ The Promised Light và hạ Tian Ying bản cốt truyện để mở tái đấu Halo Peak.",
+        "Vào trận tái đấu hợp lệ, kéo boss sang pha 2 và xác nhận thấy vòng mắt lĩnh ngộ cạnh thanh máu boss.",
+        "Giữ Tian Ying còn sống, đỡ đòn (Deflect) chuỗi đá xoay Free Morph đến khi đầy thanh lĩnh ngộ rồi hoàn thành trận."
+      ],
+      "tip": "Nếu pha 2 không hiện biểu tượng mắt thì bạn vào sai mục Trials/Abyss — hãy chọn lại tái đấu chiến dịch Halo Peak."
+    },
+    {
+      "id": "wolflike-frenzy",
+      "viName": "Cẩu Chủy Đoạt Thự",
+      "enName": "Wolflike Frenzy",
+      "cnName": "狗嘴奪食 / 狗嘴夺食",
+      "region": "khai-phong",
+      "regionLabel": "Khai Phong (Kaifeng)",
+      "routeType": "Rương trong hang sáng phía trên",
+      "anchor": "Trên lối vào Ghostlight Market, Khai Phong",
+      "icon": "/images/wwm/companion/mystic-arts/wolflike-frenzy.png",
+      "steps": [
+        "Mở Ghostlight Market qua tiệm quan tài ở Forsaken Quarter vào giờ Tý (Zi Hour) và kích hoạt Boundary Stone.",
+        "Từ Boundary Stone, đi cầu thang đầu tiên quay về hướng Mask Cave, rẽ trái ở đỉnh, ngước lên và trèo vào hang có ánh sáng.",
+        "Đi hết lối trên vào khu Layered City Ruins để mở rương lớn lấy Cẩu Chủy Đoạt Thự."
+      ],
+      "tip": "Không cần đánh lại Dao Lord nếu đã mở Ghostlight Market. Nếu không thấy rương, kiểm tra danh sách kỹ năng có thể bạn đã mở rồi."
+    },
+    {
+      "id": "glow-of-fireflies",
+      "viName": "Huỳnh Quang Huy Dạ",
+      "enName": "Glow of Fireflies",
+      "cnName": "螢光暉夜",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Thu thập đom đóm",
+      "anchor": "Hồ Crimson Cliffs, Moonveil Mountain",
+      "icon": "/images/wwm/companion/mystic-arts/glow-of-fireflies.png",
+      "steps": [
+        "Tìm bụi hoa phát sáng cạnh Meow Meow ở phía tây hồ Crimson Cliffs (Thanh Hà).",
+        "Thu thập đom đóm quanh bụi hoa cho tới khi tổng cộng đạt 5 con.",
+        "Mở Mystic Skills trang bị để chiếu sáng hang tối trong 30 giây."
+      ],
+      "tip": "Meow Meow không thưởng kỹ năng này — chính số lượng 5 đom đóm thu thập (có thể gom từ nhiều khu) mới mở khóa."
+    },
+    {
+      "id": "veil-of-stillness",
+      "viName": "Liễu Vô Hình",
+      "enName": "Veil of Stillness",
+      "cnName": "杳無形",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Thâu Sư · Unearned Lesson",
+      "anchor": "Đông nam Moonveil Peak, gần Peace Bell Tower",
+      "icon": "/images/wwm/companion/mystic-arts/veil-of-stillness.png",
+      "steps": [
+        "Đạt cấp 8, tìm Qiu Yuehai cạnh tảng đá phía đông nam Moonveil Peak (gần Peace Bell Tower).",
+        "Tiến về phía võ sĩ tới khi mục tiêu thay đổi rồi bật Wind Sense tìm dấu trắng sau tảng đá.",
+        "Chỉ bấm các vòng vàng (bỏ qua vòng xám) để hoàn tất bài canh nhịp, sau đó quay lại gặp Qiu Yuehai trả nhiệm vụ."
+      ],
+      "tip": "Qiu Yuehai ở Heaven's Pier là cho Chụp Sao Lấy Trăng; muốn lấy Liễu Vô Hình hãy tìm nhiệm vụ Unearned Lesson / Rightful Acquisition ở Moonveil Peak."
+    },
+    {
+      "id": "dragons-breath",
+      "viName": "Thần Long Phun Lửa·Cháy Tối",
+      "enName": "Dragon's Breath",
+      "cnName": "神龍吐火",
+      "region": "khai-phong",
+      "regionLabel": "Khai Phong (Kaifeng)",
+      "routeType": "Wandering Tales + Chụp Sao Lấy Trăng",
+      "anchor": "Beast Reverie & Fairgrounds, Khai Phong",
+      "icon": "/images/wwm/companion/mystic-arts/dragon-s-breath.png",
+      "steps": [
+        "Ở tầng 1 Beast Reverie, nói chuyện với Kongkong và Lou Jiu để mở tuyến.",
+        "Tìm Kongkong gần Patrol and Inspection Agency và dùng Chụp Sao Lấy Trăng lấy cuốn Travelogue: Toehari.",
+        "Trả vật phẩm cho Lou Jiu, sau đó mở Exploration > Wandering Tales để NHẬN THƯỞNG."
+      ],
+      "tip": "Rất nhiều người quên bước cuối: nói chuyện xong vẫn chưa có kỹ năng — phải vào Wandering Tales bấm nhận thưởng!"
+    },
+    {
+      "id": "talon-strike",
+      "viName": "Ưng Trảo Liên Tạc",
+      "enName": "Talon Strike",
+      "cnName": "鷹爪連鑿",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Quan sát chim ưng · Thâu Sư",
+      "anchor": "Vách đá phía nam Palace of Annals",
+      "icon": "/images/wwm/companion/mystic-arts/talon-strike.png",
+      "steps": [
+        "Đi qua cây cầu treo dài phía nam Palace of Annals tới trụ đá đơn lẻ.",
+        "Leo bậc thang ngắn đầu tiên, rẽ phải rồi thả mình xuống vách phía tây để tới bệ đá thấp hơn có tổ chim.",
+        "Tương tác Cho ăn / Quan sát tại tổ trứng/chim non và hoàn thành Thâu Sư khi chim lao xuống."
+      ],
+      "tip": "Tổ chim nằm BÊN DƯỚI vách phía tây chứ không ở đỉnh trụ. Nếu bệ đá trống, hãy thoát online và tải lại ở thế giới solo."
+    },
+    {
+      "id": "guardian-palm",
+      "viName": "Vi Đà Chính Pháp",
+      "enName": "Guardian Palm",
+      "cnName": "韋陀正法",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Jianghu Legacy 07",
+      "anchor": "Sundara Land, Thanh Hà",
+      "icon": "/images/wwm/companion/mystic-arts/guardian-palm.png",
+      "steps": [
+        "Hỏi Wayfarer ở Sundara Land về Jianghu Legacy 07 và theo dõi Where a Thousand Buddhas Wept.",
+        "Gặp Nightdream Monk và hoàn thành đủ 3 nghi lễ: quan tài bờ nước, hương trong cabin và nước bên vách đá.",
+        "Cầm đèn đi qua hai chặng rước, theo nhà sư qua đường lửa/linh hồn, thắp sáng các bia rồi nói chuyện với vị sư ngoài đời thực."
+      ],
+      "tip": "Đoàn rước chỉ khởi động sau khi xong đủ 3 nghi lễ và quay lại gặp Nightdream Monk. Sau khi thắp bia phải nói chuyện với nhà sư ngoài đời thực mới nhận kỹ năng."
+    },
+    {
+      "id": "cloud-steps",
+      "viName": "Lăng Vân Đạp",
+      "enName": "Cloud Steps",
+      "cnName": "淩雲踏",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Nhặt bí kíp khu ngầm",
+      "anchor": "Bên dưới General's Shrine, Thanh Hà",
+      "icon": "/images/wwm/companion/mystic-arts/cloud-steps.png",
+      "steps": [
+        "Đi theo nhiệm vụ Echoes in the Shrine xuống khu vực ngầm bên dưới General's Shrine.",
+        "Nếu vào thủ công, đi qua khe đá lỏng bên trái đền và dùng mũi tên lửa đốt đám dây leo chắn đường.",
+        "Kiểm tra thi thể ở chân cầu thang dài để học Lăng Vân Đạp."
+      ],
+      "tip": "Cuộn bí kíp nằm trên thi thể NGAY TRƯỚC cầu thang dài, không phải trong rương cuối hang."
+    },
+    {
+      "id": "blinding-mist",
+      "viName": "Trần Ai Chướng Mụ",
+      "enName": "Blinding Mist",
+      "cnName": "紅塵障目 / 红尘障目",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Blind to the World · Jianghu Legacy 04",
+      "anchor": "Moonveil Mountain, Thanh Hà",
+      "icon": "/images/wwm/companion/mystic-arts/blinding-mist.png",
+      "steps": [
+        "Theo dõi Jianghu Legacy 04 ở Thanh Hà và gặp Unfated Tian bên hồ sâu tại Moonveil Mountain.",
+        "Rút cạn hồ, giải câu đố phiến đá Đông–Tây–Nam–Bắc, xuôi dòng nước ngầm và bắn 4 chuông theo thứ tự 3–4–1–2 (từ trái sang phải).",
+        "Đưa Frost-Laced Box cho Unfated Tian, nhặt Moonlit Flower dưới tầng và dâng bông hoa đó để hoàn thành Blind to the World."
+      ],
+      "tip": "Kiểm tra đúng thứ tự chuông 3–4–1–2 và nhớ dâng Moonlit Flower (không phải Small Blade)."
+    },
+    {
+      "id": "touch-of-death",
+      "viName": "Lăng Hư Nhất Chỉ (Ám Sát)",
+      "enName": "Touch of Death",
+      "cnName": "淩虛一指",
+      "region": "thanh-ha",
+      "regionLabel": "Thanh Hà (Qinghe)",
+      "routeType": "Phần thưởng ngầm · Echoes of Old Battles",
+      "anchor": "Battlecrest Slope, Verdant Wilds",
+      "icon": "/images/wwm/companion/mystic-arts/touch-of-death.png",
+      "steps": [
+        "Theo dõi Echoes of Old Battles (Jianghu Legacy 01) và đi vào pháo đài đổ nát gần Battlecrest Slope.",
+        "Dùng hành động Yanyun Oath trước tượng, để sáng đúng 2 cụm từ 山河寸土 (bên trái) và 誓死不易 (bên phải), sau đó kích hoạt bệ đá sau thác nước.",
+        "Mở rương vàng cuối để học Lăng Hư Nhất Chỉ và đọc chữ trên tường sau để kết thúc nhiệm vụ."
+      ],
+      "tip": "Kỹ năng này KHÔNG lắp lên thanh chiến đấu — chỉ cần tiếp cận kẻ địch chưa phát hiện từ phía sau rồi bấm nút Ám Sát."
+    }
+  ],
+  "categories": [
+    {
+      "id": "combat",
+      "title": "Chiến đấu & Tiện ích",
+      "count": 25,
+      "desc": "Tấn công chủ động, khống chế, phòng thủ, giải đố, ẩn thân và chiếu sáng.",
+      "items": [
+        { "vi": "Thái Cực", "en": "Tai Chi", "cn": "太極 / 太极" },
+        { "vi": "Kim Ngọc Thủ", "en": "Meridian Touch", "cn": "金玉手" },
+        { "vi": "Chụp Sao Lấy Trăng", "en": "Celestial Seize", "cn": "攝星拿月" },
+        { "vi": "Lăng Vân Đạp", "en": "Cloud Steps", "cn": "淩雲踏" },
+        { "vi": "Sư Hống Chính Thanh·Trịch", "en": "Lion's Roar", "cn": "獅吼正聲" },
+        { "vi": "Kim Thiềm Đằng Dược·Nộ", "en": "Leaping Toad", "cn": "金蟾騰躍" },
+        { "vi": "Bách Quỷ Đả Huyệt Thủ", "en": "Ghost Bind", "cn": "百鬼打穴手" },
+        { "vi": "Vi Đà Chính Pháp", "en": "Guardian Palm", "cn": "韋陀正法" },
+        { "vi": "Lưu Tinh Trụy Hỏa", "en": "Flaming Meteor", "cn": "流星墜火" },
+        { "vi": "Ưng Trảo Liên Tạc", "en": "Talon Strike", "cn": "鷹爪連鑿" },
+        { "vi": "Dược Xoa Phá Ma", "en": "Yaksha Rush", "cn": "藥叉破魔" },
+        { "vi": "Tự Tại Vô Ngại", "en": "Free Morph", "cn": "自在無礙" },
+        { "vi": "Cẩu Chủy Đoạt Thự", "en": "Wolflike Frenzy", "cn": "狗嘴奪食" },
+        { "vi": "Kỵ Long Hồi Mã", "en": "Soaring Spin", "cn": "" },
+        { "vi": "Thần Long Phun Lửa·Cháy Tối", "en": "Dragon's Breath", "cn": "神龍吐火" },
+        { "vi": "Thái Bạch Túy Nguyệt", "en": "Drunken Poet", "cn": "太白醉月" },
+        { "vi": "Diệp Long Tương Thủ", "en": "Dragon Head", "cn": "葉龍驤首" },
+        { "vi": "Trần Ai Chướng Mụ", "en": "Blinding Mist", "cn": "紅塵障目" },
+        { "vi": "Thanh Phong Tế Nguyệt", "en": "Serene Breeze", "cn": "清風霽月" },
+        { "vi": "Vô Tướng Kim Thân", "en": "Golden Body", "cn": "無相金身" },
+        { "vi": "Âm Dương Mê Tông Bộ", "en": "Ghostly Steps", "cn": "" },
+        { "vi": "Tiếng Kêu Của Ngỗng", "en": "Honking Havoc", "cn": "" },
+        { "vi": "Huỳnh Quang Huy Dạ", "en": "Glow of Fireflies", "cn": "螢光暉夜" },
+        { "vi": "Liễu Vô Hình", "en": "Veil of Stillness", "cn": "杳無形" },
+        { "vi": "Tiêu Ngâm Thiên Lãng", "en": "Flute of the Tides", "cn": "" }
+      ]
+    },
+    {
+      "id": "contextual",
+      "title": "Chung & Ngữ cảnh",
+      "count": 5,
+      "desc": "Hỗ trợ, làm chậm thời gian, dò tìm, phản đòn và ám sát.",
+      "items": [
+        { "vi": "Thần Phản Kích", "en": "Divine Counter", "cn": "" },
+        { "vi": "Tinh Di", "en": "Star Shift", "cn": "" },
+        { "vi": "Tĩnh Thủy", "en": "Still Waters", "cn": "" },
+        { "vi": "Lăng Hư Nhất Chỉ (Ám Sát)", "en": "Touch of Death", "cn": "淩虛一指" },
+        { "vi": "Thính Phong Biện Vị", "en": "Wind Sense", "cn": "" }
+      ]
+    },
+    {
+      "id": "movement",
+      "title": "Di chuyển & Thám hiểm",
+      "count": 13,
+      "desc": "Khinh công, lướt ô, chạy tường, không chiến, lặn và thu nhỏ cơ thể.",
+      "items": [
+        { "vi": "Thiên Lý Phi Hành", "en": "Thousand-Mile Flight", "cn": "" },
+        { "vi": "Lưu Tinh Phi Hành", "en": "Meteor Flight", "cn": "" },
+        { "vi": "Lướt Quạt", "en": "Fan Glider", "cn": "" },
+        { "vi": "Ngự Phong", "en": "Wind Rider", "cn": "" },
+        { "vi": "Chạy Tường · Tật Bộ", "en": "Wallstride - Swiftstride", "cn": "" },
+        { "vi": "Chạy Tường · Ảnh Đột", "en": "Wallstride - Shadowdash", "cn": "" },
+        { "vi": "Tam Bộ Đạp Vân", "en": "Threefold Skywalk", "cn": "" },
+        { "vi": "Không Bộ Xung Thích", "en": "Skywalk Dash", "cn": "" },
+        { "vi": "Thiên Cân Trụy", "en": "Mighty Drop", "cn": "" },
+        { "vi": "Thiên Cân Trụy An Toàn", "en": "Safe Mighty Drop", "cn": "" },
+        { "vi": "Thâm Uyên Tiềm Hành", "en": "Abyss Dive", "cn": "" },
+        { "vi": "Súc Cốt Công", "en": "Contortion", "cn": "" },
+        { "vi": "Nguyệt Dược Biến Hình", "en": "Moonleap Morph", "cn": "" }
+      ]
+    },
+    {
+      "id": "special",
+      "title": "Bổ sung đặc biệt",
+      "count": 2,
+      "desc": "Kỹ năng thêm qua bản cập nhật Global hoặc điều kiện tiến trình đặc biệt.",
+      "items": [
+        { "vi": "Đầu Gối Ngỗng", "en": "Goosy Slide", "cn": "" },
+        { "vi": "Nhàn Phong", "en": "Idle Wind", "cn": "" }
+      ]
+    }
+  ]
+}

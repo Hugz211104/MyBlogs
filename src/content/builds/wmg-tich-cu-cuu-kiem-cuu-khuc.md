@@ -1,0 +1,72 @@
+---
+title: 'Giáo Án Minh Kim · Ảnh (PvE): Tích Cự Cửu Kiếm & Cửu Khúc Kinh Thần Thương'
+date: 2026-12-26
+game: 'Where Winds Meet'
+role: 'DPS (Chảy Máu · Minh Kim · Ảnh)'
+cover: '/images/posts/builds-wwm-sword-spear.webp'
+badge: 'Global 2.5'
+tags: ['Where Winds Meet', 'Tích Cự Cửu Kiếm', 'Cửu Khúc Kinh Thần Thương', 'Minh Kim', 'DPS', 'Chảy Máu', 'Global 2.5']
+summary: 'Hướng dẫn chuẩn Global 2.5 cho cặp Tích Cự Cửu Kiếm + Cửu Khúc Kinh Thần Thương: tích 5 tầng Chảy Máu, nuôi River Flow bằng Thương, kích nổ High Bleeding bằng Kiếm Biến đúng nhịp cùng bộ Tâm Pháp và Trang Bị chuẩn.'
+---
+
+> Nguồn tham khảo: **Winds Meet Guide (Global 2.5)** — đã Việt hóa & đồng bộ thuật ngữ theo **Where Winds Meet**.
+>
+> Hệ phái: **Minh Kim · Ảnh (`Bellstrike - Umbra`)** · Gây & Nổ Chảy Máu: **Tích Cự Cửu Kiếm (`Strategic Sword`)** · Buff & Combo: **Cửu Khúc Kinh Thần Thương (`Heavenquaker Spear`)**
+
+**Tích Cự Cửu Kiếm** gieo 5 tầng **Chảy Máu (`Bleed`)** và kích nổ chúng thành **Trọng Thương Chảy Máu (`High Bleeding`)**; **Cửu Khúc Kinh Thần Thương** chuyển hóa các tầng DoT đó thành số hit combo, tự buff **Sông Chảy (`River Flow`)** và mở cửa sổ bùng nổ cực mạnh khi quay lại Kiếm.
+
+## 1. Điểm Mới So Với Giáo Án Cũ
+
+- Kể từ bản **1.7/1.8**, DoT cường hóa cộng thêm **18% Sát Thương Ý Hội (`Affinity Damage`)**.
+- **`Wolfchaser's Art`** có thể bổ sung *High Bleeding* qua chiêu **`Sweep All`** khi đang có *Empowered River Flow*.
+- **`Insightful Strike`** tăng sát thương dựa trên lượng máu và khuếch đại DoT ở **Tầng 6**.
+- **`Second Track Slash`** được **giảm tiêu hao `Endurance`** khi có hiệu ứng *River Flow* / *Water Drop*.
+- **Cập nhật 2.4**: Trong *Guild War*, đòn cuối EX cấp 3 của *Cửu Khúc Kinh Thần Thương* gắn thẳng 5 tầng *Soul-Shaken* thay vì kéo dài Siêu Giáp.
+- *Lưu ý tên cũ*: `積矩九劍` (*Nine Swords*) = **Tích Cự Cửu Kiếm**; `九曲驚神槍` (*Jiuqu Spear*) = **Cửu Khúc Kinh Thần Thương**.
+
+## 2. Thiết Lập Tâm Pháp, Trang Bị & Chỉ Số
+
+### Bộ 4 Tâm Pháp Cốt Lõi
+
+| Tâm Pháp | Ưu tiên nâng | Vai trò |
+| :--- | :---: | :--- |
+| **`Sword Horizon`** | **#1** | Biến đòn nối **`Crosswind Blade`** đúng nhịp thành cú nổ *High Bleeding* từ 5 tầng Chảy Máu. |
+| **`Wolfchaser's Art`** | #2 | Giảm mốc combo yêu cầu của *Sober Sorrow* và hỗ trợ thêm *High Bleeding*. |
+| **`Insightful Strike`** | #3 | Cộng hưởng trực tiếp với DoT và trạng thái máu (rất mạnh ở T6). |
+| **Dịch Thủy Ca (`Morale Chant`)** | #4 | Tăng sát thương ổn định toàn diện. *(Thay bằng `Invigorated Warrior` khi đánh cực sạch, ít dính đòn).* |
+
+### Trang Bị & Chỉ Số
+
+- **Bộ Vũ Khí**: **Bộ Chim Cắt Bay (`Hawkwing`)** — dịch theo hiệu ứng từ bộ `飛隼` cũ.
+- **Bộ Phòng Cụ**: **Bộ Ưng Dương (`Eaglerise`)** — dịch từ bộ `鷹揚`, tích giảm sát thương theo DoT liên tục.
+- **Thứ tự chỉ số**: `Tỷ Lệ Ý Hội (Affinity Rate)` → `Kình (Power)` → `Ngoại Công Tối Đa` → `Xuyên Giáp Ngoại Công` → `Công Minh Kim Tối Đa`. *(Đừng chỉ dồn một mình dòng `會意` như mẹo 2025 cũ!)*
+
+## 3. Vòng Lặp 7 Bước Theo Trạng Thái
+
+1. **Trang bị đủ bộ kỹ năng Minh Kim · Ảnh**: Mở ít nhất nút võ học thứ 3 và thứ 7 để có đầy đủ *Second Track Slash*, *Inner Balance Strike III*, *Drifting Thrust* và *Sweep All*.
+2. **Hoàn thiện 4 Tâm Pháp**: Nâng `Sword Horizon` đầu tiên.
+3. **Lên bộ `Hawkwing + Eaglerise`** đúng dòng chỉ số.
+4. **Mở trên Kiếm — tạo 5 tầng Chảy Máu**: Dùng tầng 2 của *Inner Track Slash* để phủ đủ 5 tầng *Bleed* lên boss. *Second Track Slash* dùng khi cần cơ động né/xuyên mục tiêu.
+5. **Đổi sang Thương — lấy bộ buff**: Tung **`Sober Sorrow`** khi boss **đã dính Bleed** để DoT cộng dồn vào bộ đếm combo → lên *River Flow* → dùng **`Drifting Thrust` tầng 1** kích *Soul Shaken* (đỡ tốn *Endurance*). Nếu có *Empowered River Flow* và *Wolfchaser's Art* đủ tầng, bồi thêm **`Sweep All`**.
+6. **Quay lại Kiếm — kích nổ đúng nhịp**: Dùng **`Inner Balance Strike III`**, canh tín hiệu kết thúc để bấm nối **`Crosswind Blade`**. Đủ 5 tầng *Bleed*, *Sword Horizon* sẽ xóa và nổ *High Bleeding*. Lặp lại 3–4 lần **chỉ khi** buff Thương vẫn còn.
+7. **Tái thiết lập trước khi buff hết hạn**: Ngừng kéo dài chuỗi Kiếm khi *River Flow / Soul Shaken* sắp rụng → quay lại bước 4. Dùng **Lăng Vân Đạp (`Cloud Steps`)** hoặc **Kỵ Long Hồi Mã (`Soaring Spin`)** để áp sát khi boss chạy. *(Combo Hơi Thở Rồng + Túy Nguyệt giờ chỉ là lựa chọn phụ, không còn bắt buộc như bản cũ!)*
+
+## 4. Bảng Xử Lý Tình Huống Nhanh
+
+| Tình huống | Xử lý chuẩn |
+| :--- | :--- |
+| **Mục tiêu chưa có Chảy Máu** | Ở lại Kiếm dùng *Inner Track Slash* tầng 2 trước. |
+| **Đã đủ 5 tầng Chảy Máu** | Chưa có *River Flow* → đổi Thương. Có *River Flow* → nổ Kiếm. |
+| **Sober Sorrow đạt ngưỡng buff** | Dừng gõ Thương, chuyển sang *Drifting Thrust* / *Sweep All*. |
+| **Có `Empowered River Flow`** | Thêm *Sweep All* để tạo thêm một lượt *High Bleeding* 12 giây. |
+| **Boss rời tầm đánh** | Dùng *Second Track Slash* áp sát hoặc giữ đòn nổ lại, tránh nổ hụt. |
+| **Vòng lặp bị ngắt giữa chừng** | Đọc trạng thái còn lại trên boss rồi **bù đúng phần thiếu**, đừng máy móc đánh lại từ nút 1. |
+| **Boss `Exhausted`** | Xả nốt *High Bleeding* rồi bấm kết liễu kịp thời. |
+
+## 5. Sửa 5 Lỗi Phổ Biến
+
+- **`Crosswind Blade` không nổ `High Bleeding`**: Kiểm tra đủ 5 tầng *Bleed*, đã gắn *Sword Horizon* và bấm nối đúng lúc kết thúc *Inner Balance Strike III*.
+- **`Sober Sorrow` không bao giờ lên buff mạnh**: Phải gắn *Bleed* bằng Kiếm **trước khi** đổi sang Thương.
+- **Hết `Endurance` trước khi kịp nổ Kiếm**: Chỉ tụ lực *Drifting Thrust* ở **tầng 1**, dùng *Second Track Slash* sau khi có *River Flow* để hưởng giảm tiêu hao thể lực.
+- **Tin vào lá chắn `Eaglerise` rồi đứng chịu đòn**: Giảm sát thương của *Eaglerise* có hồi chiêu và yếu hơn trước đòn boss lớn — vẫn phải né cơ chế nguy hiểm.
+- **Tưởng phải bắt buộc có *Dragon's Breath***: Quy tắc mới tạo đủ combo trực tiếp từ bộ Kiếm – Thương, không cần phụ thuộc lửa nữa.

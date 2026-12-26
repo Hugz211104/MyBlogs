@@ -1,0 +1,439 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import mysticData from '@/data/mystic-skills-vi.json';
+
+const totalRoutes = mysticData.routes.length;
+const totalSkills = mysticData.categories.reduce((acc, c) => acc + c.count, 0);
+---
+
+<BaseLayout
+  title="Kỳ Thuật (Mystic Skills) — Where Winds Meet"
+  description="Danh sách 45 Kỳ Thuật (Mystic Skills) và hướng dẫn mở khóa chi tiết 22 tuyến nhiệm vụ Thanh Hà, Khai Phong, Thiên Phú — Việt hóa từ Global 2.5."
+>
+  <div class="container page-wrap">
+    <header class="ms-header">
+      <div class="ms-head-top">
+        <div>
+          <span class="cat-tag">
+            <span class="cat-dot cat-dot--builds" aria-hidden="true"></span>
+            <span>Where Winds Meet · Global 2.5</span>
+          </span>
+          <h1 class="ms-title">Kỳ Thuật (Mystic Skills)</h1>
+          <p class="ms-desc">
+            Tra cứu nhanh <strong>{totalSkills} Kỳ Thuật</strong> theo tên Việt / Anh / Hán và hướng dẫn mở khóa chi tiết <strong>{totalRoutes} tuyến</strong> tại Thanh Hà, Khai Phong &amp; Thiên Phú.
+          </p>
+        </div>
+
+        <div class="ms-actions">
+          <a href="/builds" class="btn-secondary">← Tất cả giáo án</a>
+          <a href="/builds/community" class="btn-secondary">Thư viện Cộng đồng</a>
+        </div>
+      </div>
+
+      <div class="ms-tip-banner">
+        <strong>Mẹo ưu tiên:</strong> Hãy học <strong>Chụp Sao Lấy Trăng (Celestial Seize)</strong> trước tiên — cả <strong>Vô Tướng Kim Thân</strong> lẫn <strong>Thần Long Phun Lửa</strong> đều bắt buộc dùng kỹ năng này để lấy bí kíp.
+      </div>
+
+      <div class="ms-controls">
+        <div class="filter-bar" role="group" aria-label="Lọc theo khu vực">
+          <button type="button" class="filter-tab active" data-region="all">Tất cả ({totalRoutes})</button>
+          <button type="button" class="filter-tab" data-region="thanh-ha">Thanh Hà</button>
+          <button type="button" class="filter-tab" data-region="khai-phong">Khai Phong</button>
+          <button type="button" class="filter-tab" data-region="thien-phu">Thiên Phú</button>
+        </div>
+
+        <div class="ms-search-wrap">
+          <input
+            type="search"
+            id="ms-search"
+            class="ms-search"
+            placeholder="Tìm tên Việt, Anh, Hán hoặc địa điểm..."
+            aria-label="Tìm Kỳ Thuật"
+          />
+        </div>
+      </div>
+    </header>
+
+    <section class="ms-section" aria-label="22 tuyến mở khóa chi tiết">
+      <div class="ms-section-head">
+        <h2>{totalRoutes} Tuyến Mở Khóa Chi Tiết</h2>
+        <span class="ms-count num" id="ms-route-count">{totalRoutes} tuyến</span>
+      </div>
+
+      <div class="ms-grid" id="ms-routes-grid">
+        {
+          mysticData.routes.map((r) => (
+            <article
+              class="ms-card"
+              data-region={r.region}
+              data-search={`${r.viName} ${r.enName} ${r.cnName} ${r.regionLabel} ${r.anchor} ${r.routeType}`.toLowerCase()}
+            >
+              <div class="ms-card-head">
+                <img
+                  src={r.icon}
+                  alt={r.viName}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  class="ms-icon"
+                />
+                <div class="ms-card-titles">
+                  <h3>{r.viName}</h3>
+                  <p class="ms-sub">{r.enName}{r.cnName ? ` · ${r.cnName}` : ''}</p>
+                </div>
+                <span class={`ms-badge ms-badge--${r.region}`}>{r.regionLabel.split(' (')[0]}</span>
+              </div>
+
+              <div class="ms-meta">
+                <span><strong>Loại:</strong> {r.routeType}</span>
+                <span><strong>Vị trí:</strong> {r.anchor}</span>
+              </div>
+
+              <details class="ms-details">
+                <summary>Xem hướng dẫn mở khóa</summary>
+                <ol class="ms-steps">
+                  {r.steps.map((s) => <li>{s}</li>)}
+                </ol>
+                {r.tip && (
+                  <p class="ms-note">
+                    <strong>Lưu ý:</strong> {r.tip}
+                  </p>
+                )}
+              </details>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="ms-section" aria-label="Mở rộng ô trang bị Kỳ Thuật">
+      <div class="ms-section-head">
+        <h2>Chi Phí Mở 8 Ô Trang Bị Kỳ Thuật</h2>
+        <span class="ms-count">Develop → Talents → Basic</span>
+      </div>
+      <div class="ms-slots">
+        {
+          mysticData.slots.map((s) => (
+            <div class="ms-slot-pill">
+              <span class="ms-slot-name">{s.slot}</span>
+              <span class="ms-slot-cost">{s.cost}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="ms-section" aria-label="Danh mục 45 Kỳ Thuật">
+      <div class="ms-section-head">
+        <h2>Danh Mục Đầy Đủ {totalSkills} Kỳ Thuật</h2>
+        <span class="ms-count">Cập nhật {mysticData.updatedAt}</span>
+      </div>
+
+      <div class="ms-cat-grid">
+        {
+          mysticData.categories.map((cat) => (
+            <div class="ms-cat-card">
+              <div class="ms-cat-head">
+                <h3>{cat.title}</h3>
+                <span class="ms-cat-count num">{cat.count}</span>
+              </div>
+              <p class="ms-cat-desc">{cat.desc}</p>
+              <ul class="ms-skill-list">
+                {cat.items.map((item) => (
+                  <li data-search={`${item.vi} ${item.en} ${item.cn}`.toLowerCase()}>
+                    <strong>{item.vi}</strong>
+                    <span class="ms-skill-en">
+                      {item.en}{item.cn ? ` · ${item.cn}` : ''}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('.filter-tab[data-region]'));
+    const cards = Array.from(document.querySelectorAll('#ms-routes-grid .ms-card'));
+    const catItems = Array.from(document.querySelectorAll('.ms-skill-list li'));
+    const searchInput = document.getElementById('ms-search');
+    const countEl = document.getElementById('ms-route-count');
+
+    let activeRegion = 'all';
+
+    function applyFilter() {
+      const q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const reg = card.getAttribute('data-region') || '';
+        const txt = card.getAttribute('data-search') || '';
+        const okReg = activeRegion === 'all' || reg === activeRegion;
+        const okQ = !q || txt.includes(q);
+        const show = okReg && okQ;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      catItems.forEach((li) => {
+        const txt = li.getAttribute('data-search') || '';
+        li.style.display = !q || txt.includes(q) ? '' : 'none';
+      });
+
+      if (countEl) countEl.textContent = `${visible} tuyến`;
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRegion = btn.getAttribute('data-region') || 'all';
+        buttons.forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
+  })();
+</script>
+
+<style>
+  .ms-header {
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border);
+  }
+  .ms-head-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+  .ms-title {
+    margin: var(--space-2) 0;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+  }
+  .ms-desc {
+    color: var(--text-muted);
+    max-width: 65ch;
+  }
+  .ms-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .ms-tip-banner {
+    margin-top: var(--space-4);
+    padding: 0.85rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--accent, #d99b26) 40%, var(--border));
+    background: color-mix(in srgb, var(--accent, #d99b26) 10%, var(--surface, transparent));
+    font-size: 0.94rem;
+  }
+  .ms-controls {
+    margin-top: var(--space-4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .ms-search-wrap {
+    flex: 1 1 260px;
+    max-width: 360px;
+  }
+  .ms-search {
+    width: 100%;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface, rgba(255, 255, 255, 0.03));
+    color: var(--text);
+    font-size: 0.92rem;
+  }
+  .ms-section {
+    margin-bottom: var(--space-8, 3rem);
+  }
+  .ms-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .ms-count {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .ms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-4);
+  }
+  .ms-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    background: var(--surface, rgba(255, 255, 255, 0.02));
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .ms-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ms-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+  .ms-card-titles {
+    min-width: 0;
+    flex: 1;
+  }
+  .ms-card-titles h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  .ms-sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ms-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .ms-badge--thanh-ha { color: #7dd3fc; border-color: rgba(125, 211, 252, 0.35); }
+  .ms-badge--khai-phong { color: #fcd34d; border-color: rgba(252, 211, 77, 0.35); }
+  .ms-badge--thien-phu { color: #c4b5fd; border-color: rgba(196, 181, 253, 0.35); }
+  .ms-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .ms-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--accent, #e5a93c);
+    padding: 0.35rem 0;
+  }
+  .ms-steps {
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .ms-note {
+    margin: 0.65rem 0 0;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+  .ms-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.65rem;
+  }
+  .ms-slot-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface, rgba(255, 255, 255, 0.02));
+  }
+  .ms-slot-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .ms-slot-cost {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .ms-cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+  .ms-cat-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    background: var(--surface, rgba(255, 255, 255, 0.02));
+  }
+  .ms-cat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .ms-cat-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .ms-cat-count {
+    font-size: 0.8rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .ms-cat-desc {
+    margin: 0.35rem 0 0.8rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .ms-skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .ms-skill-list li {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.86rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .ms-skill-list li:last-child {
+    border-bottom: none;
+  }
+  .ms-skill-en {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+</style>
