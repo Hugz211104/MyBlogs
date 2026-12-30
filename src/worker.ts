@@ -689,29 +689,41 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
     return json({ ok: true });
   }
 
-  // --- WWM Giftcodes Proxy (cached 5m) ---
+  // --- WWM Giftcodes Proxy (cached 5m, primary + fallback) ---
   if (path === '/api/wwm-codes' && method === 'GET') {
-    const upstream = await fetch('https://codes-backend-prod.wwmcodes.workers.dev/v1/codes', {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; HungBlog/1.0)',
-        Accept: 'application/json',
-      },
-      signal: AbortSignal.timeout(8000),
-      cf: { cacheTtl: 300, cacheEverything: true },
-    } as RequestInit);
+    const sources = [
+      'https://codes-feed.yar.gg/codes.json',
+      'https://wwmcodes.com/api/codes',
+    ];
+    let lastStatus = 502;
+    for (const src of sources) {
+      try {
+        const upstream = await fetch(src, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (compatible; HungBlog/1.0)',
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(8000),
+          cf: { cacheTtl: 300, cacheEverything: true },
+        } as RequestInit);
 
-    if (!upstream.ok) {
-      return json({ error: `Không thể tải danh sách code (${upstream.status}).` }, 502);
+        if (upstream.ok) {
+          const body = await upstream.text();
+          return new Response(body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=300',
+            },
+          });
+        }
+        lastStatus = upstream.status;
+      } catch {
+        lastStatus = 504;
+      }
     }
 
-    const body = await upstream.text();
-    return new Response(body, {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=300',
-      },
-    });
+    return json({ error: `Không thể tải danh sách code (${lastStatus}).` }, 502);
   }
 
   return json({ error: 'Not found' }, 404);
