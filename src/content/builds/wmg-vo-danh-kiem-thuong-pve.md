@@ -3,7 +3,7 @@ title: 'Giáo Án Minh Kim · Hồng (PvE): Kiếm Pháp Vô Danh & Vô Danh Th�
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'DPS (Toàn diện · Minh Kim · Hồng)'
-cover: '/images/posts/builds-wmg-minh-kim-hong.webp'
+cover: '/images/posts/builds-vo-danh-minh-kim.webp'
 badge: 'Global 2.5'
 tags: ['Where Winds Meet', 'Kiếm Pháp Vô Danh', 'Vô Danh Thương Pháp', 'Minh Kim', 'DPS', 'Global 2.5']
 summary: 'Cẩm nang PvE hoàn chỉnh cho cặp Kiếm Pháp Vô Danh + Vô Danh Thương Pháp: vòng lặp 7 bước xoay quanh Kiếm Biến (Sword Morph) tầng 2, cập nhật Global 2.4/2.5 (Thế Vô Song / Peerless Stance), bộ Tâm Pháp, Trang Bị và bảng xử lý tình huống boss.'
@@ -51,8 +51,6 @@ summary: 'Cẩm nang PvE hoàn chỉnh cho cặp Kiếm Pháp Vô Danh + Vô Dan
 - <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Công cụ nối chiêu, áp sát và cắt hậu chiêu tốt nhất giữa hai đợt tụ lực kiếm.
 - <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Combo kích nổ *Drunken Haze + Ignition* cho lượng sát thương bùng nổ lớn nhất khi boss bị *Exhausted* (lưu ý chỉ bấm ở pha boss gục, tránh chèn vào giữa 2 đợt *Sword Morph*).
 - <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Nhảy qua cơ chế mặt đất và hỗ trợ bào Khí boss nhanh hơn. *(Dọn quái đông đổi sang **Tiêu Ngâm Thiên Lãng / Flute of the Tides** — xem cách mở tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
-
-![Minh Kim Hồng — kiếm khách Vô Danh dưới tán ngân hạnh vàng rực trong đêm](/images/wwm/showcase/minh-kim-hong-ginkgo.webp)
 
 ## 3. Vòng Lặp Đánh Boss 7 Bước
 

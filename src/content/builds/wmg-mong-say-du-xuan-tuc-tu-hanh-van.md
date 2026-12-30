@@ -53,8 +53,6 @@ summary: 'Cẩm nang mới Global 2.5 cho cặp Ô - Thằng Tiêu (Everspring U
 - <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Bào Khí boss và đổi vị trí linh hoạt khi cần né vòng kỹ năng diện rộng.
 - <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** Bảo vệ chuỗi tầng *Stars Align* khi gặp cơ chế khó né trong Raid. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
-![Phá Trúc Trần — du hiệp bước giữa rừng trúc sương sớm đặc trưng hệ Phá Trúc](/images/wwm/showcase/pha-truc-tran-scene.webp)
-
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái
 
 1. **Mở đầy đủ nút võ học 3 & 7** (*Scarlet Spin*, *Cyclone Waltz*, *Soul Sweep*, *Burn and Bury*).

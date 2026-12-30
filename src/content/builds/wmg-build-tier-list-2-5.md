@@ -42,8 +42,6 @@ Ba hệ phái được đánh giá nổi bật nhất khi đi phụ bản tổ �
 - **Người mới / đánh solo thoải mái**: Chọn **Minh Kim · Hồng** (*Kiếm + Thương Vô Danh*) để tập canh nhịp tụ lực và rút lui giữ *Endurance*.
 - **Đi tổ đội thiếu vai trò**: Thiếu hồi máu chọn **Khiên Ti · Lâm**; thiếu chống chịu chọn **Liệt Thạch · Uy**; cần DPS boss dài chọn **Minh Kim · Ảnh**.
 
-![Đội hình các hệ phái võ học Global 2.5 nổi bật với hào quang vàng kim](/images/wwm/showcase/tier-list-2-5-lineup.webp)
-
 ## Bảng Tra Nhanh Các Bộ Trang Bị Meta (Global 2.5)
 
 ### Bộ 4 Món Công (Vũ Khí + Nhẫn/Bội + Ngọc Bài)

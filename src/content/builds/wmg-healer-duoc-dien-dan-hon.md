@@ -48,8 +48,6 @@ summary: 'Cẩm nang Healer tổ đội chuẩn Global 2.5: vận hành tài ngu
 - <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Tiếp cận nhanh đồng đội bị hất văng xa ngoài tầm hồi máu hoặc vượt cơ chế mặt đất.
 - <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dành cho lối chơi **Healer bán công (Hybrid)** ở Raid End-game — khi cả đội đã đầy máu và Ô đang tự bơm, bạn chèn bộ lửa để đóng góp thêm DPS và bào Khí boss thay vì đứng chơi. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
-![Khiên Ti Lâm — cận cảnh mẫu Quạt Dược Điển hoa văn đồng đỏ đặc trưng hệ hồi phục](/images/wwm/showcase/khien-ti-lam-fan.webp)
-
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái Tổ Đội
 
 1. **Mở đủ võ học của cả Quạt và Ô** (bao gồm Thủy Phân Thân và hồi sinh).
