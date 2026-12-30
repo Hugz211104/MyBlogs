@@ -20,5 +20,8 @@
       "database_name": "myblogs-db",
       "database_id": "ae5772a9-6811-46cf-8c32-99bda863692b"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["*/30 * * * *"]
+  }
 }

@@ -187,6 +187,153 @@ async function ensureTipsTable(db: D1Database) {
   tipsTableReady = true;
 }
 
+interface CodeEntry {
+  code: string;
+  addedAt?: string;
+  verifiedAt?: string;
+  expiresAt?: string | null;
+  expiredAt?: string | null;
+  tags?: string[];
+  custom?: boolean;
+}
+
+interface CodesSnapshot {
+  updatedAt?: string;
+  active: CodeEntry[];
+  expired: CodeEntry[];
+}
+
+interface CustomCodeRow {
+  code: string;
+  status: string;
+  tags_json: string;
+  expires_at: string | null;
+  added_at: string;
+  updated_at: string;
+}
+
+const CODES_SYNC_TTL_MS = 30 * 60 * 1000; // 30 minutes
+const CODES_UPSTREAMS = [
+  'https://codes-feed.yar.gg/codes.json',
+  'https://wwmcodes.com/api/codes',
+];
+
+let codesTablesReady = false;
+async function ensureCodesTables(db: D1Database) {
+  if (codesTablesReady) return;
+  await db.batch([
+    db.prepare(
+      `CREATE TABLE IF NOT EXISTS wwm_codes_cache (
+        id TEXT PRIMARY KEY,
+        payload TEXT NOT NULL,
+        source TEXT NOT NULL,
+        synced_at TEXT NOT NULL
+      )`
+    ),
+    db.prepare(
+      `CREATE TABLE IF NOT EXISTS wwm_custom_codes (
+        code TEXT PRIMARY KEY,
+        status TEXT NOT NULL DEFAULT 'active',
+        tags_json TEXT NOT NULL DEFAULT '[]',
+        expires_at TEXT,
+        added_by TEXT NOT NULL DEFAULT '',
+        added_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )`
+    ),
+  ]);
+  codesTablesReady = true;
+}
+
+async function syncCodesUpstreamToD1(
+  db: D1Database
+): Promise<{ ok: boolean; payload?: string; source?: string; syncedAt?: string; status: number }> {
+  await ensureCodesTables(db);
+  let lastStatus = 502;
+  for (const src of CODES_UPSTREAMS) {
+    try {
+      const upstream = await fetch(src, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; HungBlog/1.0; +https://myblogs.vhug.workers.dev/codes)',
+          Accept: 'application/json',
+        },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!upstream.ok) {
+        lastStatus = upstream.status;
+        continue;
+      }
+      const text = await upstream.text();
+      const parsed = JSON.parse(text) as Partial<CodesSnapshot>;
+      if (!Array.isArray(parsed.active)) {
+        lastStatus = 502;
+        continue;
+      }
+      const syncedAt = new Date().toISOString();
+      await db
+        .prepare(
+          `INSERT INTO wwm_codes_cache (id, payload, source, synced_at)
+           VALUES ('latest', ?1, ?2, ?3)
+           ON CONFLICT(id) DO UPDATE SET payload = excluded.payload, source = excluded.source, synced_at = excluded.synced_at`
+        )
+        .bind(text, src, syncedAt)
+        .run();
+      return { ok: true, payload: text, source: src, syncedAt, status: 200 };
+    } catch {
+      lastStatus = 504;
+    }
+  }
+  return { ok: false, status: lastStatus };
+}
+
+function mergeCustomCodes(snapshot: CodesSnapshot, customRows: CustomCodeRow[]): CodesSnapshot {
+  const customMap = new Map<string, CustomCodeRow>();
+  for (const row of customRows) {
+    customMap.set(row.code.toUpperCase(), row);
+  }
+
+  const baseActive = (snapshot.active || []).filter((item) => !customMap.has(String(item.code || '').toUpperCase()));
+  const baseExpired = (snapshot.expired || []).filter((item) => !customMap.has(String(item.code || '').toUpperCase()));
+
+  const extraActive: CodeEntry[] = [];
+  const extraExpired: CodeEntry[] = [];
+
+  for (const row of customRows) {
+    let tags: string[] = [];
+    try {
+      const parsedTags = JSON.parse(row.tags_json || '[]');
+      if (Array.isArray(parsedTags)) tags = parsedTags.map((t) => String(t).trim()).filter(Boolean);
+    } catch {}
+    if (!tags.includes('admin')) tags = ['admin', ...tags];
+
+    if (row.status === 'expired') {
+      extraExpired.push({
+        code: row.code,
+        addedAt: row.added_at,
+        expiredAt: row.updated_at,
+        expiresAt: null,
+        tags,
+        custom: true,
+      });
+    } else {
+      extraActive.push({
+        code: row.code,
+        addedAt: row.added_at,
+        verifiedAt: row.updated_at,
+        expiresAt: row.expires_at,
+        tags,
+        custom: true,
+      });
+    }
+  }
+
+  return {
+    updatedAt: snapshot.updatedAt,
+    active: [...extraActive, ...baseActive],
+    expired: [...extraExpired, ...baseExpired],
+  };
+}
+
 async function handleApi(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -689,41 +836,157 @@ async function handleApi(request: Request, env: Env): Promise<Response> {
     return json({ ok: true });
   }
 
-  // --- WWM Giftcodes Proxy (cached 5m, primary + fallback) ---
+  // --- WWM Giftcodes: D1 Snapshot Cache (30m sync) + Admin Custom Overrides ---
   if (path === '/api/wwm-codes' && method === 'GET') {
-    const sources = [
-      'https://codes-feed.yar.gg/codes.json',
-      'https://wwmcodes.com/api/codes',
-    ];
-    let lastStatus = 502;
-    for (const src of sources) {
-      try {
-        const upstream = await fetch(src, {
-          headers: {
-            'User-Agent': 'Mozilla/5.0 (compatible; HungBlog/1.0)',
-            Accept: 'application/json',
-          },
-          signal: AbortSignal.timeout(8000),
-          cf: { cacheTtl: 300, cacheEverything: true },
-        } as RequestInit);
+    await ensureCodesTables(env.DB);
 
-        if (upstream.ok) {
-          const body = await upstream.text();
-          return new Response(body, {
-            status: 200,
-            headers: {
-              'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': 'public, max-age=300',
-            },
-          });
+    let cached = await env.DB.prepare(
+      "SELECT payload, source, synced_at FROM wwm_codes_cache WHERE id = 'latest'"
+    ).first<{ payload: string; source: string; synced_at: string }>();
+
+    const ageMs = cached?.synced_at ? Date.now() - Date.parse(cached.synced_at) : Infinity;
+    let stale = false;
+
+    if (!cached || !Number.isFinite(ageMs) || ageMs > CODES_SYNC_TTL_MS) {
+      const res = await syncCodesUpstreamToD1(env.DB);
+      if (res.ok && res.payload) {
+        cached = {
+          payload: res.payload,
+          source: res.source || '',
+          synced_at: res.syncedAt || new Date().toISOString(),
+        };
+      } else if (cached) {
+        stale = true;
+      } else {
+        // No upstream & no cache yet: still serve any admin custom codes if present
+        const customOnly = await env.DB.prepare(
+          'SELECT code, status, tags_json, expires_at, added_at, updated_at FROM wwm_custom_codes ORDER BY updated_at DESC'
+        ).all<CustomCodeRow>();
+        if (!customOnly.results?.length) {
+          return json({ error: `Không thể tải danh sách code (${res.status}).` }, 502);
         }
-        lastStatus = upstream.status;
-      } catch {
-        lastStatus = 504;
+        const merged = mergeCustomCodes({ updatedAt: new Date().toISOString(), active: [], expired: [] }, customOnly.results);
+        return json({ ...merged, cachedAt: new Date().toISOString(), source: 'd1-custom', stale: true });
       }
     }
 
-    return json({ error: `Không thể tải danh sách code (${lastStatus}).` }, 502);
+    let snapshot: CodesSnapshot = { active: [], expired: [] };
+    try {
+      const parsed = JSON.parse(cached.payload) as Partial<CodesSnapshot>;
+      snapshot = {
+        updatedAt: parsed.updatedAt || cached.synced_at,
+        active: Array.isArray(parsed.active) ? parsed.active : [],
+        expired: Array.isArray(parsed.expired) ? parsed.expired : [],
+      };
+    } catch {
+      snapshot = { updatedAt: cached.synced_at, active: [], expired: [] };
+    }
+
+    const customRows = await env.DB.prepare(
+      'SELECT code, status, tags_json, expires_at, added_at, updated_at FROM wwm_custom_codes ORDER BY updated_at DESC'
+    ).all<CustomCodeRow>();
+
+    const merged = mergeCustomCodes(snapshot, customRows.results || []);
+    return new Response(
+      JSON.stringify({
+        updatedAt: merged.updatedAt || cached.synced_at,
+        cachedAt: cached.synced_at,
+        source: 'wwmcodes.com',
+        stale,
+        active: merged.active,
+        expired: merged.expired,
+      }),
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=120',
+        },
+      }
+    );
+  }
+
+  // --- WWM Giftcodes: Admin Force Sync ---
+  if (path === '/api/wwm-codes/sync' && method === 'POST') {
+    const user = await getSessionUser(request, env);
+    if (!user || !isAdminUser(user.id, env)) {
+      return json({ error: 'Chỉ Admin mới có quyền đồng bộ cưỡng bức.' }, 403);
+    }
+    const res = await syncCodesUpstreamToD1(env.DB);
+    if (!res.ok) {
+      return json({ error: `Nguồn upstream hiện lỗi (${res.status}), đang giữ bản D1 cũ.` }, 502);
+    }
+    return json({ ok: true, syncedAt: res.syncedAt, source: res.source });
+  }
+
+  // --- WWM Giftcodes: Admin Add / Update Custom Code ---
+  if (path === '/api/wwm-codes/admin' && method === 'POST') {
+    const user = await getSessionUser(request, env);
+    if (!user || !isAdminUser(user.id, env)) {
+      return json({ error: 'Chỉ Admin mới có quyền thêm hoặc sửa code.' }, 403);
+    }
+    await ensureCodesTables(env.DB);
+
+    let data: Record<string, unknown>;
+    try {
+      data = await request.json();
+    } catch {
+      return json({ error: 'JSON không hợp lệ.' }, 400);
+    }
+
+    const code = String(data.code || '').trim().toUpperCase();
+    if (!/^[A-Z0-9_-]{3,40}$/.test(code)) {
+      return json({ error: 'Mã code chỉ gồm chữ cái, số, dấu - hoặc _ (3–40 ký tự).' }, 400);
+    }
+
+    const status = data.status === 'expired' ? 'expired' : 'active';
+    const rawTags = Array.isArray(data.tags)
+      ? data.tags
+      : String(data.tags || '')
+          .split(',')
+          .map((s) => s.trim());
+    const tags = rawTags
+      .map((s) => String(s).trim().slice(0, 24))
+      .filter(Boolean)
+      .slice(0, 5);
+
+    const rawExp = String(data.expiresAt || '').trim();
+    let expiresAt: string | null = null;
+    if (rawExp && status === 'active') {
+      const parsedDate = new Date(rawExp.length === 10 ? `${rawExp}T23:59:59.000Z` : rawExp);
+      if (!Number.isNaN(parsedDate.getTime())) {
+        expiresAt = parsedDate.toISOString();
+      }
+    }
+
+    const nowIso = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO wwm_custom_codes (code, status, tags_json, expires_at, added_by, added_at, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+       ON CONFLICT(code) DO UPDATE SET
+         status = excluded.status,
+         tags_json = excluded.tags_json,
+         expires_at = excluded.expires_at,
+         added_by = excluded.added_by,
+         updated_at = excluded.updated_at`
+    )
+      .bind(code, status, JSON.stringify(tags), expiresAt, user.globalName || user.username, nowIso, nowIso)
+      .run();
+
+    return json({ ok: true, code, status });
+  }
+
+  // --- WWM Giftcodes: Admin Delete Custom Override ---
+  if (path === '/api/wwm-codes/admin' && method === 'DELETE') {
+    const user = await getSessionUser(request, env);
+    if (!user || !isAdminUser(user.id, env)) {
+      return json({ error: 'Chỉ Admin mới có quyền xóa code tùy chỉnh.' }, 403);
+    }
+    await ensureCodesTables(env.DB);
+    const code = (url.searchParams.get('code') || '').trim().toUpperCase();
+    if (!code) return json({ error: 'Thiếu mã code.' }, 400);
+    await env.DB.prepare('DELETE FROM wwm_custom_codes WHERE code = ?1').bind(code).run();
+    return json({ ok: true, code });
   }
 
   return json({ error: 'Not found' }, 404);
@@ -741,5 +1004,9 @@ export default {
       }
     }
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<void> {
+    ctx.waitUntil(syncCodesUpstreamToD1(env.DB));
   },
 };

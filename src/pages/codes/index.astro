@@ -16,8 +16,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           </span>
           <h1 class="cd-title">Giftcode Where Winds Meet</h1>
           <p class="cd-desc">
-            Danh sách code đổi thưởng WWM được đồng bộ tự động. Bấm <strong>Copy</strong> để sao chép nhanh hoặc dùng chung với{' '}
+            Danh sách code đổi thưởng WWM lưu đệm trên D1 và tự đồng bộ mỗi 30 phút. Bấm <strong>Copy</strong> để sao chép nhanh hoặc dùng chung với{' '}
             <a href="/tools/codeloader-wwm" class="cd-inline-link">CodeLoader WWM</a>.
+            <span class="cd-source-note">Nguồn cộng đồng: <a href="https://wwmcodes.com" target="_blank" rel="noopener noreferrer" class="cd-inline-link">wwmcodes.com</a></span>
           </p>
         </div>
 
@@ -52,6 +53,26 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           <button type="button" id="cd-copy-next" class="btn-secondary">Copy &amp; Tiếp theo</button>
           <button type="button" id="cd-copy-all" class="btn-secondary">Copy tất cả chưa dùng</button>
         </div>
+      </div>
+
+      <div class="cd-admin surface" id="cd-admin" hidden>
+        <div class="cd-admin-head">
+          <strong>Admin · Quản Lý Giftcode (D1)</strong>
+          <div class="cd-admin-head-right">
+            <span id="cd-admin-msg" class="cd-admin-msg"></span>
+            <button type="button" id="cd-admin-sync" class="btn-secondary">Đồng bộ nguồn ngay</button>
+          </div>
+        </div>
+        <form id="cd-admin-form" class="cd-admin-form">
+          <input id="cd-adm-code" type="text" placeholder="Mã code (VD: WWMBEYOND)" required maxlength="40" />
+          <select id="cd-adm-status">
+            <option value="active">Còn hạn</option>
+            <option value="expired">Đánh dấu hết hạn</option>
+          </select>
+          <input id="cd-adm-exp" type="date" title="Ngày hết hạn (bỏ trống nếu không rõ)" />
+          <input id="cd-adm-tags" type="text" placeholder="Tag (VD: event, 2027)" maxlength="80" />
+          <button type="submit" class="btn-primary">+ Lưu code</button>
+        </form>
       </div>
 
       <div class="cd-controls">
@@ -122,8 +143,20 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     let activeList = [];
     let expiredList = [];
     let updatedAt = '';
+    let cachedAt = '';
+    let isStale = false;
+    let isAdmin = false;
     let currentTab = 'active';
     let usedSet = new Set();
+
+    const adminBox = document.getElementById('cd-admin');
+    const adminForm = document.getElementById('cd-admin-form');
+    const adminMsg = document.getElementById('cd-admin-msg');
+    const adminSyncBtn = document.getElementById('cd-admin-sync');
+    const admCodeEl = document.getElementById('cd-adm-code');
+    const admStatusEl = document.getElementById('cd-adm-status');
+    const admExpEl = document.getElementById('cd-adm-exp');
+    const admTagsEl = document.getElementById('cd-adm-tags');
 
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -314,7 +347,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         return `${item.code} ${tags}`.toLowerCase().includes(q);
       });
 
-      const syncInfo = updatedAt ? ` · Đồng bộ lần cuối: ${fmtDate(updatedAt)}` : '';
+      const syncInfo = updatedAt
+        ? ` · Cập nhật: ${fmtDate(updatedAt)}${cachedAt ? ` (D1 cache ${new Date(cachedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })})` : ''}${isStale ? ' · Đang dùng bản dự phòng D1' : ''}`
+        : '';
       if (!filtered.length) {
         statusEl.textContent = `Không có code nào trong mục này${syncInfo}`;
         grid.innerHTML = '';
@@ -335,11 +370,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
             : item.expiredAt
             ? `<span class="cd-exp cd-exp--dead">Hết hạn ${fmtDate(item.expiredAt)}</span>`
             : '';
+          const adminBtns = isAdmin
+            ? `${
+                item.custom
+                  ? `<button type="button" class="cd-btn-del" data-del-custom="${esc(item.code)}" title="Xóa ghi đè D1">✕</button>`
+                  : `<button type="button" class="cd-btn-del" data-expire-custom="${esc(item.code)}" data-next-st="${isExpTab ? 'active' : 'expired'}" title="${isExpTab ? 'Khôi phục còn hạn' : 'Đánh dấu hết hạn trên D1'}">${isExpTab ? '↺' : 'Hết'}</button>`
+              }`
+            : '';
           return `
             <div class="surface cd-card ${isUsed ? 'is-used' : ''} ${isExpTab ? 'is-expired' : ''}">
               <div class="cd-card-top">
                 <code class="cd-code">${esc(item.code)}</code>
                 <div class="cd-card-actions">
+                  ${adminBtns}
                   ${
                     !isExpTab
                       ? `<button type="button" class="cd-btn-mark ${isUsed ? 'marked' : ''}" data-mark="${esc(item.code)}">${
@@ -374,6 +417,35 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         else usedSet.add(markCode);
         saveUsed();
         render();
+        return;
+      }
+      const delCode = target.getAttribute('data-del-custom');
+      if (delCode && isAdmin) {
+        fetch(`/api/wwm-codes/admin?code=${encodeURIComponent(delCode)}`, { method: 'DELETE' })
+          .then((r) => r.json())
+          .then((d) => {
+            if (d.ok) {
+              if (adminMsg) adminMsg.textContent = `Đã xóa ghi đè ${delCode}`;
+              loadCodes();
+            }
+          });
+        return;
+      }
+      const expCode = target.getAttribute('data-expire-custom');
+      if (expCode && isAdmin) {
+        const nextSt = target.getAttribute('data-next-st') || 'expired';
+        fetch('/api/wwm-codes/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: expCode, status: nextSt }),
+        })
+          .then((r) => r.json())
+          .then((d) => {
+            if (d.ok) {
+              if (adminMsg) adminMsg.textContent = `Đã chuyển ${expCode} → ${nextSt}`;
+              loadCodes();
+            }
+          });
       }
     });
 
@@ -500,7 +572,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
     searchEl?.addEventListener('input', render);
 
-    (async () => {
+    async function loadCodes() {
       try {
         const res = await fetch('/api/wwm-codes');
         const data = await res.json();
@@ -508,10 +580,66 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         activeList = Array.isArray(data.active) ? data.active : [];
         expiredList = Array.isArray(data.expired) ? data.expired : [];
         updatedAt = data.updatedAt || '';
+        cachedAt = data.cachedAt || '';
+        isStale = Boolean(data.stale);
         render();
       } catch (err) {
         statusEl.textContent = err instanceof Error ? err.message : 'Không tải được danh sách code.';
       }
+    }
+
+    adminForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const code = (admCodeEl?.value || '').trim().toUpperCase();
+      if (!code) return;
+      if (adminMsg) adminMsg.textContent = 'Đang lưu...';
+      try {
+        const res = await fetch('/api/wwm-codes/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code,
+            status: admStatusEl?.value || 'active',
+            expiresAt: admExpEl?.value || '',
+            tags: admTagsEl?.value || '',
+          }),
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || 'Lưu thất bại.');
+        if (admCodeEl) admCodeEl.value = '';
+        if (admTagsEl) admTagsEl.value = '';
+        if (adminMsg) adminMsg.textContent = `✓ Đã lưu ${d.code}`;
+        await loadCodes();
+      } catch (err) {
+        if (adminMsg) adminMsg.textContent = err instanceof Error ? err.message : 'Lỗi lưu code.';
+      }
+    });
+
+    adminSyncBtn?.addEventListener('click', async () => {
+      if (!isAdmin) return;
+      if (adminMsg) adminMsg.textContent = 'Đang đồng bộ từ nguồn...';
+      try {
+        const res = await fetch('/api/wwm-codes/sync', { method: 'POST' });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || 'Đồng bộ thất bại.');
+        if (adminMsg) adminMsg.textContent = '✓ Đã cập nhật bản D1 mới nhất';
+        await loadCodes();
+      } catch (err) {
+        if (adminMsg) adminMsg.textContent = err instanceof Error ? err.message : 'Lỗi đồng bộ.';
+      }
+    });
+
+    (async () => {
+      try {
+        const authRes = await fetch('/api/auth/me');
+        const authData = await authRes.json();
+        if (authData?.user?.isAdmin) {
+          isAdmin = true;
+          if (adminBox) adminBox.hidden = false;
+        }
+      } catch {}
+      await loadCodes();
     })();
   })();
 </script>
@@ -546,6 +674,73 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .cd-source-note {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .cd-admin {
+    margin-top: var(--space-4);
+    padding: 14px 16px;
+    border: 1px solid color-mix(in oklab, var(--accent) 40%, var(--border));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cd-admin[hidden] { display: none; }
+  .cd-admin-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: var(--text-sm);
+  }
+  .cd-admin-head-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cd-admin-msg {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent);
+  }
+  .cd-admin-form {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr 0.9fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .cd-admin-form input,
+  .cd-admin-form select {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background-color: var(--bg-deepest);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    min-width: 0;
+  }
+  .cd-btn-del {
+    appearance: none;
+    padding: 5px 8px;
+    border-radius: var(--radius-control);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    background: rgba(248, 113, 113, 0.12);
+    color: #fca5a5;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cd-btn-del:hover { background: rgba(248, 113, 113, 0.24); }
+  @media (max-width: 820px) {
+    .cd-admin-form { grid-template-columns: 1fr 1fr; }
+    .cd-admin-form button { grid-column: 1 / -1; }
   }
   .cd-stats {
     display: grid;
