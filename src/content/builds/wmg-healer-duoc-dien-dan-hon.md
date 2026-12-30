@@ -3,7 +3,7 @@ title: 'Giáo Án Healer (Khiên Ti · Lâm): Minh Xuyên Dược Điển & Thi�
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'Healer (Tổ Đội · Khiên Ti · Lâm)'
-cover: '/images/posts/builds-healer-hoa-quyen.webp'
+cover: '/images/posts/builds-wmg-khien-ti-lam.webp'
 badge: 'Global 2.5'
 tags: ['Where Winds Meet', 'Minh Xuyên Dược Điển', 'Thiên Hương Dẫn Hồn Cổ', 'Khiên Ti', 'Healer', 'Global 2.5']
 summary: 'Cẩm nang Healer tổ đội chuẩn Global 2.5: vận hành tài nguyên Sương (Dew), dùng Ô hồi máu bị động + tăng sát thương đội, đặt vùng Cloudburst đón đầu sát thương và cứu/hồi sinh bằng Light Dust.'

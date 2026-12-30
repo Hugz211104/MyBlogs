@@ -3,7 +3,7 @@ title: 'Giáo Án Liệt Thạch · Uy (Tank PvE): Thán Phu Đao Pháp & Bát P
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'Tank (Khiên & Khiêu Khích · Liệt Thạch · Uy)'
-cover: '/images/posts/builds-chi-so-wwm.jpg'
+cover: '/images/posts/builds-wmg-liet-thach-uy.webp'
 badge: 'Global 2.5'
 tags: ['Where Winds Meet', 'Thán Phu Đao Pháp', 'Bát Phương Phong Lôi Thương', 'Liệt Thạch', 'Tank', 'Global 2.5']
 summary: 'Hướng dẫn Tank chuẩn đi phụ bản tổ đội Global 2.5: kéo aggro và gắn Vulnerability bằng Thương, tạo khiên - đỡ đòn tích Chiến Ý (Fighting Spirit) rồi phản công tụ lực nặng với Thán Phu Đao Pháp.'

@@ -3,7 +3,7 @@ title: 'Giáo Án Phá Trúc · Trần (Global 2.5): Mộng Say Du Xuân & Túc 
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'DPS (Diện Rộng & Tầm Trung · Phá Trúc · Trần)'
-cover: '/images/posts/builds-pha-truc-draught.webp'
+cover: '/images/posts/builds-wmg-pha-truc-tran.webp'
 badge: 'Mới 2.5'
 tags: ['Where Winds Meet', 'Mộng Say Du Xuân', 'Túc Tử Hành Vân', 'Phá Trúc', 'DPS', 'Global 2.5']
 summary: 'Cẩm nang mới Global 2.5 cho cặp Ô - Thằng Tiêu (Everspring Umbrella + Unfettered Rope Dart): tích Soulbreak & Soul Return bằng Thằng Tiêu, ném ô hồi hoàn và canh nhịp Perfect Catch kích nổ Cộng Hưởng (Resonance).'

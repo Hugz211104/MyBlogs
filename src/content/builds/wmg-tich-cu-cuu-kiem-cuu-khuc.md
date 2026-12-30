@@ -3,7 +3,7 @@ title: 'Giáo Án Minh Kim · Ảnh (PvE): Tích Cự Cửu Kiếm & Cửu Khúc
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'DPS (Chảy Máu · Minh Kim · Ảnh)'
-cover: '/images/posts/builds-wwm-sword-spear.webp'
+cover: '/images/posts/builds-wmg-minh-kim-anh.webp'
 badge: 'Global 2.5'
 tags: ['Where Winds Meet', 'Tích Cự Cửu Kiếm', 'Cửu Khúc Kinh Thần Thương', 'Minh Kim', 'DPS', 'Chảy Máu', 'Global 2.5']
 summary: 'Hướng dẫn chuẩn Global 2.5 cho cặp Tích Cự Cửu Kiếm + Cửu Khúc Kinh Thần Thương: tích 5 tầng Chảy Máu, nuôi River Flow bằng Thương, kích nổ High Bleeding bằng Kiếm Biến đúng nhịp cùng bộ Tâm Pháp và Trang Bị chuẩn.'

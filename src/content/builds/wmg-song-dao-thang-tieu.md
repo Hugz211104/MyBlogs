@@ -3,7 +3,7 @@ title: 'Giáo Án Phá Trúc · Phong (PvE): Nê Lê Tam Cấu (Song Đao) & Tú
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'DPS (Cận Chiến Tốc Độ · Phá Trúc · Phong)'
-cover: '/images/posts/builds-song-thuong.webp'
+cover: '/images/posts/builds-wmg-pha-truc-phong.webp'
 badge: 'Global 2.5'
 tags: ['Where Winds Meet', 'Nê Lê Tam Cấu', 'Túc Tử Du Trần', 'Phá Trúc', 'Song Đao', 'DPS', 'Global 2.5']
 summary: 'Cẩm nang chuẩn Global 2.5 cho cặp Song Đao + Thằng Tiêu: giữ Rodent Resilience đúng 1.5s, gắn Vendetta, triệu hồi Rodent Rampage rồi xả chuỗi đánh nhẹ Flamelash kèm bộ Tâm Pháp & Trang Bị Swallowcall + Calmwaters.'

@@ -3,7 +3,7 @@ title: 'Giáo Án Khiên Ti · Ngọc (PvE): Cửu Trùng Xuân Sắc & Thanh S�
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'DPS (Tầm Xa · Khiên Ti · Ngọc)'
-cover: '/images/posts/builds-du-quat-cong.webp'
+cover: '/images/posts/builds-wmg-khien-ti-ngoc.webp'
 badge: 'Global 2.5'
 tags: ['Where Winds Meet', 'Cửu Trùng Xuân Sắc', 'Thanh Sơn Chấp Bút', 'Khiên Ti', 'DPS', 'Global 2.5']
 summary: 'Tổng hợp chuẩn Global 2.5 cho cặp Ô - Quạt (Cửu Trùng Xuân Sắc + Thanh Sơn Chấp Bút): chọn 3 Tâm Pháp lõi + 1 ô linh hoạt, trang bị Bộ Liễu Khói / Bộ Chim Cắt Bay và cơ chế ấn Lingering Bone riêng từng người.'
