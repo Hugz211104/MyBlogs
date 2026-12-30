@@ -94,8 +94,10 @@
       a: 0.25 + Math.random() * 0.45,
     }));
 
+    const RAINBOW = ['#ff3b5c', '#ff9f1c', '#ffe600', '#22e58b', '#38bdf8', '#a855f7', '#f472b6'];
     const trails = [];
     const rings = [];
+    const starbursts = [];
     const floatTexts = [];
     const cores = [];
     const coreImg = new Image();
@@ -243,29 +245,84 @@
               caughtJades += 50;
               try { localStorage.setItem('wwm_jades_caught', String(caughtJades)); } catch {}
             }
-            rings.push({ x: c.x, y: c.y, r: 10, maxR: isCore ? 140 : 108, life: 1, ci: isCore ? 1 : 0 });
-            rings.push({ x: c.x, y: c.y, r: 6, maxR: isCore ? 95 : 74, life: 1, ci: isCore ? 3 : 4 });
-            const nSparks = isCore ? 36 : 24;
-            for (let k = 0; k < nSparks; k++) {
-              const ang = (Math.PI * 2 * k) / nSparks + (Math.random() - 0.5) * 0.25;
-              const spd = 2.0 + Math.random() * (isCore ? 5.2 : 4.2);
-              trails.push({
-                x: c.x,
-                y: c.y,
-                vx: Math.cos(ang) * spd,
-                vy: Math.sin(ang) * spd,
-                r: 2.4 + Math.random() * 2.8,
-                life: 1,
-                decay: 0.022 + Math.random() * 0.015,
-                ci: isCore ? k % 5 : k % 2 === 0 ? 0 : 4,
-              });
+            // Spectacular 7-color Rainbow Gacha Burst for Harmonic Core vs Emerald Burst for Echo Jade
+            if (isCore) {
+              starbursts.push({ x: c.x, y: c.y, life: 1, rot: Math.random() * Math.PI, rainbow: true });
+              // 7 concentric vibrant rainbow shockwave rings
+              for (let b = 0; b < RAINBOW.length; b++) {
+                rings.push({
+                  x: c.x,
+                  y: c.y,
+                  r: 8 + b * 6,
+                  maxR: 135 + b * 14,
+                  life: 1,
+                  decay: 0.016 + b * 0.0012,
+                  color: RAINBOW[b],
+                  width: 3.5,
+                  glow: true,
+                });
+              }
+              // 56 bright rainbow star & comet sparks
+              for (let k = 0; k < 56; k++) {
+                const ang = (Math.PI * 2 * k) / 56 + (Math.random() - 0.5) * 0.22;
+                const spd = 2.6 + Math.random() * 6.8;
+                trails.push({
+                  x: c.x,
+                  y: c.y,
+                  px: c.x,
+                  py: c.y,
+                  vx: Math.cos(ang) * spd,
+                  vy: Math.sin(ang) * spd - 0.8,
+                  r: 3.2 + Math.random() * 3.4,
+                  life: 1,
+                  decay: 0.011 + Math.random() * 0.009,
+                  color: RAINBOW[k % RAINBOW.length],
+                  star: k % 2 === 0,
+                  comet: true,
+                });
+              }
+            } else {
+              starbursts.push({ x: c.x, y: c.y, life: 1, rot: Math.random() * Math.PI, rainbow: false });
+              const jadeCols = ['#10b981', '#34d399', '#6ee7b7', '#fde68a'];
+              for (let b = 0; b < 3; b++) {
+                rings.push({
+                  x: c.x,
+                  y: c.y,
+                  r: 8 + b * 6,
+                  maxR: 98 + b * 18,
+                  life: 1,
+                  decay: 0.022,
+                  color: jadeCols[b],
+                  width: 3,
+                  glow: true,
+                });
+              }
+              for (let k = 0; k < 30; k++) {
+                const ang = (Math.PI * 2 * k) / 30 + (Math.random() - 0.5) * 0.25;
+                const spd = 2.2 + Math.random() * 5.0;
+                trails.push({
+                  x: c.x,
+                  y: c.y,
+                  px: c.x,
+                  py: c.y,
+                  vx: Math.cos(ang) * spd,
+                  vy: Math.sin(ang) * spd - 0.5,
+                  r: 2.8 + Math.random() * 2.8,
+                  life: 1,
+                  decay: 0.015 + Math.random() * 0.01,
+                  color: jadeCols[k % jadeCols.length],
+                  star: k % 3 === 0,
+                  comet: true,
+                });
+              }
             }
             floatTexts.push({
               x: c.x,
-              y: c.y - 12,
+              y: c.y - 16,
               text: isCore ? `✦ +1 Harmonic Core! (${caughtCores})` : `◈ +50 Echo Jade! (${caughtJades})`,
+              rainbow: isCore,
               color: isCore ? '#fde68a' : '#6ee7b7',
-              glow: isCore ? 'rgba(245, 196, 107, 0.85)' : 'rgba(52, 211, 153, 0.85)',
+              glow: isCore ? 'rgba(244, 114, 182, 0.95)' : 'rgba(52, 211, 153, 0.9)',
               life: 1,
             });
             break;
@@ -353,40 +410,124 @@
         }
       }
 
-      // Update & draw expanding click shockwaves
+      // Update & draw expanding shockwaves & rainbow rings
       for (let i = rings.length - 1; i >= 0; i--) {
         const rg = rings[i];
-        rg.r += (rg.maxR - rg.r) * 0.14;
-        rg.life -= 0.045;
+        rg.r += (rg.maxR - rg.r) * (rg.glow ? 0.1 : 0.14);
+        rg.life -= rg.decay || 0.045;
         if (rg.life <= 0) {
           rings.splice(i, 1);
           continue;
         }
+        ctx.save();
         ctx.beginPath();
         ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
-        ctx.strokeStyle = colors[rg.ci];
-        ctx.globalAlpha = rg.life * 0.65;
-        ctx.lineWidth = 2;
+        const col = rg.color || colors[rg.ci];
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = Math.min(1, rg.life * (rg.glow ? 0.95 : 0.65));
+        ctx.lineWidth = rg.width || 2;
+        if (rg.glow) {
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 16;
+        }
         ctx.stroke();
+        ctx.restore();
       }
 
-      // Update & draw cursor stardust & burst sparks
+      // Draw rotating gacha starburst rays & rainbow arc
+      for (let i = starbursts.length - 1; i >= 0; i--) {
+        const sb = starbursts[i];
+        sb.life -= 0.022;
+        sb.rot += 0.035;
+        if (sb.life <= 0) {
+          starbursts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(sb.x, sb.y);
+        // Rainbow arch crowning above Core catch point
+        if (sb.rainbow) {
+          const arcScale = 1 + (1 - sb.life) * 0.65;
+          for (let b = 0; b < RAINBOW.length; b++) {
+            ctx.beginPath();
+            ctx.arc(0, 14, (58 + b * 6.5) * arcScale, Math.PI * 1.08, Math.PI * 1.92);
+            ctx.strokeStyle = RAINBOW[b];
+            ctx.lineWidth = 4.5;
+            ctx.globalAlpha = Math.min(0.95, sb.life * 1.25);
+            ctx.shadowColor = RAINBOW[b];
+            ctx.shadowBlur = 14;
+            ctx.stroke();
+          }
+        }
+        // Rotating prismatic light beams
+        ctx.rotate(sb.rot);
+        const rayCount = sb.rainbow ? 14 : 8;
+        const rayLen = (sb.rainbow ? 118 : 78) * (0.45 + (1 - sb.life) * 0.85);
+        for (let r = 0; r < rayCount; r++) {
+          const a = (Math.PI * 2 * r) / rayCount;
+          const col = sb.rainbow ? RAINBOW[r % RAINBOW.length] : '#6ee7b7';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(a) * rayLen, Math.sin(a) * rayLen);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = sb.rainbow ? 2.6 : 2;
+          ctx.globalAlpha = sb.life * 0.78;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 12;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Update & draw cursor stardust, rainbow comets & 4-point star sparks
       for (let i = trails.length - 1; i >= 0; i--) {
         const sp = trails[i];
+        sp.px = sp.x;
+        sp.py = sp.y;
         sp.x += sp.vx;
         sp.y += sp.vy;
-        sp.vx *= 0.96;
-        sp.vy = sp.vy * 0.96 + 0.03;
+        sp.vx *= sp.comet ? 0.965 : 0.96;
+        sp.vy = sp.vy * (sp.comet ? 0.965 : 0.96) + (sp.comet ? 0.055 : 0.03);
         sp.life -= sp.decay;
         if (sp.life <= 0) {
           trails.splice(i, 1);
           continue;
         }
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
-        ctx.fillStyle = colors[sp.ci];
-        ctx.globalAlpha = sp.life * 0.85;
-        ctx.fill();
+        const col = sp.color || colors[sp.ci];
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, sp.life * (sp.comet ? 1.1 : 0.85));
+        if (sp.comet) {
+          ctx.beginPath();
+          ctx.moveTo(sp.px, sp.py);
+          ctx.lineTo(sp.x, sp.y);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = Math.max(1.5, sp.r * sp.life * 0.85);
+          ctx.lineCap = 'round';
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+        }
+        ctx.fillStyle = col;
+        if (sp.star) {
+          const sr = sp.r * (0.45 + sp.life * 0.85);
+          ctx.translate(sp.x, sp.y);
+          ctx.beginPath();
+          ctx.moveTo(0, -sr * 1.4);
+          ctx.lineTo(sr * 0.4, -sr * 0.4);
+          ctx.lineTo(sr * 1.4, 0);
+          ctx.lineTo(sr * 0.4, sr * 0.4);
+          ctx.lineTo(0, sr * 1.4);
+          ctx.lineTo(-sr * 0.4, sr * 0.4);
+          ctx.lineTo(-sr * 1.4, 0);
+          ctx.lineTo(-sr * 0.4, -sr * 0.4);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
 
       // Update & draw flying/falling Harmonic Cores with iridescent aura & sparkles
@@ -462,19 +603,34 @@
       // Draw "+1 Harmonic Core!" / "+50 Echo Jade!" catch popups
       for (let i = floatTexts.length - 1; i >= 0; i--) {
         const ft = floatTexts[i];
-        ft.y -= 1.25;
-        ft.life -= 0.016;
+        ft.y -= 1.05;
+        ft.life -= 0.011;
         if (ft.life <= 0) {
           floatTexts.splice(i, 1);
           continue;
         }
         ctx.save();
-        ctx.globalAlpha = Math.min(1, ft.life * 1.4);
-        ctx.font = '700 15px "Segoe UI", system-ui, sans-serif';
+        ctx.globalAlpha = Math.min(1, ft.life * 1.6);
+        ctx.font = ft.rainbow
+          ? '800 18px "Segoe UI", system-ui, sans-serif'
+          : '700 16px "Segoe UI", system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.shadowColor = ft.glow || 'rgba(245, 196, 107, 0.85)';
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = ft.color || '#fde68a';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(7, 11, 16, 0.85)';
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        if (ft.rainbow) {
+          const tg = ctx.createLinearGradient(ft.x - 110, ft.y, ft.x + 110, ft.y);
+          tg.addColorStop(0, '#ff6b8b');
+          tg.addColorStop(0.25, '#fde047');
+          tg.addColorStop(0.5, '#5eead4');
+          tg.addColorStop(0.75, '#60a5fa');
+          tg.addColorStop(1, '#e879f9');
+          ctx.fillStyle = tg;
+        } else {
+          ctx.fillStyle = ft.color || '#6ee7b7';
+        }
+        ctx.shadowColor = ft.glow || 'rgba(245, 196, 107, 0.9)';
+        ctx.shadowBlur = 14;
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
       }
