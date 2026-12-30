@@ -99,29 +99,42 @@
     const floatTexts = [];
     const cores = [];
     const coreImg = new Image();
+    const jadeImg = new Image();
     let coreLoaded = false;
+    let jadeLoaded = false;
     coreImg.onload = () => {
       coreLoaded = true;
     };
+    jadeImg.onload = () => {
+      jadeLoaded = true;
+    };
     coreImg.src = '/images/wwm/harmonic-core.webp';
+    jadeImg.src = '/images/wwm/echo-jade.webp';
 
-    let caughtTotal = 0;
+    let caughtCores = 0;
+    let caughtJades = 0;
     try {
-      caughtTotal = Number(localStorage.getItem('wwm_cores_caught') || 0) || 0;
+      caughtCores = Number(localStorage.getItem('wwm_cores_caught') || 0) || 0;
+      caughtJades = Number(localStorage.getItem('wwm_jades_caught') || 0) || 0;
     } catch {}
 
-    let nextCoreAt = performance.now() + 3500 + Math.random() * 2500;
+    let nextCoreAt = performance.now() + 3000 + Math.random() * 2000;
 
-    function spawnHarmonicCore() {
-      if (!coreLoaded || cores.length >= 2) return;
+    function spawnFloatingDrop() {
+      if ((!coreLoaded && !jadeLoaded) || cores.length >= 2) return;
+      // ~68% Echo Jade, ~32% rare Harmonic Core
+      const wantCore = Math.random() < 0.34;
+      const kind = wantCore && coreLoaded ? 'core' : jadeLoaded ? 'jade' : 'core';
       const mode = Math.floor(Math.random() * 3); // 0: fly across, 1: diagonal comet drop, 2: bouncy fall
-      const size = isMobile ? 48 + Math.random() * 14 : 62 + Math.random() * 22;
+      const baseSz = kind === 'core' ? (isMobile ? 50 : 64) : isMobile ? 44 : 56;
+      const size = baseSz + Math.random() * 18;
       const fromLeft = Math.random() > 0.5;
 
       if (mode === 0) {
         // Glide horizontally across the screen with gentle sine wave
         const spd = (isMobile ? 2.4 : 3.2) + Math.random() * 1.8;
         cores.push({
+          kind,
           mode,
           x: fromLeft ? -size : cw + size,
           y: ch * (0.16 + Math.random() * 0.58),
@@ -142,6 +155,7 @@
         const spdX = ((isMobile ? 1.8 : 2.6) + Math.random() * 2.2) * (fromLeft ? 1 : -1);
         const spdY = (isMobile ? 2.4 : 3.0) + Math.random() * 1.8;
         cores.push({
+          kind,
           mode,
           x: fromLeft ? cw * (0.08 + Math.random() * 0.45) : cw * (0.45 + Math.random() * 0.45),
           y: -size,
@@ -160,6 +174,7 @@
         // Playful drop & bounce along bottom edge
         const spdX = ((isMobile ? 2.5 : 3.4) + Math.random() * 1.6) * (fromLeft ? 1 : -1);
         cores.push({
+          kind,
           mode,
           x: fromLeft ? -size * 0.5 : cw + size * 0.5,
           y: ch * (0.12 + Math.random() * 0.24),
@@ -213,37 +228,44 @@
         const bx = e.clientX;
         const by = e.clientY;
 
-        // Check if user caught a flying Harmonic Core
+        // Check if user caught a flying Harmonic Core or Echo Jade
         let hitCore = false;
         for (let i = cores.length - 1; i >= 0; i--) {
           const c = cores[i];
           if (Math.hypot(bx - c.x, by - c.y) <= c.size * 0.65) {
             hitCore = true;
             cores.splice(i, 1);
-            caughtTotal += 1;
-            try {
-              localStorage.setItem('wwm_cores_caught', String(caughtTotal));
-            } catch {}
-            rings.push({ x: c.x, y: c.y, r: 10, maxR: 135, life: 1, ci: 1 });
-            rings.push({ x: c.x, y: c.y, r: 6, maxR: 92, life: 1, ci: 3 });
-            for (let k = 0; k < 34; k++) {
-              const ang = (Math.PI * 2 * k) / 34 + (Math.random() - 0.5) * 0.25;
-              const spd = 2.2 + Math.random() * 5.2;
+            const isCore = c.kind === 'core';
+            if (isCore) {
+              caughtCores += 1;
+              try { localStorage.setItem('wwm_cores_caught', String(caughtCores)); } catch {}
+            } else {
+              caughtJades += 50;
+              try { localStorage.setItem('wwm_jades_caught', String(caughtJades)); } catch {}
+            }
+            rings.push({ x: c.x, y: c.y, r: 10, maxR: isCore ? 140 : 108, life: 1, ci: isCore ? 1 : 0 });
+            rings.push({ x: c.x, y: c.y, r: 6, maxR: isCore ? 95 : 74, life: 1, ci: isCore ? 3 : 4 });
+            const nSparks = isCore ? 36 : 24;
+            for (let k = 0; k < nSparks; k++) {
+              const ang = (Math.PI * 2 * k) / nSparks + (Math.random() - 0.5) * 0.25;
+              const spd = 2.0 + Math.random() * (isCore ? 5.2 : 4.2);
               trails.push({
                 x: c.x,
                 y: c.y,
                 vx: Math.cos(ang) * spd,
                 vy: Math.sin(ang) * spd,
-                r: 2.5 + Math.random() * 3.0,
+                r: 2.4 + Math.random() * 2.8,
                 life: 1,
-                decay: 0.02 + Math.random() * 0.015,
-                ci: k % 5,
+                decay: 0.022 + Math.random() * 0.015,
+                ci: isCore ? k % 5 : k % 2 === 0 ? 0 : 4,
               });
             }
             floatTexts.push({
               x: c.x,
               y: c.y - 12,
-              text: `✦ +1 Harmonic Core! (${caughtTotal})`,
+              text: isCore ? `✦ +1 Harmonic Core! (${caughtCores})` : `◈ +50 Echo Jade! (${caughtJades})`,
+              color: isCore ? '#fde68a' : '#6ee7b7',
+              glow: isCore ? 'rgba(245, 196, 107, 0.85)' : 'rgba(52, 211, 153, 0.85)',
               life: 1,
             });
             break;
@@ -290,10 +312,10 @@
 
       ctx.clearRect(0, 0, cw, ch);
 
-      // Periodically spawn a glowing spinning Harmonic Core
-      if (coreLoaded && now >= nextCoreAt) {
-        spawnHarmonicCore();
-        nextCoreAt = now + 11000 + Math.random() * 11000;
+      // Periodically spawn a glowing spinning Echo Jade or Harmonic Core
+      if ((coreLoaded || jadeLoaded) && now >= nextCoreAt) {
+        spawnFloatingDrop();
+        nextCoreAt = now + 9000 + Math.random() * 9000;
       }
 
       // Update & draw ambient embers + cursor constellation lines
@@ -404,24 +426,31 @@
           });
         }
 
-        // Soft glowing halo behind the Core
+        // Soft glowing halo behind the orb/jade
         const haloR = c.size * 0.85;
         const grad = ctx.createRadialGradient(c.x, c.y, c.size * 0.18, c.x, c.y, haloR);
-        grad.addColorStop(0, 'rgba(244, 114, 182, 0.34)');
-        grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.22)');
-        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        if (c.kind === 'core') {
+          grad.addColorStop(0, 'rgba(244, 114, 182, 0.36)');
+          grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.22)');
+          grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(52, 211, 153, 0.38)');
+          grad.addColorStop(0.55, 'rgba(167, 243, 208, 0.2)');
+          grad.addColorStop(1, 'rgba(52, 211, 153, 0)');
+        }
         ctx.fillStyle = grad;
         ctx.globalAlpha = 0.92;
         ctx.beginPath();
         ctx.arc(c.x, c.y, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Draw spinning Harmonic Core orb
+        // Draw spinning Harmonic Core or Echo Jade
+        const img = c.kind === 'core' ? coreImg : jadeImg;
         ctx.save();
         ctx.translate(c.x, c.y);
         ctx.rotate(c.rot);
-        ctx.globalAlpha = 0.95;
-        ctx.drawImage(coreImg, -c.size / 2, -c.size / 2, c.size, c.size);
+        ctx.globalAlpha = 0.96;
+        ctx.drawImage(img, -c.size / 2, -c.size / 2, c.size, c.size);
         ctx.restore();
 
         // Despawn once fully off-screen
@@ -430,7 +459,7 @@
         }
       }
 
-      // Draw "+1 Harmonic Core!" catch popups
+      // Draw "+1 Harmonic Core!" / "+50 Echo Jade!" catch popups
       for (let i = floatTexts.length - 1; i >= 0; i--) {
         const ft = floatTexts[i];
         ft.y -= 1.25;
@@ -443,9 +472,9 @@
         ctx.globalAlpha = Math.min(1, ft.life * 1.4);
         ctx.font = '700 15px "Segoe UI", system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.shadowColor = 'rgba(245, 196, 107, 0.85)';
+        ctx.shadowColor = ft.glow || 'rgba(245, 196, 107, 0.85)';
         ctx.shadowBlur = 12;
-        ctx.fillStyle = '#fde68a';
+        ctx.fillStyle = ft.color || '#fde68a';
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
       }
