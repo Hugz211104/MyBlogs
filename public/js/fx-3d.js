@@ -96,6 +96,87 @@
 
     const trails = [];
     const rings = [];
+    const floatTexts = [];
+    const cores = [];
+    const coreImg = new Image();
+    let coreLoaded = false;
+    coreImg.onload = () => {
+      coreLoaded = true;
+    };
+    coreImg.src = '/images/wwm/harmonic-core.webp';
+
+    let caughtTotal = 0;
+    try {
+      caughtTotal = Number(localStorage.getItem('wwm_cores_caught') || 0) || 0;
+    } catch {}
+
+    let nextCoreAt = performance.now() + 3500 + Math.random() * 2500;
+
+    function spawnHarmonicCore() {
+      if (!coreLoaded || cores.length >= 2) return;
+      const mode = Math.floor(Math.random() * 3); // 0: fly across, 1: diagonal comet drop, 2: bouncy fall
+      const size = isMobile ? 48 + Math.random() * 14 : 62 + Math.random() * 22;
+      const fromLeft = Math.random() > 0.5;
+
+      if (mode === 0) {
+        // Glide horizontally across the screen with gentle sine wave
+        const spd = (isMobile ? 2.4 : 3.2) + Math.random() * 1.8;
+        cores.push({
+          mode,
+          x: fromLeft ? -size : cw + size,
+          y: ch * (0.16 + Math.random() * 0.58),
+          baseY: 0,
+          vx: fromLeft ? spd : -spd,
+          vy: 0,
+          waveAmp: 18 + Math.random() * 26,
+          waveSpd: 0.035 + Math.random() * 0.025,
+          t: Math.random() * Math.PI * 2,
+          rot: 0,
+          vrot: (fromLeft ? 1 : -1) * (0.035 + Math.random() * 0.03),
+          size,
+          bounces: 0,
+        });
+        cores[cores.length - 1].baseY = cores[cores.length - 1].y;
+      } else if (mode === 1) {
+        // Diagonal comet fall from top
+        const spdX = ((isMobile ? 1.8 : 2.6) + Math.random() * 2.2) * (fromLeft ? 1 : -1);
+        const spdY = (isMobile ? 2.4 : 3.0) + Math.random() * 1.8;
+        cores.push({
+          mode,
+          x: fromLeft ? cw * (0.08 + Math.random() * 0.45) : cw * (0.45 + Math.random() * 0.45),
+          y: -size,
+          baseY: 0,
+          vx: spdX,
+          vy: spdY,
+          waveAmp: 0,
+          waveSpd: 0,
+          t: 0,
+          rot: 0,
+          vrot: (fromLeft ? 1 : -1) * (0.055 + Math.random() * 0.04),
+          size,
+          bounces: 0,
+        });
+      } else {
+        // Playful drop & bounce along bottom edge
+        const spdX = ((isMobile ? 2.5 : 3.4) + Math.random() * 1.6) * (fromLeft ? 1 : -1);
+        cores.push({
+          mode,
+          x: fromLeft ? -size * 0.5 : cw + size * 0.5,
+          y: ch * (0.12 + Math.random() * 0.24),
+          baseY: 0,
+          vx: spdX,
+          vy: 0.5,
+          waveAmp: 0,
+          waveSpd: 0,
+          t: 0,
+          rot: 0,
+          vrot: (fromLeft ? 1 : -1) * 0.05,
+          size,
+          bounces: 0,
+        });
+      }
+    }
+
     let mx = -999;
     let my = -999;
     let lastTrail = 0;
@@ -107,7 +188,7 @@
           mx = e.clientX;
           my = e.clientY;
           const now = performance.now();
-          if (now - lastTrail > 22 && trails.length < 70) {
+          if (now - lastTrail > 22 && trails.length < 90) {
             lastTrail = now;
             trails.push({
               x: mx + (Math.random() - 0.5) * 8,
@@ -125,12 +206,52 @@
       );
     }
 
-    // Click energy shockwave + firework sparkle burst
+    // Click energy shockwave + firework sparkle burst + catch flying Harmonic Core!
     window.addEventListener(
       'pointerdown',
       (e) => {
         const bx = e.clientX;
         const by = e.clientY;
+
+        // Check if user caught a flying Harmonic Core
+        let hitCore = false;
+        for (let i = cores.length - 1; i >= 0; i--) {
+          const c = cores[i];
+          if (Math.hypot(bx - c.x, by - c.y) <= c.size * 0.65) {
+            hitCore = true;
+            cores.splice(i, 1);
+            caughtTotal += 1;
+            try {
+              localStorage.setItem('wwm_cores_caught', String(caughtTotal));
+            } catch {}
+            rings.push({ x: c.x, y: c.y, r: 10, maxR: 135, life: 1, ci: 1 });
+            rings.push({ x: c.x, y: c.y, r: 6, maxR: 92, life: 1, ci: 3 });
+            for (let k = 0; k < 34; k++) {
+              const ang = (Math.PI * 2 * k) / 34 + (Math.random() - 0.5) * 0.25;
+              const spd = 2.2 + Math.random() * 5.2;
+              trails.push({
+                x: c.x,
+                y: c.y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                r: 2.5 + Math.random() * 3.0,
+                life: 1,
+                decay: 0.02 + Math.random() * 0.015,
+                ci: k % 5,
+              });
+            }
+            floatTexts.push({
+              x: c.x,
+              y: c.y - 12,
+              text: `✦ +1 Harmonic Core! (${caughtTotal})`,
+              life: 1,
+            });
+            break;
+          }
+        }
+
+        if (hitCore) return;
+
         rings.push({
           x: bx,
           y: by,
@@ -163,11 +284,17 @@
       tabVisible = !document.hidden;
     });
 
-    const tick2d = () => {
+    const tick2d = (now) => {
       requestAnimationFrame(tick2d);
       if (!tabVisible) return;
 
       ctx.clearRect(0, 0, cw, ch);
+
+      // Periodically spawn a glowing spinning Harmonic Core
+      if (coreLoaded && now >= nextCoreAt) {
+        spawnHarmonicCore();
+        nextCoreAt = now + 11000 + Math.random() * 11000;
+      }
 
       // Update & draw ambient embers + cursor constellation lines
       for (let i = 0; i < embers.length; i++) {
@@ -240,10 +367,93 @@
         ctx.fill();
       }
 
+      // Update & draw flying/falling Harmonic Cores with iridescent aura & sparkles
+      for (let i = cores.length - 1; i >= 0; i--) {
+        const c = cores[i];
+        c.rot += c.vrot;
+        if (c.mode === 0) {
+          c.t += c.waveSpd;
+          c.x += c.vx;
+          c.y = c.baseY + Math.sin(c.t) * c.waveAmp;
+        } else if (c.mode === 1) {
+          c.x += c.vx;
+          c.y += c.vy;
+        } else {
+          c.vy += 0.16;
+          c.x += c.vx;
+          c.y += c.vy;
+          if (c.y > ch - c.size * 0.55 && c.bounces < 2) {
+            c.y = ch - c.size * 0.55;
+            c.vy = -Math.abs(c.vy) * 0.72;
+            c.bounces += 1;
+            rings.push({ x: c.x, y: ch - 6, r: 6, maxR: 54, life: 0.9, ci: 3 });
+          }
+        }
+
+        // Emit pastel iridescent stardust behind the orb
+        if (Math.random() < 0.72 && trails.length < 130) {
+          trails.push({
+            x: c.x + (Math.random() - 0.5) * c.size * 0.45,
+            y: c.y + (Math.random() - 0.5) * c.size * 0.45,
+            vx: -c.vx * 0.25 + (Math.random() - 0.5) * 0.9,
+            vy: -c.vy * 0.2 + (Math.random() - 0.5) * 0.9,
+            r: 2.0 + Math.random() * 2.6,
+            life: 1,
+            decay: 0.026 + Math.random() * 0.02,
+            ci: Math.floor(Math.random() * 5),
+          });
+        }
+
+        // Soft glowing halo behind the Core
+        const haloR = c.size * 0.85;
+        const grad = ctx.createRadialGradient(c.x, c.y, c.size * 0.18, c.x, c.y, haloR);
+        grad.addColorStop(0, 'rgba(244, 114, 182, 0.34)');
+        grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.22)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = 0.92;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, haloR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Draw spinning Harmonic Core orb
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = 0.95;
+        ctx.drawImage(coreImg, -c.size / 2, -c.size / 2, c.size, c.size);
+        ctx.restore();
+
+        // Despawn once fully off-screen
+        if (c.x < -c.size * 1.8 || c.x > cw + c.size * 1.8 || c.y > ch + c.size * 1.8) {
+          cores.splice(i, 1);
+        }
+      }
+
+      // Draw "+1 Harmonic Core!" catch popups
+      for (let i = floatTexts.length - 1; i >= 0; i--) {
+        const ft = floatTexts[i];
+        ft.y -= 1.25;
+        ft.life -= 0.016;
+        if (ft.life <= 0) {
+          floatTexts.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ft.life * 1.4);
+        ctx.font = '700 15px "Segoe UI", system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(245, 196, 107, 0.85)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+
       ctx.globalAlpha = 1;
     };
 
-    tick2d();
+    requestAnimationFrame(tick2d);
   }
 
   if (!finePointer) return;
