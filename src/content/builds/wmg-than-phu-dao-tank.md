@@ -33,11 +33,27 @@ Cặp **Thương – Mạc Đao** chia sẻ chung thanh tài nguyên **Chiến �
 | **Dĩ Kinh Dịch Võ (`Adaptive Steel`)** | Tăng sát thương cho cú bổ tụ lực nặng nhất của Đao. | Đi PvP có thể đổi sang *Vital Leech* hoặc *Trapped Beast*. |
 | **Dịch Thủy Ca (`Morale Chant`)** | Tăng sát thương ổn định khi luân phiên Thương – Đao. | Giữ làm ô thứ 4 ổn định. |
 
-## 3. Trang Bị & Chỉ Số
+## 3. Chi Tiết Build Đồ, Định Âm & Kỳ Thuật
 
-- **Bộ Vũ Khí**: **Bộ Mưa Thời Vụ (`Rainwhisper`)** — hưởng lợi từ thời gian duy trì khiên.
-- **Bộ Phòng Cụ**: **Bộ Ngự Vô Khuyết (`Flawless Defense`)** (tuyến đầu bền bỉ) hoặc **Bộ Dị Tướng (`Formbend`)** (kéo dài thời gian khiên).
-- **Thứ tự chỉ số**: `Công Liệt Thạch (Min-Max)` → `Sinh Lực Tối Đa (Max HP)` → `Thể (Body)` → `Ngoại Công (Min-Max)` → `Tỷ Lệ Bạo Kích`.
+### Bộ Trang Bị & Hiệu Ứng 2/4 Món
+
+- **Bộ Vũ Khí — Mưa Thời Vụ (`Rainwhisper`):**
+  - *2 món:* Tăng **Sinh Lực Tối Đa (`Max HP`)**.
+  - *4 món:* Tăng **+10% Sát Thương Bạo Kích & Hồi Máu**, và cộng thêm **+15% nữa** (tổng **+25%**) khi bản thân đang có **Khiên HP** — cộng hưởng hoàn hảo với *Predator's Shield* của Thán Phu Đao Pháp.
+- **Bộ Phòng Cụ (chọn 1 trong 2 theo phong cách):**
+  - **Bộ Ngự Vô Khuyết (`Flawless Defense` — An toàn tuyến đầu):** *2 món* tăng Phòng Thủ; *4 món* giảm thẳng **5% sát thương nhận vào**, khi máu dưới 60% giảm thêm **1% mỗi 10% HP đã mất** (tối đa 5 tầng).
+  - **Bộ Dị Tướng (`Formbend` — Tối ưu Khiên & DPS):** *2 món* tăng Phòng Thủ; *4 món* kéo dài thời gian **Khiên thêm 2 giây** (kéo dài luôn bonus +15% của *Rainwhisper*) và giảm **20% sát thương HP** khi còn trên 85% Khí hoặc đang có khiên miễn Khí.
+- **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
+  - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Công Liệt Thạch (Min–Max)` → `Sinh Lực Tối Đa (Max HP)` *(vừa tăng độ dày Khiên, vừa quy đổi sang Ngoại Công)* → `Kình (Power)` hoặc `Thể (Body)` → `Tỷ Lệ Bạo Kích` → `Xuyên Giáp Ngoại Công`.
+  - **4 món Thủ (Mũ, Áo, Hộ Uyển, Hộ Cước):** `Sinh Lực Tối Đa (Max HP)` → `Thể (Body)` → `Phòng Thủ Ngoại Công` → `Tăng hiệu quả kỹ năng Thán Phu Đao`.
+  - *Mẹo bản 2.4:* Chủ động cân bằng **`Kình ≥ Thể`** nếu muốn tối ưu DPS khi đi Raid quen cơ chế, hoặc **`Thể > Kình`** khi đánh boss mới cần độ trâu tuyệt đối.
+
+### Kỳ Thuật (Mystic Skills) Chuẩn Tank
+
+- **Kim Chung Tráo (`Golden Body`):** "Lá bùa cứu mạng" giúp trụ vững trước các đòn chí mạng hoặc lúc lỡ cạn Thể Lực không kịp đỡ.
+- **Lăng Vân Đạp (`Cloud Steps`):** Áp sát lại ngay sau khi boss nhảy xa để không rớt aggro, đồng thời hỗ trợ bào Khí boss.
+- **Thái Cực (`Tai Chi`):** Kéo/ném quái con gom tụ về 1 điểm cho DPS xả AOE mà không phải đốt *Chiến Ý* vào *Sunrush Gale*.
+- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn thêm sát thương & giữ áp lực thù hận trong lúc chờ hồi chiêu Thương–Đao. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 4. Ưu Tiên 7 Bước Khi Tank Boss
 
@@ -55,3 +71,10 @@ Cặp **Thương – Mạc Đao** chia sẻ chung thanh tài nguyên **Chiến �
 - **Giữ nút đỡ liên tục nhưng vẫn chết**: Đỡ lì sẽ tụt sạch *Endurance* và không chặn được chiêu đỏ. Hãy **đỡ đúng 1 hit dễ đọc** rồi nhả ra di chuyển.
 - **Trâu nhưng không có sát thương**: Kiểm tra xem *Stage 3* có thực sự tiêu Chiến Ý không, và *Thunder Shock* (*Vulnerability*) đã phủ lên boss chưa.
 - **Cố kéo boss bằng `Sunrush Gale`**: Boss miễn nhiễm kéo — hãy để dành 2 thanh Chiến Ý đó cho *Avalanche* hoặc *Galecloud Cleave*.
+
+## 6. Tips & Tricks Thực Chiến Cho Main Tank
+
+- **Cố định hướng mặt boss khỏi đồng đội:** Ngay sau khi tung *Storm Roar* kéo aggro, di chuyển vòng ra phía ngược lại với nhóm DPS/Healer để các đòn chém hình nón của boss chỉ quét về phía mình bạn.
+- **Canh Khiên trước khi xả tụ lực Tầng 3:** Luôn đảm bảo *Predator's Shield* còn hiệu lực trước khi thả *Avalanche / Galecloud Cleave* để kích trọn **+25% Sát Thương Bạo Kích** từ bộ 4 món *Rainwhisper*.
+- **Cắt hậu chiêu đòn nặng Đao bằng Đỡ Đòn (`Deflect`):** Thán Phu Đao Pháp có nhịp thu đao khá nặng; ngay khi nhát bổ hạ xuống, bấm nhấp *Deflect* hoặc *Weapon Swap* để về thế phòng thủ sớm, tránh ăn đòn phản công của boss.
+- **Giữ *Fortitude* (Kiên Định) đúng lúc:** Đừng lạm dụng Siêu Giáp để mặt đối mặt với chiêu đỏ — Siêu Giáp chỉ chống ngắt chiêu chứ không miễn sát thương HP. Dùng *Golden Body* hoặc né hẳn khỏi vòng đỏ.

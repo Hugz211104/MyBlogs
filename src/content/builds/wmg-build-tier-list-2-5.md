@@ -41,3 +41,35 @@ Ba hệ phái được đánh giá nổi bật nhất khi đi phụ bản tổ �
 
 - **Người mới / đánh solo thoải mái**: Chọn **Minh Kim · Hồng** (*Kiếm + Thương Vô Danh*) để tập canh nhịp tụ lực và rút lui giữ *Endurance*.
 - **Đi tổ đội thiếu vai trò**: Thiếu hồi máu chọn **Khiên Ti · Lâm**; thiếu chống chịu chọn **Liệt Thạch · Uy**; cần DPS boss dài chọn **Minh Kim · Ảnh**.
+
+## Bảng Tra Nhanh Các Bộ Trang Bị Meta (Global 2.5)
+
+### Bộ 4 Món Công (Vũ Khí + Nhẫn/Bội + Ngọc Bài)
+
+| Bộ trang bị | Hiệu ứng 2 món | Hiệu ứng 4 món cốt lõi | Hợp hệ phái |
+| :--- | :--- | :--- | :--- |
+| **Chim Cắt Bay (`Hawkwing`)** | +Tỷ Lệ Ý Hội | Mỗi đòn *Ý Hội* cộng 1,8–2% Ngoại Công/5s (tối đa 5 tầng). | Minh Kim · Ảnh / Hồng, Khiên Ti · Ngọc |
+| **Yến Quy (`Swallowcall`)** | +Ngoại Công Tối Thiểu | Đánh Nhẹ +12% ST HP & bonus mạnh khi địch dưới 40% Khí. | Phá Trúc · Phong, Phá Trúc · Túy |
+| **Liên Tinh (`Stars Align`)** | +Ngoại Công Tối Thiểu | Đánh boss/≥2 địch tích 5 tầng (+3% ST Võ học/tầng), nhân thêm ở tầm **4m–8m**. | Phá Trúc · Trần |
+| **Đoạn Nhạc (`Shattered Ridge`)** | +Ngoại Công Tối Thiểu | Đỡ đòn hoặc đánh boss tăng +5% ST HP & +5% Biến Chiêu/Hỗ Trợ (5s). | Liệt Thạch · Quân |
+| **Mưa Thời Vụ (`Rainwhisper`)** | +Sinh Lực Tối Đa | +10% ST Bạo Kích & Hồi Máu; cộng thêm **+15%** khi có Khiên HP. | Liệt Thạch · Uy (Tank) |
+| **Hoán Hoa (`Ivorybloom`)** | +Tỷ Lệ Bạo Kích | Đầy HP nhận +5% Tỉ lệ & +15% hiệu quả Hồi Máu / ST Bạo Kích. | Khiên Ti · Lâm (Healer) |
+| **Liễu Khói (`Veil of the Willow`)** | +Tỷ Lệ Chính Xác | Luân phiên chuỗi Đánh Nhẹ ↔ Đánh Nặng để khuếch đại đòn kế tiếp. | Khiên Ti · Ngọc |
+
+### Bộ 4 Món Phòng Cụ (Mũ + Áo + Hộ Uyển + Hộ Cước)
+
+| Bộ phòng cụ | Hiệu ứng 4 món cốt lõi | Hợp vai trò |
+| :--- | :--- | :--- |
+| **Ưng Dương (`Eaglerise`)** | Gây DoT/Hồi máu tích 5 tầng giảm 1,2% ST; đủ 5 tầng bật *Eagle Guard* giảm 45% đòn boss (hồi 30s). | Minh Kim · Ảnh, Healer |
+| **Dị Tướng (`Formbend`)** | Kéo dài Khiên thêm **2 giây** & giảm 20% ST HP khi trên 85% Khí. | Minh Kim · Hồng, Tank |
+| **Ngự Vô Khuyết (`Flawless Defense`)** | Giảm thẳng 5% ST; dưới 60% HP giảm thêm 1% mỗi 10% máu mất (tối đa 5 tầng). | Tank, Khiên Ti · Ngọc |
+| **Giang Ninh (`Calmwaters`)** | *Perfect Dodge* có 50% cơ hội hồi 3% Max HP và +10 *Endurance*. | Phá Trúc · Phong / Trần |
+| **Huyền Giáp (`Obsidian Armor`)** | Dưới *Tenacity* giảm 5% ST HP & tích tầng giảm tỉ lệ bị Crit/Ý Hội. | Liệt Thạch · Quân |
+| **Bước Lăng Ba (`Agile Steps`)** | Đỡ đòn thành công giảm 20% ST nhận vào trong 2s (tối đa 3 tầng, hồi 60s). | Liệt Thạch · Quân (chuyên Parry) |
+
+## Mẹo Build Đồ & Thực Chiến Chung
+
+- **Ưu tiên đủ 4+4 trước khi tối ưu dòng phụ:** Hiệu ứng 4 món mang lại đột biến sát thương/sinh tồn lớn hơn rất nhiều so với mặc đồ lẻ lệch bộ.
+- **Mẹo Tinh Chỉnh (Tuning) đỡ tốn tài nguyên:** Không đốt đá quý lên phôi phẩm chất thấp; dùng phôi đảm bảo Tím/Vàng lấy nền chất lượng cao trước, nếu 2–3 dòng đầu ra lệch chỉ số thì chuyển sang phôi khác sớm.
+- **Luôn tận dụng Hủy Hoạt Ảnh (`Animation Cancel`):** Nhấp **Đỡ Đòn (`Deflect`)**, **Đổi Vũ Khí** hoặc **Kỵ Long Hồi Mã (`Soaring Spin`)** ngay khi số sát thương nhảy để bỏ phần khựng thu vũ khí thừa.
+- **Tách 2 thanh Kỳ Thuật (Mystic Skills):** Một thanh chuyên đi map (*Cloud Steps / Tai Chi*) và một thanh thuần Raid (*Dragon's Breath + Drunken Poet + Soaring Spin + Golden Body*) — xem cách mở đủ chiêu tại [Hướng dẫn Kỳ Thuật](/builds/mystic-skills).

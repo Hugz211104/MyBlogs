@@ -33,11 +33,26 @@ Cặp **Ô – Quạt** phát huy sức mạnh ở tầm trung/xa: **Cửu Trùn
 | **Cốt lõi 3** | **Dịch Thủy Ca (`Morale Chant`)** | Tăng sát thương ổn định xuyên suốt hai vũ khí. | Chỉ đổi nếu có bài test thực tế tốt hơn cho phụ bản riêng. |
 | **Linh hoạt** | **`Envigorated Warrior`** | Lựa chọn tối ưu khi đồ đã khỏe và ít bị trúng đòn. | Đang build dở dùng **Cực Lạc Khấp Huyết (`Fivefold Bleed`)**; nếu tụ lực chiếm tỷ trọng cao nhất dùng **`Battle Anthem`**. |
 
-## 3. Trang Bị & Chỉ Số Ưu Tiên
+## 3. Chi Tiết Build Đồ, Định Âm & Kỳ Thuật
 
-- **Bộ Vũ Khí**: **Bộ Chim Cắt Bay (`Hawkwing`)** (ổn định theo *Affinity*) hoặc **Bộ Liễu Khói Dày Đặc (`Veil of the Willow`)** (đánh trực diện sát thương đường đạn sau bản 1.8). *Bộ Hoán Hoa (`Ivorybloom`)* chỉ hợp khi giữ được đầy máu lâu dài.
-- **Bộ Phòng Cụ**: **Bộ Ngự Vô Khuyết (`Flawless Defense`)** — sống sót tốt khi lỡ nhịp đáp xuống từ trên không.
-- **Thứ tự chỉ số**: `Công Khiên Ti Tối Đa` → `Ngoại Công Tối Thiểu` → `Tỷ Lệ Ý Hội (Affinity Rate)` → `Tỷ Lệ Bạo Kích` → `Mẫn (Agility)`.
+### Bộ Trang Bị & Hiệu Ứng 2/4 Món
+
+- **Bộ Vũ Khí (chọn 1 trong 2 theo lối chơi):**
+  - **Bộ Chim Cắt Bay (`Hawkwing` — Ổn định theo Ý Hội):** *2 món* tăng **Tỷ Lệ Ý Hội**; *4 món* mỗi đòn *Ý Hội* tích **1,8%–2% Ngoại Công** trong 5 giây (tối đa **5 tầng**) — rất dễ duy trì nhờ mưa đạn liên tục của Ô.
+  - **Bộ Liễu Khói Dày Đặc (`Veil of the Willow` — Xen kẽ Light ↔ Heavy sau bản 1.8):** *2 món* tăng **Tỷ Lệ Chính Xác (`Precision Rate`)**; *4 món* sau khi dùng chuỗi Đánh Nhẹ hoặc Đánh Nặng sẽ khuếch đại mạnh đòn đánh loại còn lại (cộng sát thương **Vật Lý + Khiên Ti**). *(Bộ Hoán Hoa `Ivorybloom` chỉ nên dùng khi giữ đầy 100% máu bền vững).*
+- **Bộ Phòng Cụ — Ngự Vô Khuyết (`Flawless Defense`):**
+  - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
+  - *4 món:* Giảm thẳng **5% sát thương nhận vào**; khi máu tụt dưới 60%, giảm thêm **1% mỗi 10% HP mất đi** (tối đa 5 tầng) — bảo hiểm cực tốt khi lỡ nhịp đáp xuống từ trên không.
+- **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
+  - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Công Khiên Ti Tối Đa` → `Ngoại Công Tối Thiểu` → `Tỷ Lệ Ý Hội (Affinity Rate)` → `Tỷ Lệ Bạo Kích` → `Mẫn (Agility)` / `Tăng ST Đường Đạn & Ô–Quạt`.
+  - **4 món Thủ (Mũ, Áo, Hộ Uyển, Hộ Cước):** `Sinh Lực Tối Đa` → `Phòng Thủ Ngoại Công` → `Tăng hiệu quả kỹ năng Cửu Trùng Xuân Sắc / Thanh Sơn Chấp Bút`.
+
+### Kỳ Thuật (Mystic Skills) Khuyến Nghị
+
+- **Kỵ Long Hồi Mã (`Soaring Spin`):** Nối sát thương mượt mà ngay sau khi xả truy kích của Quạt mà không phá nhịp thu ô.
+- **Thái Cực (`Tai Chi`):** Đẩy văng quái áp sát để giữ khoảng cách an toàn cho chuỗi bắn đạn tầm xa.
+- **Lăng Vân Đạp (`Cloud Steps`):** Phá Khí boss và đổi vị trí linh hoạt khỏi vùng sát thương mặt đất.
+- **Kim Chung Tráo (`Golden Body`):** Phòng bị những pha boss ép sát khi bạn vừa đáp đất sau *Spring Away*. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 4. Vòng Lặp 7 Bước
 
@@ -56,3 +71,10 @@ Cặp **Ô – Quạt** phát huy sức mạnh ở tầm trung/xa: **Cửu Trùn
 - **Không thấy đòn truy kích của Quạt**: Boss không thể bị hất tung — bắt buộc phải có dấu **`Lingering Bone` do chính bạn gắn**.
 - **Đánh xa nhưng sát thương thấp**: Sai thứ tự chiêu (*Spring Sorrow* phải đi trước mưa đạn, *Jadewind Shield* giữ *Enhanced Trajectory*).
 - **Hụt `Endurance` giữa vòng lặp**: Đừng luôn giữ gồng tối đa; tận dụng *Forsaken Fame* trên quái/boss để hồi *Endurance*.
+
+## 6. Tips & Tricks Thực Chiến (Không Chiến & An Toàn)
+
+- **Parry Cancel ngay khi chạm đất:** Khoảnh khắc đáp xuống sau *Spring Away* là lúc dễ bị boss vồ nhất — hãy bấm sẵn **Đỡ Đòn (`Deflect`)** hoặc lướt ngang ngay lúc vừa tiếp đất để cắt hậu chiêu đáp.
+- **Luôn giữ `Jadewind Shield` giữa bạn và boss tầm xa:** Ngoài việc kích *Enhanced Trajectory* tăng sát thương đường đạn, bức tường gió của Quạt còn chặn đứng nhiều đạn bay của boss/quái cung, giúp bạn đứng xả mưa đạn yên tâm hơn.
+- **Kỹ thuật xen kẽ nếu mặc `Veil of the Willow`:** Nhớ chủ động luân phiên chuỗi **Đánh Nhẹ → Đánh Nặng (hoặc ngược lại)** trước khi xả đòn truy kích Quạt để luôn ăn trọn hệ số nhân 4 món.
+- **Đặt 2 thanh Kỳ Thuật riêng biệt:** Để riêng 1 thanh chuyên đi map (*Cloud Steps / Tai Chi / khám phá*) và 1 thanh thuần đánh boss (*Soaring Spin / Golden Body*) để chuyển nhanh bằng 1 phím.

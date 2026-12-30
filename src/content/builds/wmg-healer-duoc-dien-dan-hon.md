@@ -30,11 +30,23 @@ summary: 'Cẩm nang Healer tổ đội chuẩn Global 2.5: vận hành tài ngu
 - **Dịch Thủy Ca (`Morale Chant`)**: Tăng hiệu quả tấn công/hồi phục tổng thể ổn định.
 - *Ô thay thế*: **`Esoteric Revival`** chỉ nên dùng khi đội chết liên tục cần tối ưu hồi sinh, không phải mặc định.
 
-### Trang Bị & Chỉ Số Ưu Tiên
+### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí**: **Bộ Hoán Hoa (`Ivorybloom`)** — thưởng cho hồi máu bạo kích khi giữ đầy máu.
-- **Bộ Phòng Cụ**: **Bộ Ưng Dương (`Eaglerise`)** — hồi máu liên tục tích tầng giảm sát thương giúp Healer sống sót tốt hơn.
-- **Thứ tự chỉ số**: `Công Khiên Ti (Min-Max, ưu tiên Min)` → `Ngoại Công (Min-Max)` → `Mẫn (Agility)` → `Tỷ Lệ Bạo Kích` → `HP / Phòng Thủ` *(nếu hay bị ngắt chiêu/đột tử)*.
+- **Bộ Vũ Khí — Hoán Hoa (`Ivorybloom` — Chuẩn hồi máu bạo kích):**
+  - *2 món:* Tăng **Tỷ Lệ Bạo Kích (`Critical Rate`)**.
+  - *4 món:* Khi giữ **Đầy Máu (`Max HP`)** (hoặc ngay sau pha Hồi Máu Bạo Kích), nhận thêm **+5% Tỷ Lệ Bạo Kích (hồi máu & sát thương)** và **+15% hiệu quả Hồi Máu / Sát Thương Bạo Kích** — cộng hưởng trực tiếp với tâm pháp *Restoring Blossom*.
+- **Bộ Phòng Cụ — Ưng Dương (`Eaglerise` — Bảo hiểm sống sót số 1 cho Healer):**
+  - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
+  - *4 món:* Hồi máu liên tục tự tích tối đa **5 tầng giảm 1,2% sát thương nhận vào** (10 giây). Đủ 5 tầng tự bật **`Eagle Guard`** giảm **90% sát thương đòn kế tiếp** (*45% trước boss*, hồi 30 giây) — cứu Healer khỏi bị sốc chết khi đang cast chiêu cứu đồng đội.
+- **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
+  - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Công Khiên Ti Tối Thiểu (Min Silkbind Attack)` *(nuôi trực tiếp cả hồi máu lẫn sát thương sau bản 2.4/2.5)* → `Ngoại Công (Min–Max)` → `Mẫn (Agility)` → `Tỷ Lệ Bạo Kích` → `Giảm Hồi Chiêu / Tăng Hiệu Quả Hồi Máu`.
+  - **4 món Thủ (Mũ, Áo, Hộ Uyển, Hộ Cước):** `Sinh Lực Tối Đa (Max HP)` → `Phòng Thủ Ngoại Công` → `Tăng hiệu quả Minh Xuyên Dược Điển / Thủy Phân Thân`.
+
+### Kỳ Thuật (Mystic Skills) Khuyến Nghị Cho Healer
+
+- **Kim Chung Tráo (`Golden Body`):** Bắt buộc trong các trận Raid khó để giữ nguyên vị trí cứu/hồi sinh đồng đội khi boss tung chiêu diện rộng.
+- **Lăng Vân Đạp (`Cloud Steps`):** Tiếp cận nhanh đồng đội bị hất văng xa ngoài tầm hồi máu hoặc vượt cơ chế mặt đất.
+- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dành cho lối chơi **Healer bán công (Hybrid)** ở Raid End-game — khi cả đội đã đầy máu và Ô đang tự bơm, bạn chèn bộ lửa để đóng góp thêm DPS và bào Khí boss thay vì đứng chơi. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái Tổ Đội
 
@@ -63,3 +75,10 @@ summary: 'Cẩm nang Healer tổ đội chuẩn Global 2.5: vận hành tài ngu
 - **Bơm `Light Dust` không cứu kịp người thứ 2**: Chiêu không cộng dồn khi bấm liên tục — hãy dùng 1 lần và bọc người còn lại bằng `Cloudburst` + Ô.
 - **Đồng đội chết ngoài tầm hồi**: Đọc cơ chế buộc tản để chạy trước khi thanh máu tụt.
 - **Chết trong lúc đang bơm máu**: Đổi sang phòng cụ `Eaglerise` và thêm HP/Thủ — Healer chết thì không còn hồi được ai.
+
+## 6. Tips & Tricks Thực Chiến (Healer End-Game)
+
+- **Luôn giữ bản thân đầy máu để nuôi `Ivorybloom`:** Đừng quên tự hồi máu cho mình trước (hoặc đứng trong vùng *Cloudburst*) — giữ mốc 100% HP giúp bạn nhận miễn phí **+5% Crit & +15% hiệu quả Hồi Máu Bạo Kích** cho toàn bộ các pha cứu đội sau đó.
+- **Đừng làm "bình máu đứng im" trong Raid tốc độ:** Sau khi đã treo Ô (`Floating Grace → Echoes`) và cả đội đang an toàn, hãy tích cực đánh nặng tầm xa bằng Quạt để giữ đầy **Sương (`Dew`)** và bồi thêm Kỳ Thuật (như *Soaring Spin* hoặc *Dragon's Breath → Drunken Poet*).
+- **Đọc trước nhịp cơ chế thay vì đợi máu đỏ mới bơm:** Đặt *Cloudburst Healing* trước 1–2 giây tại điểm tập kết sau cơ chế nổ AOE; vừa giúp đồng đội hồi tức thì khi chạm đất, vừa tránh bị gián đoạn chiêu.
+- **Mẹo cắt hậu chiêu bằng Lướt / Đổi vũ khí:** Sau khi thả Ô lơ lửng xong, bấm đổi ngay sang Quạt để rút gọn động tác thu tay thừa của Ô.

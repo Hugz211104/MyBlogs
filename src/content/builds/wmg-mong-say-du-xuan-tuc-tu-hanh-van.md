@@ -32,11 +32,26 @@ summary: 'Cẩm nang mới Global 2.5 cho cặp Ô - Thằng Tiêu (Everspring U
 - **Dịch Thủy Ca (`Morale Chant`)**: Tăng sát thương ổn định toàn vòng lặp.
 - **`Song of Tang`**: Thưởng sát thương chí mạng và hồi phục nhẹ khi tung võ học liên tục.
 
-### Trang Bị & Thứ Tự Chỉ Số
+### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí**: **Bộ Liên Tinh (`Stars Align`)** — cộng dồn tốt khi đánh boss hoặc kỹ năng đa mục tiêu.
-- **Bộ Phòng Cụ**: **Bộ Giang Ninh (`Calmwaters`)** — thưởng cho *Perfect Dodge* phù hợp lối đánh cơ động.
-- **Thứ tự chỉ số**: `Mẫn (Agility)` → `Ngoại Công Tối Thiểu` → `Công Phá Trúc Tối Thiểu` → `Tỷ Lệ Bạo Kích` → `Công Phá Trúc Tối Đa`.
+- **Bộ Vũ Khí — Liên Tinh (`Stars Align` — Cực mạnh cho tầm trung):**
+  - *2 món:* Tăng **Ngoại Công Tối Thiểu (`Min Physical Attack`)**.
+  - *4 món:* Đánh trúng boss, người chơi hoặc ≥ 2 mục tiêu cùng lúc tích **1 tầng *Stars Align*** (tối đa **5 tầng**, mỗi tầng tăng **+3% sát thương Võ học**). Đặc biệt, tấn công từ khoảng cách **trên `4m`** (tối ưu ở **`4m – 8m`**) nhận thêm hệ số khuếch đại sát thương; dính đòn sẽ bị trừ 1 tầng.
+- **Bộ Phòng Cụ — Giang Ninh (`Calmwaters`):**
+  - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
+  - *4 món:* **Né Tránh Hoàn Hảo (`Perfect Dodge`)** có **50% cơ hội hồi 3% Sinh Lực Tối Đa và +10 `Endurance`** — cứu nguy cực tốt cho lối đánh cần né để giữ tầng *Stars Align*.
+- **Nơi farm chuẩn:** Săn set *Stars Align* và *Calmwaters* tại **Hero's Realm**, **Sword Trial** và chuỗi chiến dịch vùng **Hexi / Dasan Pass**.
+- **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
+  - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Mẫn (Agility)` → `Ngoại Công Tối Thiểu` → `Công Phá Trúc Tối Thiểu` → `Tỷ Lệ Bạo Kích` → `Công Phá Trúc Tối Đa` / `Tăng ST Kỹ Năng Ô`.
+  - **4 món Thủ (Mũ, Áo, Hộ Uyển, Hộ Cước):** `Sinh Lực Tối Đa` → `Phòng Thủ Ngoại Công` → `Tăng hiệu quả Scarlet Spin / Phantom Rally`.
+  - *Lưu ý tiết kiệm phôi:* Ưu tiên khóa đủ bộ **4 món `Stars Align`** trước vì lượng khuếch đại 5 tầng ở tầm 4–8m vượt xa việc lắp đồ lẻ sai set.
+
+### Kỳ Thuật (Mystic Skills) Khuyến Nghị
+
+- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối nhịp an toàn và thoát vị trí nhanh khi boss áp sát.
+- **Thái Cực (`Tai Chi`):** Đẩy lùi quái áp sát để giữ khoảng cách vàng `4m – 8m` cho bộ *Stars Align* hoặc gom quái vào vùng AOE của *Cyclone Waltz*.
+- **Lăng Vân Đạp (`Cloud Steps`):** Bào Khí boss và đổi vị trí linh hoạt khi cần né vòng kỹ năng diện rộng.
+- **Kim Chung Tráo (`Golden Body`):** Bảo vệ chuỗi tầng *Stars Align* khi gặp cơ chế khó né trong Raid. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái
 
@@ -54,3 +69,10 @@ summary: 'Cẩm nang mới Global 2.5 cho cặp Ô - Thằng Tiêu (Everspring U
 - **`Scarlet Spin` đột ngột hết lượt ném ô**: *Flower Burial* khóa hồi *Fading Crimson* tự nhiên — luôn lấy **`Soul Return`** từ Thằng Tiêu trước khi đổi sang Ô.
 - **Không thấy nổ `Resonance` từ `Phantom Rally`**: Đảm bảo đã gắn Tâm Pháp, đang có Ô Ảo Ảnh và thực sự bắt trúng `Perfect Catch`.
 - **`Burn and Bury` sát thương yếu**: Bắt buộc mục tiêu phải đang dính *Soul Loss* hoặc *Soulbreak* của **chính bạn** trước khi tung.
+
+## 5. Tips & Tricks Thực Chiến (Giữ Tầm & Bắt Ô Chuẩn)
+
+- **Giữ "vùng ngọt" `4m – 8m` của bộ `Stars Align`:** Đừng đứng sát mặt boss như cận chiến — hãy lướt lùi nhẹ 1 bước sau khi ném *Returning Umbrellas* để vừa kích tối đa sát thương tầm xa của *Stars Align*, vừa có tầm nhìn rộng nhất để canh nhịp **Perfect Catch**.
+- **Tránh trao đổi chiêu mặt đối mặt:** Dính đòn làm rụng tầng *Stars Align*. Hãy ưu tiên **Né Hoàn Hảo (`Perfect Dodge`)** để vừa giữ nguyên 5 tầng công, vừa kích *Calmwaters* hồi 10 *Endurance* cho lượt gồng Thằng Tiêu kế tiếp.
+- **Cắt hậu chiêu bằng Đổi Vũ Khí:** Ngay khi *Burn and Bury* trúng đích (mục tiêu đã có *Soulbreak* và bạn đã có *Soul Return*), bấm đổi thẳng sang *Mộng Say Du Xuân* để cắt phần thu dây thừa của Thằng Tiêu.
+- **Tận dụng đổi chỗ tới Ô Ảo Ảnh (`Phantom Umbrella`):** Khi boss tung chiêu quét diện rộng, đừng vội chạy bộ — dùng *Cyclone Waltz* đổi vị trí tới Ô Ảo Ảnh để thoát sát thương ngay lập tức mà không đứt nhịp đánh.

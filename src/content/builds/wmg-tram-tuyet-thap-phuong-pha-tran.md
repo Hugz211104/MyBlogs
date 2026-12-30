@@ -35,11 +35,25 @@ summary: 'Build mới Global 2.5 cho cặp Hoành Đao + Mạc Đao (Snowparting
 | **`Throat-Piercing Art`** | 穿喉決 | Thưởng cho chuỗi combo biến chiêu và đòn hỗ trợ. |
 | **Dịch Thủy Ca (`Morale Chant`)** | 易水歌 | Tăng sát thương ổn định toàn diện. |
 
-### Trang Bị & Thứ Tự Chỉ Số
+### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí**: **Bộ Đoạn Nhạc (`Shattered Ridge` / `Cleftpeak`)**.
-- **Bộ Phòng Cụ**: **Bộ Huyền Giáp (`Obsidian Armor`)** (ổn định khi trao đổi chiêu bằng *Tenacity*) hoặc **Bộ Bước Lăng Ba (`Agile Steps`)** (nếu bạn tự tin đỡ đòn chuẩn).
-- **Thứ tự chỉ số**: `Mẫn (Agility)` → `Công Liệt Thạch Tối Thiểu` → `Tỷ Lệ Bạo Kích` → `Ngoại Công` → `Kình (Power)`.
+- **Bộ Vũ Khí — Đoạn Nhạc (`Shattered Ridge` / `Cleftpeak`):**
+  - *2 món:* Tăng **Ngoại Công Tối Thiểu (`Min Physical Attack`)**.
+  - *4 món:* **Đỡ Đòn (`Deflect`)** thành công hoặc đánh trúng boss kích hoạt *Shattered Ridge* trong 5 giây — tăng **+5% sát thương HP** và thêm **+5% sát thương cho đòn Biến Chiêu (`Varied Combo`) & Kỹ Năng Hỗ Trợ/Kích Hoạt** — sinh ra dành riêng cho nhịp *Deflect → Frozen Under Spring → Snowbreak Spring*.
+- **Bộ Phòng Cụ (chọn 1 trong 2 theo kỹ năng đỡ đòn):**
+  - **Bộ Huyền Giáp (`Obsidian Armor` — Ổn định trao đổi chiêu):** *2 món* tăng Phòng Thủ; *4 món* giảm **5% sát thương HP** khi đang có *Tenacity*, mỗi lần nhận đòn dưới *Tenacity* tích tầng giảm **2% tỉ lệ bị Crit & 1% tỉ lệ bị Ý Hội** (tối đa 5 tầng trong 5 giây).
+  - **Bộ Bước Lăng Ba (`Agile Steps` — Chuyên phản đòn):** *2 món* tăng **Max HP**; *4 món* khi **Đỡ Đòn thành công** giảm **20% toàn bộ sát thương nhận vào** trong 2 giây, cộng dồn tối đa **3 tầng** (hồi 60 giây).
+- **Nơi farm chuẩn:** Săn rương set *Shattered Ridge / Obsidian Armor* từ **Hero's Realm**, **Sword Trial** và khu vực **Dasan Pass**.
+- **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
+  - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Mẫn (Agility)` → `Công Liệt Thạch Tối Thiểu` → `Tỷ Lệ Bạo Kích` → `Ngoại Công (ưu tiên Min)` → `Kình (Power)` / `Tăng ST Tụ Lực & Biến Chiêu`.
+  - **4 món Thủ (Mũ, Áo, Hộ Uyển, Hộ Cước):** `Sinh Lực Tối Đa (Max HP)` → `Phòng Thủ Ngoại Công` → `Tăng hiệu quả kỹ năng Trảm Tuyết / Thập Phương`.
+
+### Kỳ Thuật (Mystic Skills) Khuyến Nghị
+
+- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối nhịp nhanh sau khi xả *Burning Heart* hoặc lúc chờ hồi chiêu đòn áp sát.
+- **Lăng Vân Đạp (`Cloud Steps`):** Áp sát ngay khi boss nhảy xa và bào nhanh thanh Khí để mở cửa sổ *Exhausted* cho *Burning Heart*.
+- **Kim Chung Tráo (`Golden Body`):** Kết hợp cực tốt với *Tenacity* giúp bạn yên tâm hoàn tất cú gồng *Burning Heart* khi boss vung chiêu lớn.
+- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Tùy chọn dồn nổ phụ trong lúc boss *Exhausted* nếu còn dư thời gian. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp Đánh Boss 7 Bước
 
@@ -57,3 +71,10 @@ summary: 'Build mới Global 2.5 cho cặp Hoành Đao + Mạc Đao (Snowparting
 - **Không thấy binh sĩ An Tây xuất hiện**: *Iron Guards* chưa bật — hãy làm mới `Legion Summoner`.
 - **Hụt sạch Đao Thế (`Blade Momentum`)**: Nhớ nguyên tắc **Trảm Tuyết tạo thế — Thập Phương tiêu thế**. Đừng bấm *Swans Treading on Snow* và *Burning Heart* liền nhau khi thanh tài nguyên cạn.
 - **Tham gồng bị boss đập ngã**: *Tenacity* chỉ chống ngắt chiêu, không giảm sát thương HP — luôn ưu tiên đỡ đòn hoặc né trước đòn nặng.
+
+## 5. Tips & Tricks Thực Chiến (Tối Ưu Đao Thế & Hủy Hoạt Ảnh)
+
+- **Swap Cancel sau `Legion Summoner`:** Ngay khoảnh khắc hiệu ứng gọi *Iron Guards* kích hoạt, bấm **Đổi sang Trảm Tuyết Đao Pháp** ngay lập tức để cắt phần hoạt ảnh kết thúc thừa, vào pha tích *Đao Thế* nhanh hơn gần nửa giây.
+- **Khai thác trọn 5 giây của `Shattered Ridge`:** Sau khi **Đỡ Đòn thành công** bằng Trảm Tuyết (kích *Frozen Under Spring* + bộ 4 *Shattered Ridge*), hãy nối thẳng *Snowbreak Spring* rồi đổi sang Thập Phương xả *Burning Heart* (khi đã có *Inner Passion*) ngay trong cửa sổ 5 giây để ăn trọn hệ số nhân sát thương.
+- **Nhịp làm mới `Iron Guards` miễn phí (bản 2.4+):** Khi *Iron Guards* vẫn còn trên sân và bạn đang gồng *Soul Burning*, bấm lại *Soul Burning* để tung *Total Annihilation: Soul* vừa nổ sát thương lớn vừa **làm mới thời gian tồn tại của *Iron Guards*** mà không phải ngắt nhịp gọi lại từ đầu.
+- **Đừng ép lấy *Agile Steps* nếu mạng lag:** Nếu ping cao khó canh *Deflect* chuẩn từng phát, bộ **Obsidian Armor** cho độ ổn định thực chiến cao hơn hẳn nhờ giảm sát thương trực tiếp dưới *Tenacity*.

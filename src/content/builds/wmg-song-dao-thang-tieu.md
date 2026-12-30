@@ -30,11 +30,24 @@ Cơ chế cốt lõi của cặp **Song Đao – Thằng Tiêu** là phối hợ
 - **`Breaking Point`**: Chuyển đòn chí mạng vào boss *Exhausted* thành xuyên giáp & sát thương bạo kích.
 - **Dịch Thủy Ca (`Morale Chant`)**: Nguồn tăng sát thương ổn định toàn diện.
 
-### Trang Bị & Chỉ Số
+### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí**: **Bộ Yến Quy (`Swallowcall`)** — cộng thêm sát thương Vật Lý & Phá Trúc khi boss thấp Khí hoặc dính bất thường Khí.
-- **Bộ Phòng Cụ**: **Bộ Giang Ninh (`Calmwaters`)** — biến Né Tránh Hoàn Hảo (*Perfect Dodge*) thành hồi Máu & *Endurance*.
-- **Thứ tự chỉ số**: `Tỷ Lệ Ý Hội (Affinity Rate)` → `Thế (Momentum)` → `Ngoại Công` → `Công Phá Trúc` → `Tỷ Lệ Bạo Kích`. *(Đừng copy cứng mốc 70% crit từ guide cũ mà không đối chiếu bảng chỉ số hiện tại của bạn.)*
+- **Bộ Vũ Khí — Yến Quy (`Swallowcall`):**
+  - *2 món:* Tăng **Ngoại Công Tối Thiểu (`Min Physical Attack`)**.
+  - *4 món:* Các đòn **Đánh Nhẹ (`Light Attack`)** và hiệu ứng kích hoạt từ Đánh Nhẹ gây thêm **+12% sát thương HP**, kèm thưởng sát thương Ngoại Công / Phá Trúc khi mục tiêu có **dưới 40% Khí** — cộng hưởng tuyệt đối với chuỗi đánh nhẹ siêu tốc của *Flamelash* và chuột triệu hồi.
+- **Bộ Phòng Cụ — Giang Ninh (`Calmwaters`):**
+  - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
+  - *4 món:* **Né Tránh Hoàn Hảo (`Perfect Dodge`)** có **50% cơ hội hồi 3% Sinh Lực Tối Đa và +10 `Endurance`**, bù trực tiếp lượng máu tự rút của *Wrathful Form* và thể lực tiêu hao khi bám boss.
+- **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
+  - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Tỷ Lệ Ý Hội (Affinity Rate)` → `Thế (Momentum)` → `Ngoại Công (ưu tiên Min)` → `Công Phá Trúc` → `Tỷ Lệ Bạo Kích` / `Tăng ST Đánh Nhẹ & Song Đao`. *(Đừng copy cứng mốc 70% crit từ guide cũ mà không đối chiếu bảng chỉ số thực tế của bạn.)*
+  - **4 món Thủ (Mũ, Áo, Hộ Uyển, Hộ Cước):** `Sinh Lực Tối Đa` → `Phòng Thủ Ngoại Công` → `Tăng hiệu quả kỹ năng Song Đao / Thằng Tiêu`.
+  - *Mẹo chọn phôi:* Luôn săn phôi Tím/Vàng ở **Hero's Realm / Sword Trial** để khóa đủ bộ **4 `Swallowcall` + 4 `Calmwaters`** trước khi tinh chỉnh sâu.
+
+### Kỳ Thuật (Mystic Skills) Khuyến Nghị
+
+- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối giữa 2 nhịp đánh nhẹ để cắt hậu chiêu và bám sát boss liên tục.
+- **Lăng Vân Đạp (`Cloud Steps`):** Phá nhanh thanh Khí đưa boss xuống dưới mốc **40% Khí** sớm nhất để kích hoạt trọn vẹn bonus 4 món *Swallowcall*.
+- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dồn sát thương cực mạnh trong pha boss *Exhausted* khi chuỗi chuột đang hồi chiêu. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp Áp Lực 7 Bước
 
@@ -53,3 +66,10 @@ Cơ chế cốt lõi của cặp **Song Đao – Thằng Tiêu** là phối hợ
 - **Sát thương `Flamelash` lẹt đẹt**: Bật trễ sau khi chuột đã biến mất, hoặc boss nhảy ra ngoài tầm đánh.
 - **Gồng Thằng Tiêu cạn sạch `Endurance`**: Nhớ quy tắc vàng **1.5 giây**; chỉ giữ 3s/4.5s khi thật sự rảnh tay.
 - **Vẫn bị đập chết sau bản 1.8**: Chỉ lúc bấm cast *Flamelash* là không bị ngắt; vẫn phải né cơ chế nguy hiểm như bình thường.
+
+## 5. Tips & Tricks Thực Chiến (Tốc Độ & Hủy Hoạt Ảnh)
+
+- **Parry / Swap Cancel cắt hậu chiêu:** Sau cú chém thứ 5 của chuỗi *Flamelash* hoặc ngay khi thả *Rodent Rampage*, nhấp **Đỡ Đòn (`Deflect`)** hoặc **Đổi vũ khí** ngay để bỏ qua khoảng khựng thu vũ khí, giúp DPS thực chiến tăng rõ rệt.
+- **Bám boss không tốn Thể Lực bằng `Bladebound Guide`:** Khi đánh boss lớn, *Bladebound Guide* kéo nhân vật bạn bay thẳng về phía boss thay vì kéo boss lại — hãy tận dụng chiêu này như một công cụ áp sát miễn phí ngay sau khi boss nhảy đi.
+- **Nhịp Né Hoàn Hảo nuôi `Wrathful Form`:** Do trạng thái cuồng nộ của Song Đao tự đốt máu liên tục, hãy chủ động căn **Né Hoàn Hảo** vào các đòn dễ đọc của boss để kích *Calmwaters* (vừa hồi 3% HP vừa hồi 10 *Endurance*) thay vì đứng ăn đòn rồi chạy đi uống máu.
+- **Chỉ xả `Flamelash` khi boss đứng yên hoặc < 40% Khí:** Đợi thanh Khí boss tụt thấp rồi bật *Rodent Rampage → Flamelash* sẽ kết hợp cả chuột, *Swallowcall* 4 món và *Breaking Point* (khi boss *Exhausted*) cho lượng dồn sát thương bùng nổ nhất.
