@@ -25,17 +25,17 @@ Cơ chế cốt lõi của cặp **Song Đao – Thằng Tiêu** là phối hợ
 
 ### Bộ 4 Tâm Pháp
 
-- **`Echoes of Oblivion`** *(Nâng đầu tiên)*: Khuếch đại trực tiếp đòn nhẹ thường và đòn nhẹ trong *Flamelash* (đặc biệt cú thứ 5 ở Tầng 6).
-- **`Vendetta`**: Kéo dài cửa sổ thiết lập của Thằng Tiêu và hỗ trợ hồi *Token of Gratitude*.
-- **`Breaking Point`**: Chuyển đòn chí mạng vào boss *Exhausted* thành xuyên giáp & sát thương bạo kích.
-- **Dịch Thủy Ca (`Morale Chant`)**: Nguồn tăng sát thương ổn định toàn diện.
+- <img src="/images/wwm/companion/internal-arts/echoes-of-oblivion.png" alt="Echoes of Oblivion" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Echoes of Oblivion`** *(Nâng đầu tiên)*: Khuếch đại trực tiếp đòn nhẹ thường và đòn nhẹ trong *Flamelash* (đặc biệt cú thứ 5 ở Tầng 6).
+- <img src="/images/wwm/companion/internal-arts/vendetta.png" alt="Vendetta" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Vendetta`**: Kéo dài cửa sổ thiết lập của Thằng Tiêu và hỗ trợ hồi *Token of Gratitude*.
+- <img src="/images/wwm/companion/internal-arts/breaking-point.png" alt="Breaking Point" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Breaking Point`**: Chuyển đòn chí mạng vào boss *Exhausted* thành xuyên giáp & sát thương bạo kích.
+- <img src="/images/wwm/companion/internal-arts/morale-chant.png" alt="Morale Chant" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Dịch Thủy Ca (`Morale Chant`)**: Nguồn tăng sát thương ổn định toàn diện.
 
 ### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí — Yến Quy (`Swallowcall`):**
+- <img src="/images/wwm/companion/weapon-sets/swallowcall-set.png" alt="Swallowcall" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Vũ Khí — Yến Quy (`Swallowcall`):**
   - *2 món:* Tăng **Ngoại Công Tối Thiểu (`Min Physical Attack`)**.
   - *4 món:* Các đòn **Đánh Nhẹ (`Light Attack`)** và hiệu ứng kích hoạt từ Đánh Nhẹ gây thêm **+12% sát thương HP**, kèm thưởng sát thương Ngoại Công / Phá Trúc khi mục tiêu có **dưới 40% Khí** — cộng hưởng tuyệt đối với chuỗi đánh nhẹ siêu tốc của *Flamelash* và chuột triệu hồi.
-- **Bộ Phòng Cụ — Giang Ninh (`Calmwaters`):**
+- <img src="/images/wwm/companion/armor-sets/calmwaters-set.png" alt="Calmwaters" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Phòng Cụ — Giang Ninh (`Calmwaters`):**
   - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
   - *4 món:* **Né Tránh Hoàn Hảo (`Perfect Dodge`)** có **50% cơ hội hồi 3% Sinh Lực Tối Đa và +10 `Endurance`**, bù trực tiếp lượng máu tự rút của *Wrathful Form* và thể lực tiêu hao khi bám boss.
 - **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
@@ -45,9 +45,9 @@ Cơ chế cốt lõi của cặp **Song Đao – Thằng Tiêu** là phối hợ
 
 ### Kỳ Thuật (Mystic Skills) Khuyến Nghị
 
-- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối giữa 2 nhịp đánh nhẹ để cắt hậu chiêu và bám sát boss liên tục.
-- **Lăng Vân Đạp (`Cloud Steps`):** Phá nhanh thanh Khí đưa boss xuống dưới mốc **40% Khí** sớm nhất để kích hoạt trọn vẹn bonus 4 món *Swallowcall*.
-- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dồn sát thương cực mạnh trong pha boss *Exhausted* khi chuỗi chuột đang hồi chiêu. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối giữa 2 nhịp đánh nhẹ để cắt hậu chiêu và bám sát boss liên tục.
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Phá nhanh thanh Khí đưa boss xuống dưới mốc **40% Khí** sớm nhất để kích hoạt trọn vẹn bonus 4 món *Swallowcall*.
+- <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dồn sát thương cực mạnh trong pha boss *Exhausted* khi chuỗi chuột đang hồi chiêu. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp Áp Lực 7 Bước
 

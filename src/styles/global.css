@@ -345,6 +345,34 @@ footer.closing.footer--flow {
   margin: var(--space-1) auto;
 }
 
+.prose img.wwm-ico {
+  display: inline-block;
+  vertical-align: -7px;
+  width: 26px;
+  height: 26px;
+  margin: 0 8px 0 0;
+  padding: 2px;
+  border-radius: 6px;
+  background-color: var(--bg-deepest);
+  border: 1px solid var(--border-hover);
+  object-fit: contain;
+  cursor: default;
+}
+
+.prose img.wwm-tbl-ico {
+  display: inline-block;
+  vertical-align: middle;
+  width: 34px;
+  height: 34px;
+  margin: 0 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background-color: var(--bg-deepest);
+  border: 1px solid var(--border-hover);
+  object-fit: contain;
+  cursor: default;
+}
+
 .prose .video-embed {
   margin: var(--space-5) 0;
   border-radius: var(--radius-card);

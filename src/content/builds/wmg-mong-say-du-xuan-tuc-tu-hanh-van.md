@@ -27,17 +27,17 @@ summary: 'Cẩm nang mới Global 2.5 cho cặp Ô - Thằng Tiêu (Everspring U
 
 ### Bộ 4 Tâm Pháp Cốt Lõi
 
-- **`Phantom Rally`** *(Trụ cột của Ô)*: *Scarlet Spin* tạo **Ô Ảo Ảnh (`Phantom Umbrella`)**, bắt ô **`Perfect Catch`** kích nổ sát thương *Resonance*.
-- **`Towline Sweep`** *(Trụ cột của Thằng Tiêu)*: Tích nhanh *Soul Loss*, tăng tốc *Piercing Dart* và kéo dài *Soulbreak / Soul Return*.
-- **Dịch Thủy Ca (`Morale Chant`)**: Tăng sát thương ổn định toàn vòng lặp.
-- **`Song of Tang`**: Thưởng sát thương chí mạng và hồi phục nhẹ khi tung võ học liên tục.
+- <img src="/images/wwm/companion/internal-arts/phantom-rally.png" alt="Phantom Rally" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Phantom Rally`** *(Trụ cột của Ô)*: *Scarlet Spin* tạo **Ô Ảo Ảnh (`Phantom Umbrella`)**, bắt ô **`Perfect Catch`** kích nổ sát thương *Resonance*.
+- <img src="/images/wwm/companion/internal-arts/towline-sweep.png" alt="Towline Sweep" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Towline Sweep`** *(Trụ cột của Thằng Tiêu)*: Tích nhanh *Soul Loss*, tăng tốc *Piercing Dart* và kéo dài *Soulbreak / Soul Return*.
+- <img src="/images/wwm/companion/internal-arts/morale-chant.png" alt="Morale Chant" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Dịch Thủy Ca (`Morale Chant`)**: Tăng sát thương ổn định toàn vòng lặp.
+- <img src="/images/wwm/companion/internal-arts/song-of-tang.png" alt="Song of Tang" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Song of Tang`**: Thưởng sát thương chí mạng và hồi phục nhẹ khi tung võ học liên tục.
 
 ### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí — Liên Tinh (`Stars Align` — Cực mạnh cho tầm trung):**
+- <img src="/images/wwm/companion/weapon-sets/stars-align-set.png" alt="Stars Align" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Vũ Khí — Liên Tinh (`Stars Align` — Cực mạnh cho tầm trung):**
   - *2 món:* Tăng **Ngoại Công Tối Thiểu (`Min Physical Attack`)**.
   - *4 món:* Đánh trúng boss, người chơi hoặc ≥ 2 mục tiêu cùng lúc tích **1 tầng *Stars Align*** (tối đa **5 tầng**, mỗi tầng tăng **+3% sát thương Võ học**). Đặc biệt, tấn công từ khoảng cách **trên `4m`** (tối ưu ở **`4m – 8m`**) nhận thêm hệ số khuếch đại sát thương; dính đòn sẽ bị trừ 1 tầng.
-- **Bộ Phòng Cụ — Giang Ninh (`Calmwaters`):**
+- <img src="/images/wwm/companion/armor-sets/calmwaters-set.png" alt="Calmwaters" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Phòng Cụ — Giang Ninh (`Calmwaters`):**
   - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
   - *4 món:* **Né Tránh Hoàn Hảo (`Perfect Dodge`)** có **50% cơ hội hồi 3% Sinh Lực Tối Đa và +10 `Endurance`** — cứu nguy cực tốt cho lối đánh cần né để giữ tầng *Stars Align*.
 - **Nơi farm chuẩn:** Săn set *Stars Align* và *Calmwaters* tại **Hero's Realm**, **Sword Trial** và chuỗi chiến dịch vùng **Hexi / Dasan Pass**.
@@ -48,10 +48,10 @@ summary: 'Cẩm nang mới Global 2.5 cho cặp Ô - Thằng Tiêu (Everspring U
 
 ### Kỳ Thuật (Mystic Skills) Khuyến Nghị
 
-- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối nhịp an toàn và thoát vị trí nhanh khi boss áp sát.
-- **Thái Cực (`Tai Chi`):** Đẩy lùi quái áp sát để giữ khoảng cách vàng `4m – 8m` cho bộ *Stars Align* hoặc gom quái vào vùng AOE của *Cyclone Waltz*.
-- **Lăng Vân Đạp (`Cloud Steps`):** Bào Khí boss và đổi vị trí linh hoạt khi cần né vòng kỹ năng diện rộng.
-- **Kim Chung Tráo (`Golden Body`):** Bảo vệ chuỗi tầng *Stars Align* khi gặp cơ chế khó né trong Raid. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối nhịp an toàn và thoát vị trí nhanh khi boss áp sát.
+- <img src="/images/wwm/companion/mystic-arts/tai-chi.png" alt="Tai Chi" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thái Cực (`Tai Chi`):** Đẩy lùi quái áp sát để giữ khoảng cách vàng `4m – 8m` cho bộ *Stars Align* hoặc gom quái vào vùng AOE của *Cyclone Waltz*.
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Bào Khí boss và đổi vị trí linh hoạt khi cần né vòng kỹ năng diện rộng.
+- <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** Bảo vệ chuỗi tầng *Stars Align* khi gặp cơ chế khó né trong Raid. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái
 

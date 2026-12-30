@@ -37,12 +37,12 @@ Cặp **Thương – Mạc Đao** chia sẻ chung thanh tài nguyên **Chiến �
 
 ### Bộ Trang Bị & Hiệu Ứng 2/4 Món
 
-- **Bộ Vũ Khí — Mưa Thời Vụ (`Rainwhisper`):**
+- <img src="/images/wwm/companion/weapon-sets/rainwhisper-set.png" alt="Rainwhisper" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Vũ Khí — Mưa Thời Vụ (`Rainwhisper`):**
   - *2 món:* Tăng **Sinh Lực Tối Đa (`Max HP`)**.
   - *4 món:* Tăng **+10% Sát Thương Bạo Kích & Hồi Máu**, và cộng thêm **+15% nữa** (tổng **+25%**) khi bản thân đang có **Khiên HP** — cộng hưởng hoàn hảo với *Predator's Shield* của Thán Phu Đao Pháp.
 - **Bộ Phòng Cụ (chọn 1 trong 2 theo phong cách):**
-  - **Bộ Ngự Vô Khuyết (`Flawless Defense` — An toàn tuyến đầu):** *2 món* tăng Phòng Thủ; *4 món* giảm thẳng **5% sát thương nhận vào**, khi máu dưới 60% giảm thêm **1% mỗi 10% HP đã mất** (tối đa 5 tầng).
-  - **Bộ Dị Tướng (`Formbend` — Tối ưu Khiên & DPS):** *2 món* tăng Phòng Thủ; *4 món* kéo dài thời gian **Khiên thêm 2 giây** (kéo dài luôn bonus +15% của *Rainwhisper*) và giảm **20% sát thương HP** khi còn trên 85% Khí hoặc đang có khiên miễn Khí.
+  - <img src="/images/wwm/companion/armor-sets/flawless-defense-set.png" alt="Flawless Defense" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Ngự Vô Khuyết (`Flawless Defense` — An toàn tuyến đầu):** *2 món* tăng Phòng Thủ; *4 món* giảm thẳng **5% sát thương nhận vào**, khi máu dưới 60% giảm thêm **1% mỗi 10% HP đã mất** (tối đa 5 tầng).
+  - <img src="/images/wwm/companion/armor-sets/formbend-set.png" alt="Formbend" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Dị Tướng (`Formbend` — Tối ưu Khiên & DPS):** *2 món* tăng Phòng Thủ; *4 món* kéo dài thời gian **Khiên thêm 2 giây** (kéo dài luôn bonus +15% của *Rainwhisper*) và giảm **20% sát thương HP** khi còn trên 85% Khí hoặc đang có khiên miễn Khí.
 - **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
   - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Công Liệt Thạch (Min–Max)` → `Sinh Lực Tối Đa (Max HP)` *(vừa tăng độ dày Khiên, vừa quy đổi sang Ngoại Công)* → `Kình (Power)` hoặc `Thể (Body)` → `Tỷ Lệ Bạo Kích` → `Xuyên Giáp Ngoại Công`.
   - **4 món Thủ (Mũ, Áo, Hộ Uyển, Hộ Cước):** `Sinh Lực Tối Đa (Max HP)` → `Thể (Body)` → `Phòng Thủ Ngoại Công` → `Tăng hiệu quả kỹ năng Thán Phu Đao`.
@@ -50,10 +50,10 @@ Cặp **Thương – Mạc Đao** chia sẻ chung thanh tài nguyên **Chiến �
 
 ### Kỳ Thuật (Mystic Skills) Chuẩn Tank
 
-- **Kim Chung Tráo (`Golden Body`):** "Lá bùa cứu mạng" giúp trụ vững trước các đòn chí mạng hoặc lúc lỡ cạn Thể Lực không kịp đỡ.
-- **Lăng Vân Đạp (`Cloud Steps`):** Áp sát lại ngay sau khi boss nhảy xa để không rớt aggro, đồng thời hỗ trợ bào Khí boss.
-- **Thái Cực (`Tai Chi`):** Kéo/ném quái con gom tụ về 1 điểm cho DPS xả AOE mà không phải đốt *Chiến Ý* vào *Sunrush Gale*.
-- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn thêm sát thương & giữ áp lực thù hận trong lúc chờ hồi chiêu Thương–Đao. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** "Lá bùa cứu mạng" giúp trụ vững trước các đòn chí mạng hoặc lúc lỡ cạn Thể Lực không kịp đỡ.
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Áp sát lại ngay sau khi boss nhảy xa để không rớt aggro, đồng thời hỗ trợ bào Khí boss.
+- <img src="/images/wwm/companion/mystic-arts/tai-chi.png" alt="Tai Chi" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thái Cực (`Tai Chi`):** Kéo/ném quái con gom tụ về 1 điểm cho DPS xả AOE mà không phải đốt *Chiến Ý* vào *Sunrush Gale*.
+- <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn thêm sát thương & giữ áp lực thù hận trong lúc chờ hồi chiêu Thương–Đao. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 4. Ưu Tiên 7 Bước Khi Tank Boss
 

@@ -24,18 +24,18 @@ summary: 'Cẩm nang Healer tổ đội chuẩn Global 2.5: vận hành tài ngu
 
 ### Bộ 4 Tâm Pháp Cốt Lõi
 
-- **`Royal Remedy`**: Gia cường *Water Clone* và nhịp hồi tài nguyên.
-- **`Restoring Blossom`**: Khuếch đại hiệu quả hồi máu bạo kích (*Critical Heal*).
-- **`Mending Loom`**: Liên kết việc sử dụng Ô với tạo *Dew* và tự hồi phục.
-- **Dịch Thủy Ca (`Morale Chant`)**: Tăng hiệu quả tấn công/hồi phục tổng thể ổn định.
-- *Ô thay thế*: **`Esoteric Revival`** chỉ nên dùng khi đội chết liên tục cần tối ưu hồi sinh, không phải mặc định.
+- <img src="/images/wwm/companion/internal-arts/royal-remedy.png" alt="Royal Remedy" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Royal Remedy`**: Gia cường *Water Clone* và nhịp hồi tài nguyên.
+- <img src="/images/wwm/companion/internal-arts/restoring-blossom.png" alt="Restoring Blossom" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Restoring Blossom`**: Khuếch đại hiệu quả hồi máu bạo kích (*Critical Heal*).
+- <img src="/images/wwm/companion/internal-arts/mending-loom.png" alt="Mending Loom" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Mending Loom`**: Liên kết việc sử dụng Ô với tạo *Dew* và tự hồi phục.
+- <img src="/images/wwm/companion/internal-arts/morale-chant.png" alt="Morale Chant" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Dịch Thủy Ca (`Morale Chant`)**: Tăng hiệu quả tấn công/hồi phục tổng thể ổn định.
+- *Ô thay thế*: <img src="/images/wwm/companion/internal-arts/esoteric-revival.png" alt="Esoteric Revival" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Esoteric Revival`** chỉ nên dùng khi đội chết liên tục cần tối ưu hồi sinh, không phải mặc định.
 
 ### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí — Hoán Hoa (`Ivorybloom` — Chuẩn hồi máu bạo kích):**
+- <img src="/images/wwm/companion/weapon-sets/ivorybloom-set.png" alt="Ivorybloom" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Vũ Khí — Hoán Hoa (`Ivorybloom` — Chuẩn hồi máu bạo kích):**
   - *2 món:* Tăng **Tỷ Lệ Bạo Kích (`Critical Rate`)**.
   - *4 món:* Khi giữ **Đầy Máu (`Max HP`)** (hoặc ngay sau pha Hồi Máu Bạo Kích), nhận thêm **+5% Tỷ Lệ Bạo Kích (hồi máu & sát thương)** và **+15% hiệu quả Hồi Máu / Sát Thương Bạo Kích** — cộng hưởng trực tiếp với tâm pháp *Restoring Blossom*.
-- **Bộ Phòng Cụ — Ưng Dương (`Eaglerise` — Bảo hiểm sống sót số 1 cho Healer):**
+- <img src="/images/wwm/companion/armor-sets/eaglerise-set.png" alt="Eaglerise" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Phòng Cụ — Ưng Dương (`Eaglerise` — Bảo hiểm sống sót số 1 cho Healer):**
   - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
   - *4 món:* Hồi máu liên tục tự tích tối đa **5 tầng giảm 1,2% sát thương nhận vào** (10 giây). Đủ 5 tầng tự bật **`Eagle Guard`** giảm **90% sát thương đòn kế tiếp** (*45% trước boss*, hồi 30 giây) — cứu Healer khỏi bị sốc chết khi đang cast chiêu cứu đồng đội.
 - **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
@@ -44,9 +44,9 @@ summary: 'Cẩm nang Healer tổ đội chuẩn Global 2.5: vận hành tài ngu
 
 ### Kỳ Thuật (Mystic Skills) Khuyến Nghị Cho Healer
 
-- **Kim Chung Tráo (`Golden Body`):** Bắt buộc trong các trận Raid khó để giữ nguyên vị trí cứu/hồi sinh đồng đội khi boss tung chiêu diện rộng.
-- **Lăng Vân Đạp (`Cloud Steps`):** Tiếp cận nhanh đồng đội bị hất văng xa ngoài tầm hồi máu hoặc vượt cơ chế mặt đất.
-- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dành cho lối chơi **Healer bán công (Hybrid)** ở Raid End-game — khi cả đội đã đầy máu và Ô đang tự bơm, bạn chèn bộ lửa để đóng góp thêm DPS và bào Khí boss thay vì đứng chơi. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** Bắt buộc trong các trận Raid khó để giữ nguyên vị trí cứu/hồi sinh đồng đội khi boss tung chiêu diện rộng.
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Tiếp cận nhanh đồng đội bị hất văng xa ngoài tầm hồi máu hoặc vượt cơ chế mặt đất.
+- <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dành cho lối chơi **Healer bán công (Hybrid)** ở Raid End-game — khi cả đội đã đầy máu và Ô đang tự bơm, bạn chèn bộ lửa để đóng góp thêm DPS và bào Khí boss thay vì đứng chơi. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái Tổ Đội
 

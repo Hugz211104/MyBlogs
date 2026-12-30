@@ -213,7 +213,7 @@ const hasToc = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length > 1;
     const target = document.getElementById('img-lightbox-target');
     const closeBtn = document.getElementById('img-lightbox-close');
     if (dialog && target) {
-      document.querySelectorAll('.prose img').forEach((img) => {
+      document.querySelectorAll('.prose img:not(.wwm-ico):not(.wwm-tbl-ico)').forEach((img) => {
         img.title = 'Nhấn để phóng to';
         img.addEventListener('click', () => {
           target.src = img.currentSrc || img.src;

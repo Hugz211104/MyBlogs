@@ -28,17 +28,17 @@ summary: 'Cẩm nang PvE hoàn chỉnh cho cặp Kiếm Pháp Vô Danh + Vô Dan
 
 | Vị trí | Tâm Pháp | Vai trò chính |
 | :--- | :--- | :--- |
-| **Cốt lõi 1** | **Kiếm Biến (`Sword Morph`)** | Nâng cấp trước tiên — biến đòn *Vagrant Sword* Tầng 2 thành chùm nhiều đạo *Kiếm Khí*. |
-| **Cốt lõi 2** | **Dịch Thủy Ca (`Morale Chant`)** | Tăng sát thương ổn định theo nhịp đánh thường xuyên. |
-| **Cốt lõi 3** | **Chiến Ca (`Battle Anthem`)** | Gia cường sát thương cho vòng lặp chiêu tụ lực đánh boss. |
-| **Linh hoạt** | **Dĩ Kinh Dịch Võ (`Adaptive Steel`)** | Mặc định tăng DPS. Đổi sang **`Mountain's Might`** nếu bạn thường xuyên cạn *Endurance*. |
+| **Cốt lõi 1** | <img src="/images/wwm/companion/internal-arts/sword-morph.png" alt="Sword Morph" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kiếm Biến (`Sword Morph`)** | Nâng cấp trước tiên — biến đòn *Vagrant Sword* Tầng 2 thành chùm nhiều đạo *Kiếm Khí*. |
+| **Cốt lõi 2** | <img src="/images/wwm/companion/internal-arts/morale-chant.png" alt="Morale Chant" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Dịch Thủy Ca (`Morale Chant`)** | Tăng sát thương ổn định theo nhịp đánh thường xuyên. |
+| **Cốt lõi 3** | <img src="/images/wwm/companion/internal-arts/battle-anthem.png" alt="Battle Anthem" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Chiến Ca (`Battle Anthem`)** | Gia cường sát thương cho vòng lặp chiêu tụ lực đánh boss. |
+| **Linh hoạt** | <img src="/images/wwm/companion/internal-arts/adaptive-steel.png" alt="Adaptive Steel" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Dĩ Kinh Dịch Võ (`Adaptive Steel`)** | Mặc định tăng DPS. Đổi sang **`Mountain's Might`** nếu bạn thường xuyên cạn *Endurance*. |
 
 ### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí — Chim Cắt Bay (`Hawkwing`):**
+- <img src="/images/wwm/companion/weapon-sets/hawkwing-set.png" alt="Hawkwing" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Vũ Khí — Chim Cắt Bay (`Hawkwing`):**
   - *2 món:* Tăng **Tỷ Lệ Ý Hội (`Affinity Rate`)**.
   - *4 món:* Mỗi lần kích hoạt *Ý Hội* nhận tầng *Hawkwing* tăng **1,8%–2% Ngoại Công / Công Minh Kim** trong 5 giây (tối đa **5 tầng**) — cực kỳ dễ giữ đầy tầng nhờ chùm nhiều đạo *Kiếm Khí* của *Sword Morph*.
-- **Bộ Phòng Cụ — Dị Tướng (`Formbend`):**
+- <img src="/images/wwm/companion/armor-sets/formbend-set.png" alt="Formbend" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Phòng Cụ — Dị Tướng (`Formbend`):**
   - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
   - *4 món:* **Kéo dài thời gian Khiên thêm 2 giây** (giúp bạn thoải mái bắn đủ 2 đợt *Vagrant Sword* mà không lo mất Khiên Khí giữa chừng) và **giảm 20% sát thương HP nhận vào** khi có trên 85% Khí hoặc đang có khiên miễn Khí.
 - **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
@@ -48,9 +48,9 @@ summary: 'Cẩm nang PvE hoàn chỉnh cho cặp Kiếm Pháp Vô Danh + Vô Dan
 
 ### Kỳ Thuật (Mystic Skills) Khuyến Nghị
 
-- **Kỵ Long Hồi Mã (`Soaring Spin`):** Công cụ nối chiêu, áp sát và cắt hậu chiêu tốt nhất giữa hai đợt tụ lực kiếm.
-- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Combo kích nổ *Drunken Haze + Ignition* cho lượng sát thương bùng nổ lớn nhất khi boss bị *Exhausted* (lưu ý chỉ bấm ở pha boss gục, tránh chèn vào giữa 2 đợt *Sword Morph*).
-- **Lăng Vân Đạp (`Cloud Steps`):** Nhảy qua cơ chế mặt đất và hỗ trợ bào Khí boss nhanh hơn. *(Dọn quái đông đổi sang **Tiêu Ngâm Thiên Lãng / Flute of the Tides** — xem cách mở tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Công cụ nối chiêu, áp sát và cắt hậu chiêu tốt nhất giữa hai đợt tụ lực kiếm.
+- <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Combo kích nổ *Drunken Haze + Ignition* cho lượng sát thương bùng nổ lớn nhất khi boss bị *Exhausted* (lưu ý chỉ bấm ở pha boss gục, tránh chèn vào giữa 2 đợt *Sword Morph*).
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Nhảy qua cơ chế mặt đất và hỗ trợ bào Khí boss nhanh hơn. *(Dọn quái đông đổi sang **Tiêu Ngâm Thiên Lãng / Flute of the Tides** — xem cách mở tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp Đánh Boss 7 Bước
 

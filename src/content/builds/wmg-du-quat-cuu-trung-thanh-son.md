@@ -38,9 +38,9 @@ Cặp **Ô – Quạt** phát huy sức mạnh ở tầm trung/xa: **Cửu Trùn
 ### Bộ Trang Bị & Hiệu Ứng 2/4 Món
 
 - **Bộ Vũ Khí (chọn 1 trong 2 theo lối chơi):**
-  - **Bộ Chim Cắt Bay (`Hawkwing` — Ổn định theo Ý Hội):** *2 món* tăng **Tỷ Lệ Ý Hội**; *4 món* mỗi đòn *Ý Hội* tích **1,8%–2% Ngoại Công** trong 5 giây (tối đa **5 tầng**) — rất dễ duy trì nhờ mưa đạn liên tục của Ô.
-  - **Bộ Liễu Khói Dày Đặc (`Veil of the Willow` — Xen kẽ Light ↔ Heavy sau bản 1.8):** *2 món* tăng **Tỷ Lệ Chính Xác (`Precision Rate`)**; *4 món* sau khi dùng chuỗi Đánh Nhẹ hoặc Đánh Nặng sẽ khuếch đại mạnh đòn đánh loại còn lại (cộng sát thương **Vật Lý + Khiên Ti**). *(Bộ Hoán Hoa `Ivorybloom` chỉ nên dùng khi giữ đầy 100% máu bền vững).*
-- **Bộ Phòng Cụ — Ngự Vô Khuyết (`Flawless Defense`):**
+  - <img src="/images/wwm/companion/weapon-sets/hawkwing-set.png" alt="Hawkwing" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Chim Cắt Bay (`Hawkwing` — Ổn định theo Ý Hội):** *2 món* tăng **Tỷ Lệ Ý Hội**; *4 món* mỗi đòn *Ý Hội* tích **1,8%–2% Ngoại Công** trong 5 giây (tối đa **5 tầng**) — rất dễ duy trì nhờ mưa đạn liên tục của Ô.
+  - <img src="/images/wwm/companion/weapon-sets/veil-of-the-willow-set.png" alt="Veil of the Willow" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Liễu Khói Dày Đặc (`Veil of the Willow` — Xen kẽ Light ↔ Heavy sau bản 1.8):** *2 món* tăng **Tỷ Lệ Chính Xác (`Precision Rate`)**; *4 món* sau khi dùng chuỗi Đánh Nhẹ hoặc Đánh Nặng sẽ khuếch đại mạnh đòn đánh loại còn lại (cộng sát thương **Vật Lý + Khiên Ti**). *(Bộ Hoán Hoa `Ivorybloom` chỉ nên dùng khi giữ đầy 100% máu bền vững).*
+- <img src="/images/wwm/companion/armor-sets/flawless-defense-set.png" alt="Flawless Defense" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Phòng Cụ — Ngự Vô Khuyết (`Flawless Defense`):**
   - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
   - *4 món:* Giảm thẳng **5% sát thương nhận vào**; khi máu tụt dưới 60%, giảm thêm **1% mỗi 10% HP mất đi** (tối đa 5 tầng) — bảo hiểm cực tốt khi lỡ nhịp đáp xuống từ trên không.
 - **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
@@ -49,10 +49,10 @@ Cặp **Ô – Quạt** phát huy sức mạnh ở tầm trung/xa: **Cửu Trùn
 
 ### Kỳ Thuật (Mystic Skills) Khuyến Nghị
 
-- **Kỵ Long Hồi Mã (`Soaring Spin`):** Nối sát thương mượt mà ngay sau khi xả truy kích của Quạt mà không phá nhịp thu ô.
-- **Thái Cực (`Tai Chi`):** Đẩy văng quái áp sát để giữ khoảng cách an toàn cho chuỗi bắn đạn tầm xa.
-- **Lăng Vân Đạp (`Cloud Steps`):** Phá Khí boss và đổi vị trí linh hoạt khỏi vùng sát thương mặt đất.
-- **Kim Chung Tráo (`Golden Body`):** Phòng bị những pha boss ép sát khi bạn vừa đáp đất sau *Spring Away*. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Nối sát thương mượt mà ngay sau khi xả truy kích của Quạt mà không phá nhịp thu ô.
+- <img src="/images/wwm/companion/mystic-arts/tai-chi.png" alt="Tai Chi" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thái Cực (`Tai Chi`):** Đẩy văng quái áp sát để giữ khoảng cách an toàn cho chuỗi bắn đạn tầm xa.
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Phá Khí boss và đổi vị trí linh hoạt khỏi vùng sát thương mặt đất.
+- <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** Phòng bị những pha boss ép sát khi bạn vừa đáp đất sau *Spring Away*. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 4. Vòng Lặp 7 Bước
 

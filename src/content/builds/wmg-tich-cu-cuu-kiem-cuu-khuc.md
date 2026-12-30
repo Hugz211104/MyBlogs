@@ -30,17 +30,17 @@ summary: 'Hướng dẫn chuẩn Global 2.5 cho cặp Tích Cự Cửu Kiếm + 
 
 | Tâm Pháp | Ưu tiên nâng | Vai trò |
 | :--- | :---: | :--- |
-| **`Sword Horizon`** | **#1** | Biến đòn nối **`Crosswind Blade`** đúng nhịp thành cú nổ *High Bleeding* từ 5 tầng Chảy Máu. |
-| **`Wolfchaser's Art`** | #2 | Giảm mốc combo yêu cầu của *Sober Sorrow* và hỗ trợ thêm *High Bleeding*. |
-| **`Insightful Strike`** | #3 | Cộng hưởng trực tiếp với DoT và trạng thái máu (rất mạnh ở T6). |
-| **Dịch Thủy Ca (`Morale Chant`)** | #4 | Tăng sát thương ổn định toàn diện. *(Thay bằng `Invigorated Warrior` khi đánh cực sạch, ít dính đòn).* |
+| <img src="/images/wwm/companion/internal-arts/sword-horizon.png" alt="Sword Horizon" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Sword Horizon`** | **#1** | Biến đòn nối **`Crosswind Blade`** đúng nhịp thành cú nổ *High Bleeding* từ 5 tầng Chảy Máu. |
+| <img src="/images/wwm/companion/internal-arts/wolfchaser-s-art.png" alt="Wolfchaser's Art" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Wolfchaser's Art`** | #2 | Giảm mốc combo yêu cầu của *Sober Sorrow* và hỗ trợ thêm *High Bleeding*. |
+| <img src="/images/wwm/companion/internal-arts/insightful-strike.png" alt="Insightful Strike" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Insightful Strike`** | #3 | Cộng hưởng trực tiếp với DoT và trạng thái máu (rất mạnh ở T6). |
+| <img src="/images/wwm/companion/internal-arts/morale-chant.png" alt="Morale Chant" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Dịch Thủy Ca (`Morale Chant`)** | #4 | Tăng sát thương ổn định toàn diện. *(Thay bằng `Invigorated Warrior` khi đánh cực sạch, ít dính đòn).* |
 
 ### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí — Chim Cắt Bay (`Hawkwing`):**
+- <img src="/images/wwm/companion/weapon-sets/hawkwing-set.png" alt="Hawkwing" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Vũ Khí — Chim Cắt Bay (`Hawkwing`):**
   - *2 món:* Tăng **Tỷ Lệ Ý Hội (`Affinity Rate`)** theo bậc đồ.
   - *4 món:* Khi bất kỳ đòn đánh nào kích hoạt *Ý Hội*, nhận tầng *Hawkwing* tăng **1,8%–2% Ngoại Công / Công Minh Kim** trong 5 giây (tối đa **5 tầng**). Nhờ *Bleed* tick liên tục, bạn duy trì 5 tầng gần như 100% thời gian giao tranh.
-- **Bộ Phòng Cụ — Ưng Dương (`Eaglerise`):**
+- <img src="/images/wwm/companion/armor-sets/eaglerise-set.png" alt="Eaglerise" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Phòng Cụ — Ưng Dương (`Eaglerise`):**
   - *2 món:* Tăng **Phòng Thủ Ngoại Công**.
   - *4 món:* Gây sát thương theo thời gian (*DoT*) tích tầng giảm **1,2% sát thương nhận vào** trong 10 giây (tối đa 5 tầng). Đủ 5 tầng kích hoạt **`Eagle Guard`** giảm mạnh đòn đánh kế tiếp trong 10 giây (*giảm 90% với quái thường, 45% với boss, hồi 30 giây*).
 - **Nơi farm chuẩn:** Tập trung chạy **Hero's Realm** và **Sword Trial** đúng rương hệ Minh Kim để lấy đủ mốc 4+4 trước khi dồn đá tinh chỉnh.
@@ -51,9 +51,9 @@ summary: 'Hướng dẫn chuẩn Global 2.5 cho cặp Tích Cự Cửu Kiếm + 
 
 ### Kỳ Thuật (Mystic Skills) Khuyến Nghị
 
-- **Kỵ Long Hồi Mã (`Soaring Spin`):** Kỹ năng chèn nối nhịp tốt nhất, ít đứng khựng, cực hợp để áp sát và cắt hậu chiêu giữa các lần đổi Kiếm–Thương.
-- **Lăng Vân Đạp (`Cloud Steps`):** Vừa áp sát boss nhảy xa, vừa đạp bào nhanh thanh Khí (*Qi*) và nhảy né vùng AoE mặt đất.
-- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Tùy chọn dồn nổ bổ trợ (*Ignition + Drunken Haze*) lúc boss *Exhausted* khi đi solo hoặc tổ đội ít người dùng lửa. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Kỹ năng chèn nối nhịp tốt nhất, ít đứng khựng, cực hợp để áp sát và cắt hậu chiêu giữa các lần đổi Kiếm–Thương.
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Vừa áp sát boss nhảy xa, vừa đạp bào nhanh thanh Khí (*Qi*) và nhảy né vùng AoE mặt đất.
+- <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Tùy chọn dồn nổ bổ trợ (*Ignition + Drunken Haze*) lúc boss *Exhausted* khi đi solo hoặc tổ đội ít người dùng lửa. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái
 

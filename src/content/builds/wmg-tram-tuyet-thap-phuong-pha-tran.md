@@ -3,7 +3,7 @@ title: 'Giáo Án Liệt Thạch · Quân (Global 2.5): Trảm Tuyết Đao Phá
 date: 2026-12-26
 game: 'Where Winds Meet'
 role: 'DPS (Đỡ Đòn & Bùng Nổ · Liệt Thạch · Quân)'
-cover: '/images/posts/builds-liet-thach-tieu-ban-long-con.webp'
+cover: '/images/posts/builds-wmg-liet-thach-quan.webp'
 badge: 'Mới 2.5'
 tags: ['Where Winds Meet', 'Trảm Tuyết Đao Pháp', 'Thập Phương Phá Trận', 'Liệt Thạch', 'DPS', 'Global 2.5']
 summary: 'Build mới Global 2.5 cho cặp Hoành Đao + Mạc Đao (Snowparting Blade + Phalanxbane Blade): cách tích Đao Thế (Blade Momentum), chuyền Inner Passion qua lần đổi vũ khí và xả Burning Heart kèm viện binh An Tây Quân.'
@@ -30,19 +30,19 @@ summary: 'Build mới Global 2.5 cho cặp Hoành Đao + Mạc Đao (Snowparting
 
 | Tâm Pháp | Tên gốc CN | Vai trò |
 | :--- | :--- | :--- |
-| **`Frost-Clad Night`** | 雙天白夜 | Gia cường đòn nối `Snowbreak Spring` sau pha đỡ đòn / *Grave Frost*. |
-| **`Steadfast Devotion`** | 孤忠不辭 | Đẩy mạnh sát thương `Burning Heart` và binh sĩ An Tây. |
-| **`Throat-Piercing Art`** | 穿喉決 | Thưởng cho chuỗi combo biến chiêu và đòn hỗ trợ. |
-| **Dịch Thủy Ca (`Morale Chant`)** | 易水歌 | Tăng sát thương ổn định toàn diện. |
+| <img src="/images/wwm/companion/internal-arts/frost-clad-night.png" alt="Frost-Clad Night" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Frost-Clad Night`** | 雙天白夜 | Gia cường đòn nối `Snowbreak Spring` sau pha đỡ đòn / *Grave Frost*. |
+| <img src="/images/wwm/companion/internal-arts/steadfast-devotion.png" alt="Steadfast Devotion" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Steadfast Devotion`** | 孤忠不辭 | Đẩy mạnh sát thương `Burning Heart` và binh sĩ An Tây. |
+| <img src="/images/wwm/companion/internal-arts/throat-piercing-art.png" alt="Throat-Piercing Art" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**`Throat-Piercing Art`** | 穿喉決 | Thưởng cho chuỗi combo biến chiêu và đòn hỗ trợ. |
+| <img src="/images/wwm/companion/internal-arts/morale-chant.png" alt="Morale Chant" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Dịch Thủy Ca (`Morale Chant`)** | 易水歌 | Tăng sát thương ổn định toàn diện. |
 
 ### Trang Bị, Hiệu Ứng Bộ & Định Âm (Build Đồ)
 
-- **Bộ Vũ Khí — Đoạn Nhạc (`Shattered Ridge` / `Cleftpeak`):**
+- <img src="/images/wwm/companion/weapon-sets/shattered-ridge-set.png" alt="Shattered Ridge" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Vũ Khí — Đoạn Nhạc (`Shattered Ridge` / `Cleftpeak`):**
   - *2 món:* Tăng **Ngoại Công Tối Thiểu (`Min Physical Attack`)**.
   - *4 món:* **Đỡ Đòn (`Deflect`)** thành công hoặc đánh trúng boss kích hoạt *Shattered Ridge* trong 5 giây — tăng **+5% sát thương HP** và thêm **+5% sát thương cho đòn Biến Chiêu (`Varied Combo`) & Kỹ Năng Hỗ Trợ/Kích Hoạt** — sinh ra dành riêng cho nhịp *Deflect → Frozen Under Spring → Snowbreak Spring*.
 - **Bộ Phòng Cụ (chọn 1 trong 2 theo kỹ năng đỡ đòn):**
-  - **Bộ Huyền Giáp (`Obsidian Armor` — Ổn định trao đổi chiêu):** *2 món* tăng Phòng Thủ; *4 món* giảm **5% sát thương HP** khi đang có *Tenacity*, mỗi lần nhận đòn dưới *Tenacity* tích tầng giảm **2% tỉ lệ bị Crit & 1% tỉ lệ bị Ý Hội** (tối đa 5 tầng trong 5 giây).
-  - **Bộ Bước Lăng Ba (`Agile Steps` — Chuyên phản đòn):** *2 món* tăng **Max HP**; *4 món* khi **Đỡ Đòn thành công** giảm **20% toàn bộ sát thương nhận vào** trong 2 giây, cộng dồn tối đa **3 tầng** (hồi 60 giây).
+  - <img src="/images/wwm/companion/armor-sets/obsidian-armor-set.png" alt="Obsidian Armor" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Huyền Giáp (`Obsidian Armor` — Ổn định trao đổi chiêu):** *2 món* tăng Phòng Thủ; *4 món* giảm **5% sát thương HP** khi đang có *Tenacity*, mỗi lần nhận đòn dưới *Tenacity* tích tầng giảm **2% tỉ lệ bị Crit & 1% tỉ lệ bị Ý Hội** (tối đa 5 tầng trong 5 giây).
+  - <img src="/images/wwm/companion/armor-sets/agile-steps-set.png" alt="Agile Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Bộ Bước Lăng Ba (`Agile Steps` — Chuyên phản đòn):** *2 món* tăng **Max HP**; *4 món* khi **Đỡ Đòn thành công** giảm **20% toàn bộ sát thương nhận vào** trong 2 giây, cộng dồn tối đa **3 tầng** (hồi 60 giây).
 - **Nơi farm chuẩn:** Săn rương set *Shattered Ridge / Obsidian Armor* từ **Hero's Realm**, **Sword Trial** và khu vực **Dasan Pass**.
 - **Ưu tiên Tinh Chỉnh & Định Âm (Tuning / Attuning):**
   - **4 món Công (2 Vũ khí, Nhẫn/Bội, Ngọc Bài):** `Mẫn (Agility)` → `Công Liệt Thạch Tối Thiểu` → `Tỷ Lệ Bạo Kích` → `Ngoại Công (ưu tiên Min)` → `Kình (Power)` / `Tăng ST Tụ Lực & Biến Chiêu`.
@@ -50,10 +50,10 @@ summary: 'Build mới Global 2.5 cho cặp Hoành Đao + Mạc Đao (Snowparting
 
 ### Kỳ Thuật (Mystic Skills) Khuyến Nghị
 
-- **Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối nhịp nhanh sau khi xả *Burning Heart* hoặc lúc chờ hồi chiêu đòn áp sát.
-- **Lăng Vân Đạp (`Cloud Steps`):** Áp sát ngay khi boss nhảy xa và bào nhanh thanh Khí để mở cửa sổ *Exhausted* cho *Burning Heart*.
-- **Kim Chung Tráo (`Golden Body`):** Kết hợp cực tốt với *Tenacity* giúp bạn yên tâm hoàn tất cú gồng *Burning Heart* khi boss vung chiêu lớn.
-- **Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Tùy chọn dồn nổ phụ trong lúc boss *Exhausted* nếu còn dư thời gian. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
+- <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn nối nhịp nhanh sau khi xả *Burning Heart* hoặc lúc chờ hồi chiêu đòn áp sát.
+- <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Áp sát ngay khi boss nhảy xa và bào nhanh thanh Khí để mở cửa sổ *Exhausted* cho *Burning Heart*.
+- <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** Kết hợp cực tốt với *Tenacity* giúp bạn yên tâm hoàn tất cú gồng *Burning Heart* khi boss vung chiêu lớn.
+- <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Tùy chọn dồn nổ phụ trong lúc boss *Exhausted* nếu còn dư thời gian. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
 ## 3. Vòng Lặp Đánh Boss 7 Bước
 
