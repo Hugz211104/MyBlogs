@@ -88,6 +88,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           <button type="button" id="cd-reset-used" class="cd-reset-btn" title="Xóa lịch sử đã dùng trên trình duyệt">
             Đặt lại đã dùng
           </button>
+          <button type="button" id="cd-tour-btn" class="cd-reset-btn" title="Xem lại hướng dẫn khoanh vùng từng bước">
+            ? Hướng dẫn
+          </button>
         </div>
       </div>
     </header>
@@ -583,6 +586,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         cachedAt = data.cachedAt || '';
         isStale = Boolean(data.stale);
         render();
+        window.dispatchEvent(new CustomEvent('wwm-codes-ready'));
       } catch (err) {
         statusEl.textContent = err instanceof Error ? err.message : 'Không tải được danh sách code.';
       }
