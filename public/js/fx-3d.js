@@ -95,15 +95,18 @@
     }));
 
     const RAINBOW = ['#ff3b5c', '#ff9f1c', '#ffe600', '#22e58b', '#38bdf8', '#a855f7', '#f472b6'];
+    const TAUNTS = ['É né nè! 😜', 'Đuổi theo ta nào! ✨', 'Suýt trúng! 💨', 'Chậm quá! ⚡', 'Bắt đi bắt đi! 🌟'];
     const trails = [];
     const rings = [];
     const starbursts = [];
+    const edgeBeacons = [];
     const floatTexts = [];
     const cores = [];
     const coreImg = new Image();
     const jadeImg = new Image();
     let coreLoaded = false;
     let jadeLoaded = false;
+    let firstSpawnDone = false;
     coreImg.onload = () => {
       coreLoaded = true;
     };
@@ -120,23 +123,87 @@
       caughtJades = Number(localStorage.getItem('wwm_jades_caught') || 0) || 0;
     } catch {}
 
-    let nextCoreAt = performance.now() + 3000 + Math.random() * 2000;
+    let nextCoreAt = performance.now() + 2800 + Math.random() * 1400;
+
+    function launchCoreFromBeacon(b) {
+      const size = isMobile ? 54 : 68;
+      let x = b.x;
+      let y = b.y;
+      let vx = 0;
+      let vy = 0;
+      if (b.edge === 'left') {
+        x = size * 0.65;
+        vx = isMobile ? 3.8 : 5.2;
+        vy = (Math.random() - 0.5) * 3.2;
+      } else if (b.edge === 'right') {
+        x = cw - size * 0.65;
+        vx = -(isMobile ? 3.8 : 5.2);
+        vy = (Math.random() - 0.5) * 3.2;
+      } else {
+        y = size * 0.7;
+        vx = (Math.random() - 0.5) * 4.4;
+        vy = isMobile ? 3.6 : 4.6;
+      }
+      rings.push({ x, y, r: 10, maxR: 90, life: 1, decay: 0.025, color: '#fde047', width: 3, glow: true });
+      cores.push({
+        kind: 'core',
+        mode: 'chase',
+        x,
+        y,
+        baseY: y,
+        vx,
+        vy,
+        waveAmp: 0,
+        waveSpd: 0,
+        t: 0,
+        rot: 0,
+        vrot: 0.06,
+        size,
+        bounces: 0,
+        ttl: 560, // ~9.3s chase window before escape
+        maxTtl: 560,
+        dodges: 0,
+        dashCd: 0,
+        tauntCd: 0,
+        escaping: false,
+        escapeEdge: null,
+      });
+    }
 
     function spawnFloatingDrop() {
-      if ((!coreLoaded && !jadeLoaded) || cores.length >= 2) return;
-      // ~68% Echo Jade, ~32% rare Harmonic Core
-      const wantCore = Math.random() < 0.34;
+      if ((!coreLoaded && !jadeLoaded) || cores.length + edgeBeacons.length >= 2) return;
+      // First drop is always a Harmonic Core Edge-Blink Chase event; after that ~45% Core / ~55% Echo Jade
+      const wantCore = !firstSpawnDone || Math.random() < 0.45;
+      firstSpawnDone = true;
       const kind = wantCore && coreLoaded ? 'core' : jadeLoaded ? 'jade' : 'core';
-      const mode = Math.floor(Math.random() * 3); // 0: fly across, 1: diagonal comet drop, 2: bouncy fall
-      const baseSz = kind === 'core' ? (isMobile ? 50 : 64) : isMobile ? 44 : 56;
-      const size = baseSz + Math.random() * 18;
+
+      if (kind === 'core') {
+        // Trigger blinking edge warning beacon before Core darts onto screen!
+        const edges = ['left', 'right', 'top'];
+        const edge = edges[Math.floor(Math.random() * edges.length)];
+        const bx = edge === 'left' ? 0 : edge === 'right' ? cw : cw * (0.2 + Math.random() * 0.6);
+        const by = edge === 'top' ? 0 : ch * (0.2 + Math.random() * 0.56);
+        edgeBeacons.push({
+          type: 'peek',
+          edge,
+          x: bx,
+          y: by,
+          life: 1,
+          decay: 0.0092, // ~1.8s blinking warning
+          phase: 0,
+        });
+        return;
+      }
+
+      // Echo Jade: chill glide / comet / bounce drop
+      const mode = Math.floor(Math.random() * 3);
+      const size = (isMobile ? 44 : 56) + Math.random() * 16;
       const fromLeft = Math.random() > 0.5;
 
       if (mode === 0) {
-        // Glide horizontally across the screen with gentle sine wave
         const spd = (isMobile ? 2.4 : 3.2) + Math.random() * 1.8;
         cores.push({
-          kind,
+          kind: 'jade',
           mode,
           x: fromLeft ? -size : cw + size,
           y: ch * (0.16 + Math.random() * 0.58),
@@ -153,11 +220,10 @@
         });
         cores[cores.length - 1].baseY = cores[cores.length - 1].y;
       } else if (mode === 1) {
-        // Diagonal comet fall from top
         const spdX = ((isMobile ? 1.8 : 2.6) + Math.random() * 2.2) * (fromLeft ? 1 : -1);
         const spdY = (isMobile ? 2.4 : 3.0) + Math.random() * 1.8;
         cores.push({
-          kind,
+          kind: 'jade',
           mode,
           x: fromLeft ? cw * (0.08 + Math.random() * 0.45) : cw * (0.45 + Math.random() * 0.45),
           y: -size,
@@ -173,10 +239,9 @@
           bounces: 0,
         });
       } else {
-        // Playful drop & bounce along bottom edge
         const spdX = ((isMobile ? 2.5 : 3.4) + Math.random() * 1.6) * (fromLeft ? 1 : -1);
         cores.push({
-          kind,
+          kind: 'jade',
           mode,
           x: fromLeft ? -size * 0.5 : cw + size * 0.5,
           y: ch * (0.12 + Math.random() * 0.24),
@@ -530,11 +595,211 @@
         ctx.restore();
       }
 
-      // Update & draw flying/falling Harmonic Cores with iridescent aura & sparkles
+      // Draw blinking screen-edge warning & escape portal beacons!
+      for (let i = edgeBeacons.length - 1; i >= 0; i--) {
+        const b = edgeBeacons[i];
+        b.phase += 0.22;
+        b.life -= b.decay;
+        const blink = 0.4 + 0.6 * Math.abs(Math.sin(b.phase));
+        const isEscape = b.type === 'escape';
+        const colA = isEscape ? '#f472b6' : '#fde047';
+        const colB = isEscape ? '#38bdf8' : '#5eead4';
+
+        ctx.save();
+        // Blinking neon rim glow strip along screen border
+        let gx = b.x;
+        let gy = b.y;
+        const rad = isEscape ? 115 : 105;
+        const rg = ctx.createRadialGradient(gx, gy, 8, gx, gy, rad);
+        rg.addColorStop(0, isEscape ? `rgba(244, 114, 182, ${0.85 * blink * b.life})` : `rgba(253, 224, 71, ${0.85 * blink})`);
+        rg.addColorStop(0.45, isEscape ? `rgba(56, 189, 248, ${0.42 * blink * b.life})` : `rgba(244, 114, 182, ${0.38 * blink})`);
+        rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(gx, gy, rad, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Peeking half-Core + blinking chevron + label right at the rim
+        if (!isEscape && coreLoaded) {
+          const peekDist = 14 + Math.sin(b.phase * 1.4) * 10;
+          const px = b.edge === 'left' ? peekDist : b.edge === 'right' ? cw - peekDist : b.x;
+          const py = b.edge === 'top' ? peekDist : b.y;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(b.phase * 0.4);
+          ctx.globalAlpha = 0.72 + 0.28 * blink;
+          ctx.drawImage(coreImg, -22, -22, 44, 44);
+          ctx.restore();
+
+          // Blinking edge label + arrow
+          const tx = b.edge === 'left' ? 78 : b.edge === 'right' ? cw - 78 : Math.min(cw - 90, Math.max(90, b.x));
+          const ty = b.edge === 'top' ? 58 : b.y + 4;
+          const arrow = b.edge === 'left' ? '▶▶ CORE!' : b.edge === 'right' ? 'CORE! ◀◀' : '▼▼ CORE!';
+          ctx.font = '800 13px "Segoe UI", system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.globalAlpha = 0.55 + 0.45 * blink;
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(7, 11, 16, 0.88)';
+          ctx.strokeText(arrow, tx, ty);
+          ctx.fillStyle = blink > 0.7 ? colA : colB;
+          ctx.shadowColor = colA;
+          ctx.shadowBlur = 12;
+          ctx.fillText(arrow, tx, ty);
+        } else if (isEscape) {
+          // Blinking warp portal ring at escape edge
+          ctx.beginPath();
+          ctx.arc(gx, gy, 24 + (1 - b.life) * 58, 0, Math.PI * 2);
+          ctx.strokeStyle = colA;
+          ctx.lineWidth = 3.5;
+          ctx.globalAlpha = b.life * blink;
+          ctx.shadowColor = colB;
+          ctx.shadowBlur = 16;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        if (b.life <= 0) {
+          edgeBeacons.splice(i, 1);
+          if (!isEscape) launchCoreFromBeacon(b);
+        }
+      }
+
+      // Update & draw flying/chasing Harmonic Cores & Echo Jades
       for (let i = cores.length - 1; i >= 0; i--) {
         const c = cores[i];
         c.rot += c.vrot;
-        if (c.mode === 0) {
+
+        if (c.kind === 'core' && c.mode === 'chase') {
+          c.ttl -= 1;
+          if (c.dashCd > 0) c.dashCd -= 1;
+          if (c.tauntCd > 0) c.tauntCd -= 1;
+
+          // Escape trigger when chase timer runs out!
+          if (!c.escaping && c.ttl <= 0) {
+            c.escaping = true;
+            const dL = c.x;
+            const dR = cw - c.x;
+            const dT = c.y;
+            if (dL <= dR && dL <= dT) c.escapeEdge = 'left';
+            else if (dR <= dL && dR <= dT) c.escapeEdge = 'right';
+            else c.escapeEdge = 'top';
+
+            floatTexts.push({
+              x: Math.min(cw - 95, Math.max(95, c.x)),
+              y: Math.max(36, c.y - 24),
+              text: '💨 Bái bai nha!',
+              color: '#f472b6',
+              glow: 'rgba(244, 114, 182, 0.9)',
+              life: 0.95,
+            });
+          }
+
+          if (c.escaping) {
+            // Hyper-dash out through nearest edge!
+            const tx = c.escapeEdge === 'left' ? -c.size * 2 : c.escapeEdge === 'right' ? cw + c.size * 2 : c.x;
+            const ty = c.escapeEdge === 'top' ? -c.size * 2 : c.y;
+            const ang = Math.atan2(ty - c.y, tx - c.x);
+            c.vx += (Math.cos(ang) * 12.5 - c.vx) * 0.18;
+            c.vy += (Math.sin(ang) * 12.5 - c.vy) * 0.18;
+            c.vrot = 0.24;
+            c.x += c.vx;
+            c.y += c.vy;
+
+            // Check border crossing -> Escape Portal Flash + Escaped message!
+            if (c.x < -c.size * 0.5 || c.x > cw + c.size * 0.5 || c.y < -c.size * 0.5) {
+              const ex = Math.min(cw, Math.max(0, c.x));
+              const ey = Math.min(ch - 30, Math.max(20, c.y));
+              edgeBeacons.push({ type: 'escape', edge: c.escapeEdge, x: ex, y: ey, life: 1, decay: 0.022, phase: 0 });
+              floatTexts.push({
+                x: Math.min(cw - 125, Math.max(125, ex)),
+                y: Math.min(ch - 40, Math.max(48, ey)),
+                text: '💨 Core trốn thoát rồi!',
+                color: '#fda4af',
+                glow: 'rgba(244, 114, 182, 0.95)',
+                life: 1.15,
+              });
+              cores.splice(i, 1);
+              continue;
+            }
+          } else {
+            // Active Chase & Dodge AI!
+            const pad = c.size * 0.72;
+            const distMouse = mx > 0 ? Math.hypot(c.x - mx, c.y - my) : 9999;
+            // Core tires slightly over time so skilled players can catch it!
+            const fatigue = Math.max(0.68, 1 - c.dodges * 0.045);
+            const maxSpd = (isMobile ? 4.8 : 7.2) * fatigue;
+
+            if (distMouse < 160) {
+              const fleeAng = Math.atan2(c.y - my, c.x - mx) + (c.dodges % 2 === 0 ? 0.32 : -0.32);
+              const boost = c.dashCd <= 0 ? 1.55 : 0.65;
+              c.vx += Math.cos(fleeAng) * boost;
+              c.vy += Math.sin(fleeAng) * boost;
+              c.vrot = (c.vx >= 0 ? 1 : -1) * 0.16;
+
+              if (c.dashCd <= 0) {
+                c.dashCd = 26;
+                c.dodges += 1;
+                rings.push({ x: c.x, y: c.y, r: 8, maxR: 58, life: 0.85, decay: 0.04, color: '#fde047', width: 2.5, glow: true });
+              }
+              if (c.tauntCd <= 0) {
+                c.tauntCd = 115;
+                floatTexts.push({
+                  x: Math.min(cw - 95, Math.max(95, c.x)),
+                  y: Math.max(36, c.y - c.size * 0.65),
+                  text: TAUNTS[Math.floor(Math.random() * TAUNTS.length)],
+                  color: '#fef08a',
+                  glow: 'rgba(250, 204, 21, 0.85)',
+                  life: 0.85,
+                });
+              }
+            } else {
+              // Playful drift + subtle bobbing while teasing player
+              c.vx += (Math.random() - 0.5) * 0.24;
+              c.vy += (Math.random() - 0.5) * 0.24;
+              c.vx *= 0.985;
+              c.vy *= 0.985;
+              c.vrot += ((c.vx >= 0 ? 0.055 : -0.055) - c.vrot) * 0.08;
+            }
+
+            const curSpd = Math.hypot(c.vx, c.vy);
+            if (curSpd > maxSpd) {
+              c.vx = (c.vx / curSpd) * maxSpd;
+              c.vy = (c.vy / curSpd) * maxSpd;
+            } else if (curSpd < 1.6) {
+              c.vx *= 1.06;
+              c.vy *= 1.06;
+            }
+
+            c.x += c.vx;
+            c.y += c.vy;
+
+            // Bounce cleanly off all 4 screen borders with edge sparks
+            let bounced = false;
+            if (c.x < pad) { c.x = pad; c.vx = Math.abs(c.vx) * 0.95 + 1.2; bounced = true; }
+            else if (c.x > cw - pad) { c.x = cw - pad; c.vx = -Math.abs(c.vx) * 0.95 - 1.2; bounced = true; }
+            if (c.y < pad + 48) { c.y = pad + 48; c.vy = Math.abs(c.vy) * 0.95 + 1.0; bounced = true; }
+            else if (c.y > ch - pad) { c.y = ch - pad; c.vy = -Math.abs(c.vy) * 0.95 - 1.0; bounced = true; }
+            if (bounced) {
+              rings.push({ x: c.x, y: c.y, r: 6, maxR: 46, life: 0.75, decay: 0.045, color: '#38bdf8', width: 2, glow: true });
+            }
+
+            // Blinking edge rim hint whenever Core is near left/right/top edge
+            const nearRim = c.x < 120 || c.x > cw - 120 || c.y < 120;
+            if (nearRim) {
+              const ex = c.x < 120 ? 0 : c.x > cw - 120 ? cw : c.x;
+              const ey = c.y < 120 && c.x >= 120 && c.x <= cw - 120 ? 0 : c.y;
+              const pulse = 0.35 + 0.45 * Math.abs(Math.sin(now * 0.012));
+              const rimGrad = ctx.createRadialGradient(ex, ey, 4, ex, ey, 90);
+              rimGrad.addColorStop(0, `rgba(253, 224, 71, ${pulse})`);
+              rimGrad.addColorStop(0.5, `rgba(244, 114, 182, ${pulse * 0.4})`);
+              rimGrad.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = rimGrad;
+              ctx.beginPath();
+              ctx.arc(ex, ey, 90, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else if (c.mode === 0) {
           c.t += c.waveSpd;
           c.x += c.vx;
           c.y = c.baseY + Math.sin(c.t) * c.waveAmp;
@@ -553,26 +818,30 @@
           }
         }
 
-        // Emit pastel iridescent stardust behind the orb
-        if (Math.random() < 0.72 && trails.length < 130) {
+        // Emit bright trail behind orb (rainbow warp trail while escaping!)
+        if (Math.random() < (c.escaping ? 0.98 : 0.78) && trails.length < 180) {
           trails.push({
-            x: c.x + (Math.random() - 0.5) * c.size * 0.45,
-            y: c.y + (Math.random() - 0.5) * c.size * 0.45,
-            vx: -c.vx * 0.25 + (Math.random() - 0.5) * 0.9,
-            vy: -c.vy * 0.2 + (Math.random() - 0.5) * 0.9,
-            r: 2.0 + Math.random() * 2.6,
+            x: c.x + (Math.random() - 0.5) * c.size * 0.4,
+            y: c.y + (Math.random() - 0.5) * c.size * 0.4,
+            px: c.x,
+            py: c.y,
+            vx: -c.vx * 0.28 + (Math.random() - 0.5) * 1.1,
+            vy: -c.vy * 0.24 + (Math.random() - 0.5) * 1.1,
+            r: (c.escaping ? 3.2 : 2.1) + Math.random() * 2.5,
             life: 1,
-            decay: 0.026 + Math.random() * 0.02,
+            decay: c.escaping ? 0.022 : 0.028,
+            color: c.kind === 'core' ? RAINBOW[Math.floor(Math.random() * RAINBOW.length)] : undefined,
             ci: Math.floor(Math.random() * 5),
+            comet: Boolean(c.escaping),
           });
         }
 
-        // Soft glowing halo behind the orb/jade
-        const haloR = c.size * 0.85;
+        // Soft glowing halo + chase countdown ring around Harmonic Core
+        const haloR = c.size * 0.88;
         const grad = ctx.createRadialGradient(c.x, c.y, c.size * 0.18, c.x, c.y, haloR);
         if (c.kind === 'core') {
-          grad.addColorStop(0, 'rgba(244, 114, 182, 0.36)');
-          grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.22)');
+          grad.addColorStop(0, c.escaping ? 'rgba(255, 59, 92, 0.55)' : 'rgba(244, 114, 182, 0.42)');
+          grad.addColorStop(0.5, 'rgba(94, 234, 212, 0.24)');
           grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
         } else {
           grad.addColorStop(0, 'rgba(52, 211, 153, 0.38)');
@@ -580,22 +849,38 @@
           grad.addColorStop(1, 'rgba(52, 211, 153, 0)');
         }
         ctx.fillStyle = grad;
-        ctx.globalAlpha = 0.92;
+        ctx.globalAlpha = 0.94;
         ctx.beginPath();
         ctx.arc(c.x, c.y, haloR, 0, Math.PI * 2);
         ctx.fill();
+
+        // Draw subtle golden countdown arc around chasing Core (blinks fast in last 2.5s!)
+        if (c.kind === 'core' && c.mode === 'chase' && !c.escaping && c.maxTtl) {
+          const frac = Math.max(0, c.ttl / c.maxTtl);
+          const urgent = frac < 0.28;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.size * 0.62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+          ctx.strokeStyle = urgent ? '#fb7185' : '#fde047';
+          ctx.lineWidth = 2.6;
+          ctx.globalAlpha = urgent ? 0.5 + 0.5 * Math.abs(Math.sin(now * 0.02)) : 0.72;
+          ctx.shadowColor = urgent ? '#fb7185' : '#fde047';
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+          ctx.restore();
+        }
 
         // Draw spinning Harmonic Core or Echo Jade
         const img = c.kind === 'core' ? coreImg : jadeImg;
         ctx.save();
         ctx.translate(c.x, c.y);
         ctx.rotate(c.rot);
-        ctx.globalAlpha = 0.96;
+        ctx.globalAlpha = 0.97;
         ctx.drawImage(img, -c.size / 2, -c.size / 2, c.size, c.size);
         ctx.restore();
 
-        // Despawn once fully off-screen
-        if (c.x < -c.size * 1.8 || c.x > cw + c.size * 1.8 || c.y > ch + c.size * 1.8) {
+        // Despawn Echo Jade once off-screen
+        if (c.kind !== 'core' && (c.x < -c.size * 1.8 || c.x > cw + c.size * 1.8 || c.y > ch + c.size * 1.8)) {
           cores.splice(i, 1);
         }
       }
