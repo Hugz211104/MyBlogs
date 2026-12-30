@@ -55,6 +55,8 @@ summary: 'Build mới Global 2.5 cho cặp Hoành Đao + Mạc Đao (Snowparting
 - <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** Kết hợp cực tốt với *Tenacity* giúp bạn yên tâm hoàn tất cú gồng *Burning Heart* khi boss vung chiêu lớn.
 - <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Tùy chọn dồn nổ phụ trong lúc boss *Exhausted* nếu còn dư thời gian. *(Xem thêm tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
+![Liệt Thạch Quân — thân pháp tung đòn giữa không trung trước trăng tròn đêm trường](/images/wwm/showcase/liet-thach-quan-moon.webp)
+
 ## 3. Vòng Lặp Đánh Boss 7 Bước
 
 1. **Mở cả hai môn võ học** trước khi đầu tư trang bị.

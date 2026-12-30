@@ -54,6 +54,8 @@ Cặp **Ô – Quạt** phát huy sức mạnh ở tầm trung/xa: **Cửu Trùn
 - <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Phá Khí boss và đổi vị trí linh hoạt khỏi vùng sát thương mặt đất.
 - <img src="/images/wwm/companion/mystic-arts/golden-body.png" alt="Golden Body" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kim Chung Tráo (`Golden Body`):** Phòng bị những pha boss ép sát khi bạn vừa đáp đất sau *Spring Away*. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
+![Khiên Ti Ngọc — Quạt ánh lam vàng kiểm soát tầm xa trong sảnh đèn lồng](/images/wwm/showcase/khien-ti-ngoc-fan.webp)
+
 ## 4. Vòng Lặp 7 Bước
 
 1. **Mở đầy đủ nút võ học 3 & 7** cho cả Ô và Quạt.

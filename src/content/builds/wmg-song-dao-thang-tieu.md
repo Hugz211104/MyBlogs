@@ -49,6 +49,8 @@ Cơ chế cốt lõi của cặp **Song Đao – Thằng Tiêu** là phối hợ
 - <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Phá nhanh thanh Khí đưa boss xuống dưới mốc **40% Khí** sớm nhất để kích hoạt trọn vẹn bonus 4 món *Swallowcall*.
 - <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Dồn sát thương cực mạnh trong pha boss *Exhausted* khi chuỗi chuột đang hồi chiêu. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
+![Phá Trúc Phong — Song Đao ánh lam trong đình gỗ về đêm sẵn sàng xả chuỗi đánh nhanh](/images/wwm/showcase/pha-truc-phong-twinblades.webp)
+
 ## 3. Vòng Lặp Áp Lực 7 Bước
 
 1. **Mở đầy đủ nút võ học 3 & 7** để có *Flamelash* và *Calamity's Greed*.

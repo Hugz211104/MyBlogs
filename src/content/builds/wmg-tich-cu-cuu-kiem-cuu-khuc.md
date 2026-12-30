@@ -55,6 +55,8 @@ summary: 'Hướng dẫn chuẩn Global 2.5 cho cặp Tích Cự Cửu Kiếm + 
 - <img src="/images/wwm/companion/mystic-arts/cloud-steps.png" alt="Cloud Steps" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Lăng Vân Đạp (`Cloud Steps`):** Vừa áp sát boss nhảy xa, vừa đạp bào nhanh thanh Khí (*Qi*) và nhảy né vùng AoE mặt đất.
 - <img src="/images/wwm/companion/mystic-arts/dragon-s-breath.png" alt="Dragon's Breath" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thần Long Thổ Hỏa (`Dragon's Breath`) + Thái Bạch Túy Nguyệt (`Drunken Poet`):** Tùy chọn dồn nổ bổ trợ (*Ignition + Drunken Haze*) lúc boss *Exhausted* khi đi solo hoặc tổ đội ít người dùng lửa. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
+![Minh Kim Ảnh thực chiến — sóng kiếm khí đỏ thẫm tích và kích nổ Chảy Máu trong đêm](/images/wwm/showcase/minh-kim-anh-combat.webp)
+
 ## 3. Vòng Lặp 7 Bước Theo Trạng Thái
 
 1. **Trang bị đủ bộ kỹ năng Minh Kim · Ảnh**: Mở ít nhất nút võ học thứ 3 và thứ 7 để có đầy đủ *Second Track Slash*, *Inner Balance Strike III*, *Drifting Thrust* và *Sweep All*.

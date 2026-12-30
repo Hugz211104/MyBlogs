@@ -55,6 +55,8 @@ Cặp **Thương – Mạc Đao** chia sẻ chung thanh tài nguyên **Chiến �
 - <img src="/images/wwm/companion/mystic-arts/tai-chi.png" alt="Tai Chi" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Thái Cực (`Tai Chi`):** Kéo/ném quái con gom tụ về 1 điểm cho DPS xả AOE mà không phải đốt *Chiến Ý* vào *Sunrush Gale*.
 - <img src="/images/wwm/companion/mystic-arts/soaring-spin.png" alt="Soaring Spin" width="26" height="26" class="wwm-ico" loading="lazy" decoding="async" />**Kỵ Long Hồi Mã (`Soaring Spin`):** Chèn thêm sát thương & giữ áp lực thù hận trong lúc chờ hồi chiêu Thương–Đao. *(Xem cách mở khóa tại [Danh sách Kỳ Thuật](/builds/mystic-skills)).*
 
+![Liệt Thạch Uy thực chiến — uy lực đòn tụ lực đập đất giữ thù hận trước thềm đá](/images/wwm/showcase/liet-thach-uy-combat.webp)
+
 ## 4. Ưu Tiên 7 Bước Khi Tank Boss
 
 1. **Mở đủ bộ kỹ năng tụ lực và kỹ năng đặc biệt** của cả Thương và Đao.
