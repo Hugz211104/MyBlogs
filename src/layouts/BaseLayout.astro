@@ -171,11 +171,14 @@ const fullOgImage = new URL(ogImage, SITE.url).href;
   </head>
   <body class:list={[{ 'flow-page': !home }]}>
     <div class="fx-scroll-bar" aria-hidden="true"></div>
+    <div class="fx-cyber-grid" aria-hidden="true"></div>
     <div class="fx-ambient-orbs" aria-hidden="true">
       <span class="fx-orb fx-orb--1"></span>
       <span class="fx-orb fx-orb--2"></span>
       <span class="fx-orb fx-orb--3"></span>
+      <span class="fx-orb fx-orb--4"></span>
     </div>
+    <canvas id="fx-2d-canvas" class="fx-2d-canvas" aria-hidden="true"></canvas>
     <Header />
 
     {

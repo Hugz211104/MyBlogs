@@ -1,4 +1,4 @@
-<!-- Interactive Three.js 3D Wuxia Astrolabe + Flowing Mist Particle Field -->
+<!-- Interactive Three.js 3D Cyber-Wuxia Celestial Astrolabe, Crystal Orbits, Meteors & Shockwave -->
 <div class="fx-three-wrap" aria-hidden="true">
   <canvas id="fx-three-canvas" class="fx-three-canvas"></canvas>
   <div class="fx-three-vignette"></div>
@@ -24,7 +24,7 @@
         powerPreference: 'high-performance',
       });
     } catch {
-      return; // Graceful fallback if WebGL is disabled
+      return;
     }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -35,37 +35,39 @@
     const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
     camera.position.set(0, 0, 9.5);
 
-    // Read theme palette dynamically
     function getThemeColors() {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       return isLight
         ? {
-            primary: 0x1f2de6,
-            secondary: 0x0ea5e9,
-            accent: 0x4f46e5,
-            particleA: 0x1f2de6,
-            particleB: 0x0ea5e9,
-            wireOp: 0.24,
-            ringOp: 0.34,
-            coreOp: 0.14,
-            partOp: 0.55,
-          }
-        : {
-            primary: 0x9fc7b8,
-            secondary: 0xd9b15f,
-            accent: 0x52b788,
-            particleA: 0x9fc7b8,
-            particleB: 0xe8c67a,
+            primary: 0x2563eb,
+            secondary: 0xf59e0b,
+            tertiary: 0x06b6d4,
+            prism: 0xec4899,
+            particleA: 0x2563eb,
+            particleB: 0x06b6d4,
+            particleC: 0xf59e0b,
             wireOp: 0.34,
             ringOp: 0.48,
-            coreOp: 0.18,
-            partOp: 0.85,
+            coreOp: 0.24,
+            partOp: 0.72,
+          }
+        : {
+            primary: 0x5eead4,
+            secondary: 0xf5c46b,
+            tertiary: 0x38bdf8,
+            prism: 0xf472b6,
+            particleA: 0x5eead4,
+            particleB: 0xf5c46b,
+            particleC: 0x38bdf8,
+            wireOp: 0.46,
+            ringOp: 0.68,
+            coreOp: 0.3,
+            partOp: 0.95,
           };
     }
 
     let palette = getThemeColors();
 
-    // Soft radial glow sprite texture for crisp floating particles
     function createGlowTexture(): THREE.CanvasTexture {
       const size = 64;
       const c = document.createElement('canvas');
@@ -74,8 +76,8 @@
       const ctx = c.getContext('2d')!;
       const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
       g.addColorStop(0, 'rgba(255,255,255,1)');
-      g.addColorStop(0.28, 'rgba(255,255,255,0.65)');
-      g.addColorStop(0.65, 'rgba(255,255,255,0.14)');
+      g.addColorStop(0.24, 'rgba(255,255,255,0.8)');
+      g.addColorStop(0.58, 'rgba(255,255,255,0.2)');
       g.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, size, size);
@@ -84,12 +86,11 @@
       return tex;
     }
 
-    // Centerpiece 3D Group (positioned elegantly behind the right collage on desktop)
     const astrolabe = new THREE.Group();
     scene.add(astrolabe);
 
-    // 1. Sculpted wireframe Torus Knot (celestial jade silk ribbon)
-    const knotGeo = new THREE.TorusKnotGeometry(1.75, 0.32, 128, 18, 2, 3);
+    // 1. Sculpted holographic Torus Knot
+    const knotGeo = new THREE.TorusKnotGeometry(1.72, 0.34, 144, 20, 2, 3);
     const knotMat = new THREE.MeshBasicMaterial({
       color: palette.primary,
       wireframe: true,
@@ -101,21 +102,21 @@
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
     astrolabe.add(knotMesh);
 
-    // 2. Inner luminous crystalline Icosahedron core
-    const coreGeo = new THREE.IcosahedronGeometry(1.05, 1);
+    // 2. Dual-layer crystalline core
+    const coreGeo = new THREE.IcosahedronGeometry(1.06, 1);
     const coreMat = new THREE.MeshBasicMaterial({
       color: palette.secondary,
       wireframe: true,
       transparent: true,
-      opacity: palette.ringOp * 0.85,
+      opacity: palette.ringOp * 0.9,
       depthWrite: false,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     astrolabe.add(coreMesh);
 
-    const coreFillGeo = new THREE.OctahedronGeometry(0.65, 0);
+    const coreFillGeo = new THREE.OctahedronGeometry(0.68, 0);
     const coreFillMat = new THREE.MeshBasicMaterial({
-      color: palette.secondary,
+      color: palette.prism,
       transparent: true,
       opacity: palette.coreOp,
       depthWrite: false,
@@ -124,63 +125,115 @@
     const coreFill = new THREE.Mesh(coreFillGeo, coreFillMat);
     astrolabe.add(coreFill);
 
-    // 3. Dual Gyroscopic Orbital Rings
-    const ring1Geo = new THREE.TorusGeometry(2.85, 0.018, 16, 128);
+    // 3. Triple Gyroscopic Neon Rings
     const ring1Mat = new THREE.MeshBasicMaterial({
       color: palette.secondary,
       transparent: true,
       opacity: palette.ringOp,
       depthWrite: false,
     });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI * 0.36;
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.022, 16, 128), ring1Mat);
+    ring1.rotation.x = Math.PI * 0.35;
     astrolabe.add(ring1);
 
-    const ring2Geo = new THREE.TorusGeometry(3.45, 0.012, 16, 128);
     const ring2Mat = new THREE.MeshBasicMaterial({
-      color: palette.primary,
+      color: palette.tertiary,
       transparent: true,
-      opacity: palette.ringOp * 0.72,
+      opacity: palette.ringOp * 0.85,
       depthWrite: false,
     });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.x = Math.PI * 0.56;
-    ring2.rotation.y = Math.PI * 0.22;
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.35, 0.016, 16, 128), ring2Mat);
+    ring2.rotation.x = Math.PI * 0.58;
+    ring2.rotation.y = Math.PI * 0.24;
     astrolabe.add(ring2);
 
-    // 4. Orbiting golden/jade satellite nodes on the rings
-    const nodeGeo = new THREE.SphereGeometry(0.065, 12, 12);
+    const ring3Mat = new THREE.MeshBasicMaterial({
+      color: palette.prism,
+      transparent: true,
+      opacity: palette.ringOp * 0.62,
+      depthWrite: false,
+    });
+    const ring3 = new THREE.Mesh(new THREE.TorusGeometry(3.95, 0.012, 16, 128), ring3Mat);
+    ring3.rotation.x = Math.PI * 0.18;
+    ring3.rotation.y = -Math.PI * 0.32;
+    astrolabe.add(ring3);
+
+    // 4. Orbiting glowing satellite nodes
+    const nodeGeo = new THREE.SphereGeometry(0.08, 12, 12);
     const nodeMat1 = new THREE.MeshBasicMaterial({ color: palette.secondary });
-    const nodeMat2 = new THREE.MeshBasicMaterial({ color: palette.primary });
+    const nodeMat2 = new THREE.MeshBasicMaterial({ color: palette.tertiary });
+    const nodeMat3 = new THREE.MeshBasicMaterial({ color: palette.prism });
     const sat1 = new THREE.Mesh(nodeGeo, nodeMat1);
-    sat1.position.set(2.85, 0, 0);
+    sat1.position.set(2.75, 0, 0);
     ring1.add(sat1);
     const sat2 = new THREE.Mesh(nodeGeo, nodeMat2);
-    sat2.position.set(-3.45, 0, 0);
+    sat2.position.set(-3.35, 0, 0);
     ring2.add(sat2);
+    const sat3 = new THREE.Mesh(nodeGeo, nodeMat3);
+    sat3.position.set(0, 3.95, 0);
+    ring3.add(sat3);
 
-    // 5. Flowing 3D Mist / Starfield Particles across the hero
+    // 5. 14 Orbiting 3D Floating Crystal Shards
     const isMobile = window.innerWidth < 768;
-    const count = isMobile ? 320 : 680;
+    const shardGroup = new THREE.Group();
+    astrolabe.add(shardGroup);
+    const shardGeo = new THREE.OctahedronGeometry(0.14, 0);
+    const shardMats = [
+      new THREE.MeshBasicMaterial({ color: palette.primary, wireframe: true, transparent: true, opacity: 0.72 }),
+      new THREE.MeshBasicMaterial({ color: palette.secondary, wireframe: true, transparent: true, opacity: 0.78 }),
+      new THREE.MeshBasicMaterial({ color: palette.prism, wireframe: true, transparent: true, opacity: 0.7 }),
+    ];
+    const shards: { mesh: THREE.Mesh; radius: number; speed: number; phase: number; yAmp: number }[] = [];
+    const shardCount = isMobile ? 8 : 14;
+    for (let i = 0; i < shardCount; i++) {
+      const m = new THREE.Mesh(shardGeo, shardMats[i % shardMats.length]);
+      const sc = 0.65 + Math.random() * 1.15;
+      m.scale.set(sc * 0.7, sc * 1.5, sc * 0.7);
+      shardGroup.add(m);
+      shards.push({
+        mesh: m,
+        radius: 2.3 + Math.random() * 2.5,
+        speed: (0.28 + Math.random() * 0.42) * (i % 2 === 0 ? 1 : -1),
+        phase: (i / shardCount) * Math.PI * 2,
+        yAmp: 0.6 + Math.random() * 1.2,
+      });
+    }
+
+    // 6. Click-to-Pulse 3D Shockwave Ring
+    const pulseGeo = new THREE.TorusGeometry(1.1, 0.04, 12, 96);
+    const pulseMat = new THREE.MeshBasicMaterial({
+      color: palette.tertiary,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const pulseRing = new THREE.Mesh(pulseGeo, pulseMat);
+    astrolabe.add(pulseRing);
+    let pulseProgress = 1;
+
+    // 7. Flowing 3D Multicolor Starfield / Embers
+    const count = isMobile ? 420 : 920;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const baseY = new Float32Array(count);
     const phases = new Float32Array(count);
     const colA = new THREE.Color(palette.particleA);
     const colB = new THREE.Color(palette.particleB);
+    const colC = new THREE.Color(palette.particleC);
 
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
-      const spreadX = (Math.random() - 0.5) * 20;
-      const spreadY = (Math.random() - 0.5) * 11;
-      const spreadZ = (Math.random() - 0.5) * 9 - 1.5;
+      const spreadX = (Math.random() - 0.5) * 22;
+      const spreadY = (Math.random() - 0.5) * 12;
+      const spreadZ = (Math.random() - 0.5) * 10 - 1.5;
       positions[i3] = spreadX;
       positions[i3 + 1] = spreadY;
       positions[i3 + 2] = spreadZ;
       baseY[i] = spreadY;
       phases[i] = Math.random() * Math.PI * 2;
 
-      const mix = Math.random() > 0.32 ? colA : colB;
+      const mix = i % 3 === 0 ? colB : i % 3 === 1 ? colA : colC;
       colors[i3] = mix.r;
       colors[i3 + 1] = mix.g;
       colors[i3 + 2] = mix.b;
@@ -192,7 +245,7 @@
 
     const glowTex = createGlowTexture();
     const partMat = new THREE.PointsMaterial({
-      size: isMobile ? 0.16 : 0.18,
+      size: isMobile ? 0.19 : 0.22,
       map: glowTex,
       vertexColors: true,
       transparent: true,
@@ -203,13 +256,33 @@
     const particles = new THREE.Points(partGeo, partMat);
     scene.add(particles);
 
-    // 6. Subtle flowing 3D silk wave mesh underneath
-    const waveGeo = new THREE.PlaneGeometry(24, 10, 42, 18);
+    // 8. 3D Shooting Energy Meteors
+    const meteorCount = isMobile ? 3 : 6;
+    const meteors: { line: THREE.Line; mat: THREE.LineBasicMaterial; speed: number; resetAt: number }[] = [];
+    for (let i = 0; i < meteorCount; i++) {
+      const mGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(-1.3, 0.55, 0),
+      ]);
+      const mMat = new THREE.LineBasicMaterial({
+        color: i % 2 === 0 ? palette.secondary : palette.tertiary,
+        transparent: true,
+        opacity: 0.7,
+        blending: THREE.AdditiveBlending,
+      });
+      const line = new THREE.Line(mGeo, mMat);
+      line.position.set((Math.random() - 0.5) * 18, 4 + Math.random() * 6, -3 - Math.random() * 3);
+      scene.add(line);
+      meteors.push({ line, mat: mMat, speed: 6 + Math.random() * 6, resetAt: -8 - Math.random() * 5 });
+    }
+
+    // 9. Rippling 3D Neon Silk Wave Floor
+    const waveGeo = new THREE.PlaneGeometry(26, 12, 48, 22);
     const waveMat = new THREE.MeshBasicMaterial({
       color: palette.primary,
       wireframe: true,
       transparent: true,
-      opacity: palette.wireOp * 0.28,
+      opacity: palette.wireOp * 0.34,
       depthWrite: false,
     });
     const waveMesh = new THREE.Mesh(waveGeo, waveMat);
@@ -227,16 +300,15 @@
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
 
-      // Shift astrolabe cleanly behind right collage on desktop, centered softly on mobile
       if (w >= 980) {
-        astrolabe.position.set(2.85, 0.1, -0.8);
-        astrolabe.scale.setScalar(1.05);
+        astrolabe.position.set(2.85, 0.1, -0.7);
+        astrolabe.scale.setScalar(1.08);
       } else if (w >= 640) {
-        astrolabe.position.set(1.6, 0.4, -1.6);
-        astrolabe.scale.setScalar(0.85);
+        astrolabe.position.set(1.6, 0.4, -1.5);
+        astrolabe.scale.setScalar(0.86);
       } else {
-        astrolabe.position.set(0, 1.35, -2.4);
-        astrolabe.scale.setScalar(0.68);
+        astrolabe.position.set(0, 1.35, -2.3);
+        astrolabe.scale.setScalar(0.7);
       }
     }
 
@@ -251,20 +323,34 @@
       knotMat.needsUpdate = true;
 
       coreMat.color.setHex(palette.secondary);
-      coreMat.opacity = palette.ringOp * 0.85;
-      coreFillMat.color.setHex(palette.secondary);
+      coreMat.opacity = palette.ringOp * 0.9;
+      coreFillMat.color.setHex(palette.prism);
       coreFillMat.opacity = palette.coreOp;
       coreFillMat.blending = blend;
       coreFillMat.needsUpdate = true;
 
       ring1Mat.color.setHex(palette.secondary);
       ring1Mat.opacity = palette.ringOp;
-      ring2Mat.color.setHex(palette.primary);
-      ring2Mat.opacity = palette.ringOp * 0.72;
+      ring2Mat.color.setHex(palette.tertiary);
+      ring2Mat.opacity = palette.ringOp * 0.85;
+      ring3Mat.color.setHex(palette.prism);
+      ring3Mat.opacity = palette.ringOp * 0.62;
+
       nodeMat1.color.setHex(palette.secondary);
-      nodeMat2.color.setHex(palette.primary);
+      nodeMat2.color.setHex(palette.tertiary);
+      nodeMat3.color.setHex(palette.prism);
+      shardMats[0].color.setHex(palette.primary);
+      shardMats[1].color.setHex(palette.secondary);
+      shardMats[2].color.setHex(palette.prism);
+      pulseMat.color.setHex(palette.tertiary);
+      pulseMat.blending = blend;
       waveMat.color.setHex(palette.primary);
-      waveMat.opacity = palette.wireOp * 0.28;
+      waveMat.opacity = palette.wireOp * 0.34;
+
+      meteors.forEach((m, idx) => {
+        m.mat.color.setHex(idx % 2 === 0 ? palette.secondary : palette.tertiary);
+        m.mat.blending = blend;
+      });
 
       partMat.opacity = palette.partOp;
       partMat.blending = blend;
@@ -272,22 +358,21 @@
 
       const cA = new THREE.Color(palette.particleA);
       const cB = new THREE.Color(palette.particleB);
+      const cC = new THREE.Color(palette.particleC);
       const cAttr = partGeo.attributes.color as THREE.BufferAttribute;
       for (let i = 0; i < count; i++) {
-        const mix = i % 3 === 0 ? cB : cA;
+        const mix = i % 3 === 0 ? cB : i % 3 === 1 ? cA : cC;
         cAttr.setXYZ(i, mix.r, mix.g, mix.b);
       }
       cAttr.needsUpdate = true;
     }
 
-    // Watch live dark/light theme toggles
     const themeObserver = new MutationObserver(applyThemeColors);
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
     });
 
-    // Spring-damped mouse & scroll interaction
     let targetMx = 0;
     let targetMy = 0;
     let curMx = 0;
@@ -304,6 +389,14 @@
     );
 
     window.addEventListener(
+      'pointerdown',
+      () => {
+        pulseProgress = 0;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
       'scroll',
       () => {
         scrollY = window.scrollY || 0;
@@ -314,7 +407,6 @@
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
-    // Pause rendering when hero is off-screen or tab hidden
     let inView = true;
     let tabVisible = !document.hidden;
     const io = new IntersectionObserver(
@@ -329,6 +421,7 @@
     });
 
     const clock = new THREE.Clock();
+    let lastT = 0;
     let rafId = 0;
 
     function animate() {
@@ -336,40 +429,77 @@
       if (!inView || !tabVisible) return;
 
       const t = clock.getElapsedTime();
-      curMx += (targetMx - curMx) * 0.05;
-      curMy += (targetMy - curMy) * 0.05;
+      const dt = Math.min(0.05, t - lastT);
+      lastT = t;
 
-      // Smooth astrolabe choreography + mouse tilt
-      astrolabe.rotation.y = t * 0.14 + curMx * 0.42;
-      astrolabe.rotation.x = Math.sin(t * 0.18) * 0.14 + curMy * 0.25 + scrollY * 0.0005;
-      knotMesh.rotation.z = t * 0.09;
-      coreMesh.rotation.y = -t * 0.28;
-      coreMesh.rotation.x = t * 0.16;
-      coreFill.rotation.y = t * 0.35;
-      ring1.rotation.z = t * 0.22;
-      ring2.rotation.z = -t * 0.16;
+      curMx += (targetMx - curMx) * 0.07;
+      curMy += (targetMy - curMy) * 0.07;
 
-      // Gentle camera parallax
-      camera.position.x = curMx * 0.55;
-      camera.position.y = -curMy * 0.38 - scrollY * 0.0022;
+      // Dynamic 3D choreography + mouse vortex
+      astrolabe.rotation.y = t * 0.22 + curMx * 0.65;
+      astrolabe.rotation.x = Math.sin(t * 0.24) * 0.18 + curMy * 0.36 + scrollY * 0.0006;
+      knotMesh.rotation.z = t * 0.14;
+      coreMesh.rotation.y = -t * 0.42;
+      coreMesh.rotation.x = t * 0.26;
+      const breath = 1 + Math.sin(t * 2.2) * 0.1;
+      coreFill.scale.setScalar(breath);
+      coreFill.rotation.y = t * 0.6;
+      coreFill.rotation.z = t * 0.35;
+      ring1.rotation.z = t * 0.34;
+      ring2.rotation.z = -t * 0.26;
+      ring3.rotation.z = t * 0.18;
+
+      // Orbit floating crystal shards
+      for (const s of shards) {
+        const a = t * s.speed + s.phase;
+        s.mesh.position.set(
+          Math.cos(a) * s.radius,
+          Math.sin(a * 1.4) * s.yAmp,
+          Math.sin(a) * s.radius * 0.72
+        );
+        s.mesh.rotation.x = t * 0.9 + s.phase;
+        s.mesh.rotation.y = t * 1.2;
+      }
+
+      // Click shockwave pulse ring
+      if (pulseProgress < 1) {
+        pulseProgress = Math.min(1, pulseProgress + dt * 1.45);
+        const sc = 0.8 + pulseProgress * 5.2;
+        pulseRing.scale.setScalar(sc);
+        pulseMat.opacity = (1 - pulseProgress) * 0.85;
+      } else {
+        pulseMat.opacity = 0;
+      }
+
+      // Shooting meteors
+      for (const m of meteors) {
+        m.line.position.x += m.speed * dt;
+        m.line.position.y -= m.speed * 0.42 * dt;
+        if (m.line.position.y < m.resetAt || m.line.position.x > 14) {
+          m.line.position.set(-12 - Math.random() * 6, 4 + Math.random() * 5, -2.5 - Math.random() * 3.5);
+        }
+      }
+
+      camera.position.x = curMx * 0.8;
+      camera.position.y = -curMy * 0.52 - scrollY * 0.0022;
       camera.lookAt(0, 0, -1);
 
-      // Drift mist particles softly in 3D sinusoidal waves
       const pAttr = partGeo.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < count; i++) {
         const x = pAttr.getX(i);
-        pAttr.setY(i, baseY[i] + Math.sin(t * 0.55 + phases[i] + x * 0.18) * 0.28);
+        pAttr.setY(i, baseY[i] + Math.sin(t * 0.75 + phases[i] + x * 0.2) * 0.34);
       }
       pAttr.needsUpdate = true;
-      particles.rotation.y = t * 0.025 + curMx * 0.08;
+      particles.rotation.y = t * 0.04 + curMx * 0.14;
 
-      // Ripple the silk wave floor
       for (let i = 0; i < wavePos.count; i++) {
         const wx = wavePos.getX(i);
         const wy = wavePos.getY(i);
         wavePos.setZ(
           i,
-          waveBaseZ[i] + Math.sin(wx * 0.42 + t * 0.85) * 0.36 + Math.cos(wy * 0.5 + t * 0.65) * 0.24
+          waveBaseZ[i] +
+            Math.sin(wx * 0.46 + t * 1.15 + curMx) * 0.44 +
+            Math.cos(wy * 0.54 + t * 0.85) * 0.3
         );
       }
       wavePos.needsUpdate = true;
@@ -379,7 +509,6 @@
 
     animate();
 
-    // Clean up if page transitions away
     window.addEventListener('beforeunload', () => {
       cancelAnimationFrame(rafId);
       themeObserver.disconnect();
