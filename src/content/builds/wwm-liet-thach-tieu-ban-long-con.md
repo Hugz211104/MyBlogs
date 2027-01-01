@@ -2,10 +2,10 @@
 title: 'Build Võ Học Liệt Thạch - Tiêu: Bàn Long Côn & Thương Giang Hốt Miểu'
 date: 2026-12-25
 game: 'Where Winds Meet'
-role: 'DPS (Liệt Thạch - Tiêu · Max / Min)'
+role: 'DPS / Tank (Liệt Thạch - Tiêu · Max / Min)'
 cover: '/images/posts/builds-liet-thach-tieu-ban-long-con.webp'
-tags: ['Where Winds Meet', 'Liệt Thạch - Tiêu', 'Bàn Long Côn', 'Cửu Cù Long Kiến', 'Thương Giang Hốt Miểu', 'DPS']
-summary: 'Cẩm nang hoàn chỉnh trường phái Liệt Thạch - Tiêu (ra mắt 25/12): bộ 4 Tâm Pháp chuẩn, công thức build 40 dòng chỉ số cho cả hướng Tối Đa (Max) lẫn Tối Thiểu (Min), phân tích Bàn Long Côn — Cửu Cù Long Kiến, Hoành Đao — Thương Giang Hốt Miểu và 4 tuyệt kỹ mở khóa theo thể hình.'
+tags: ['Where Winds Meet', 'Liệt Thạch - Tiêu', 'Bàn Long Côn', 'Cửu Cù Long Kiến', 'Thương Giang Hốt Miểu', 'DPS', 'Tank']
+summary: 'Cẩm nang cập nhật trường phái Liệt Thạch - Tiêu (Bàn Long Côn & Hoành Đao): phân nhánh Build Max Ngoại (Côn quay auto Parry mọi đòn đỏ cho Tank / Hoành Đao chém 1 nhát 3 cục Nộ) vs Build Min Ngoại (1 cục Nộ xả ngay), bộ Lưu Hỏa + Minh Vân, bảng 40 dòng chỉ số chuẩn từng món và 4 Tâm Pháp cốt lõi.'
 ---
 
 > Hệ phái: **Liệt Thạch · Tiêu (`裂石·霄`)** · Chính thức ra mắt **25/12/2026**
@@ -26,33 +26,62 @@ Bộ **4 Tâm Pháp** khuyến nghị cho **Bàn Long Côn & Thương Giang Hố
 
 ![Bộ 4 Tâm Pháp Liệt Thạch - Tiêu: Dịch Thủy Ca, Thương Long Vị Đán, Đại Trạch Sinh Vân, Bất Thi Hàm Lặc](/images/posts/builds-liet-thach-tieu-tam-phap.webp)
 
-| # | Tên chữ Hán | Tên Hán Việt | Hệ phái | Phẩm chất | Vai trò chính |
+| # | Tên chữ Hán | Tên Hán Việt *(Tên dịch khác)* | Hệ phái | Phẩm chất | Vai trò chính |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | **易水歌** | **Dịch Thủy Ca** *(Morale Chant)* | Chung (`通用`) | Vàng | Tăng sát thương & hiệu quả chiến đấu tổng thể ổn định cho mọi build DPS. |
-| **2** | **苍龙未旦** | **Thương Long Vị Đán** | Liệt Thạch·Tiêu | Vàng | Tâm pháp vàng trấn phái cốt lõi, tối ưu hóa vòng lặp & đòn tụ lực. |
-| **3** | **大泽生云** | **Đại Trạch Sinh Vân** | Liệt Thạch·Tiêu | Tím | Gia cường sát thương và hiệu ứng bộ kỹ năng đặc thù trường phái Tiêu. |
-| **4** | **不施衔勒** | **Bất Thi Hàm Lặc** | Liệt Thạch·Tiêu | Tím | Tối ưu nhịp biến chiêu và áp lực chiến đấu giữa Côn & Hoành Đao. |
+| **1** | **易水歌** | **Dịch Thủy Ca** *(Chí Khí Ca / Morale Chant)* | Chung (`通用`) | Vàng | Tăng sát thương & hiệu quả chiến đấu tổng thể ổn định cho mọi build. |
+| **2** | **苍龙未旦** | **Thương Long Vị Đán** *(Thương Long Thái Đán)* | Liệt Thạch·Tiêu | Vàng | Tâm pháp vàng trấn phái cốt lõi, tối ưu hóa vòng lặp & đòn tụ lực. |
+| **3** | **大泽生云** | **Đại Trạch Sinh Vân** *(Đại Phù Sinh Vân)* | Liệt Thạch·Tiêu | Tím | Gia cường sát thương và hiệu ứng bộ kỹ năng đặc thù trường phái Tiêu. |
+| **4** | **不施衔勒** | **Bất Thi Hàm Lặc** *(Bất Thi Củ Bộ)* | Liệt Thạch·Tiêu | Tím | Tối ưu nhịp biến chiêu và áp lực chiến đấu giữa Côn & Hoành Đao. |
 
-## 3. Cách Build Chỉ Số (40 Dòng — Tối Đa & Tối Thiểu)
+## 3. Phân Nhánh Build Min Ngoại vs Max Ngoại, Bộ Đồ & 40 Dòng Chỉ Số (Cập Nhật)
 
-Dưới đây là công thức phân bổ **40 dòng chỉ số** chuẩn cho **Bàn Long Côn (Cửu Cù Long Kiến) & Thương Giang Hốt Miểu**.
+### Tạm Kết Luận Thực Chiến (Tham Khảo 2–3 Kênh)
 
-> **Nguyên tắc chuyển đổi nhanh từ Tối Đa (Max) → Tối Thiểu (Min):**
-> - Đổi toàn bộ **Ngoại Công Tối Đa** → **Ngoại Công Tối Thiểu**.
-> - Đổi toàn bộ **Kình (`Power`)** → **Mẫn (`Agility` / Nhanh nhẹn)**.
+Chọn hướng **Min Ngoại** hay **Max Ngoại** phụ thuộc trực tiếp vào **kỹ năng thể hình** và **lượng cục Nộ** bạn muốn vận hành:
 
-| Dòng chỉ số | Build Tối Đa *(Max Build)* | Build Tối Thiểu *(Min Build)* | Ghi chú & Vai trò |
-| :--- | :---: | :---: | :--- |
-| **Ngoại Công Tối Đa** | **12** | — | Chỉ số sát thương trần chủ lực của hướng Max. |
-| **Ngoại Công Tối Thiểu** | — | **12** | Đổi từ Ngoại Công Tối Đa khi chuyển sang hướng Min. |
-| **Thần Lực** | **6** | **6** | Đẩy nền sức mạnh tấn công & hiệu quả bùng nổ. |
-| **Kình** *(Power)* | **5** | — | Củng cố sát thương tối đa & khả năng phá chiêu ở hướng Max. |
-| **Mẫn** *(Nhanh nhẹn)* | **4** *(kích thiên phú)* | **9** *(4 gốc + 5 từ Kình)* | Bắt buộc giữ tối thiểu **4 dòng** để kích hoạt thiên phú võ học; hướng Min dồn thêm 5 dòng từ Kình. |
-| **Chí Mạng** | **7** | **7** | Giữ nguồn sát thương bạo kích ổn định xuyên suốt combo. |
-| **Chính Xác** | **3** | **3** | Hạn chế tối đa đòn sượt, giữ độ ổn định khi nối chiêu. |
-| **Thế** | **1** | **1** | Cân bằng phụ trợ nhẹ cho bảng chỉ số. |
-| **Hệ** *(Liệt Thạch)* | **2** | **2** | Tối ưu sát thương thuộc tính chuẩn hệ Liệt Thạch. |
-| **Tổng cộng** | **40 dòng** | **40 dòng** | Tùy chỉnh linh hoạt theo đồ thực tế bạn roll được. |
+- **Build Min Ngoại (Ngoại Công Tối Thiểu + Mẫn):**
+  - Dùng 1 trong 2 chiêu thể hình: **Côn trên không** (*【Oát Toàn Lục Hợp】*) hoặc **Hoành Đao chém liên hoàn** (*【Tham Ly Tróc Ảnh】*).
+  - **Lý do:** Cả 2 kỹ năng này **chỉ cần 1 cục Nộ là tung ra ngay được**, ra chiêu nhanh, xoay vòng liên tục không phải đợi tích nộ lâu.
+- **Build Max Ngoại (Ngoại Công Tối Đa + Power / Kình):**
+  - **Côn quay vòng vòng** (*【Hách Nhật Hành Không】*): **Chuyên dùng cho Role Tank** — điểm cực mạnh là **trong lúc đang quay tự động tính Parry mọi đòn đỏ** của boss!
+  - **Hoành Đao chém 1 nhát** (*【Thương Minh Lưỡng Sinh】*): Đòn dồn sát thương cực nặng, **cần tích đủ 3 cục Nộ** mới dùng được.
+
+![Infographic Build Tối Đa PvE Liệt Thạch - Tiêu: Nội Công, Bộ Lưu Hỏa + Minh Vân và bảng 40 dòng từng trang bị](/images/posts/builds-liet-thach-tieu-build-toi-da.webp)
+
+### Bộ Trang Bị & Cộng Hưởng Khuyên Dùng
+
+- **4 món Công (Côn, Hoành Đao, Đĩa/Nhẫn, Ngọc bội):** **Bộ Lưu Hỏa** · Cộng hưởng (Định Âm): **Xuyên giáp Vật lý**.
+- **4 món Thủ (Mũ, Áo giáp, Giáp chân, Giáp tay):** **Bộ Minh Vân** · Cộng hưởng (Định Âm): **Tăng Sát thương Kỹ năng Tích lực Côn + Hoành Đao**.
+
+### Công Thức Phân Bổ Chỉ Số (Max Ngoại vs Min Ngoại)
+
+> **Nguyên tắc đổi nhanh từ Build Max Ngoại → Build Min Ngoại:**
+> - Đổi **12 Đại (Ngoại Công Tối Đa)** → **12 Ngoại Công Tối Thiểu**.
+> - Đổi **9 Power (Kình / Sức Mạnh)** → **9 Mẫn (Nhanh nhẹn)**.
+
+| Nhóm chỉ số | Build Max Ngoại *(Cập nhật)* | Build Max *(Infographic)* | Build Min Ngoại | Chi tiết & Ghi chú |
+| :--- | :---: | :---: | :---: | :--- |
+| **Đại — Ngoại Công Tối Đa** | **12** | 12 | — | Trần sát thương chủ lực hướng Max. |
+| **Ngoại Công Tối Thiểu** | — | — | **12** | Thay 12 Đại khi chơi nhánh Min (1 cục Nộ). |
+| **Power (Kình / Sức Mạnh)** | **9** | 10 | — | Đẩy nền Ngoại Công; bản mới cắt 1 dòng sang **Thế**. |
+| **Mẫn (Nhanh nhẹn)** | — | — | **9** | Thay 9 Power khi chuyển sang Build Min Ngoại. |
+| **Crit (Chí Mạng)** | **9** | 9 | **9** | Giữ tỉ lệ bạo kích cao ổn định xuyên suốt combo. |
+| **Dòng Thần Cấp** | **6** | 6 | **6** | **1 Tăng Cường Côn + 1 Tăng Cường Hoành Đao + 2 Toàn Bộ Võ Học + 2 Sát Thương Boss**. |
+| **Thế** *(Momentum)* | **1** | — | **1** | Bổ trợ cân bằng bảng chỉ số (bản Infographic gộp sang Power thứ 10). |
+| **Chính Xác** *(bù đủ 40 dòng)* | **3** | 3 | **3** | Đặt ở Mũ & Áo Giáp để hạn chế đòn sượt. |
+| **Tổng cộng** | **40 dòng** | **40 dòng** | **40 dòng** | 37 dòng cốt lõi (`12 Đại · 9 Power · 9 Crit · 6 Thần · 1 Thế`) + 3 Chính Xác. |
+
+### Bảng Thuộc Tính Khuyên Dùng Cho Từng Món Trang Bị (Build Max Ngoại PvE)
+
+| Dòng | Côn | Hoành Đao | Đĩa (Nhẫn) | Ngọc Bội | Mũ | Áo Giáp | Giáp Chân | Giáp Tay |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa | Chính Xác | Chí Mạng | Sức Mạnh | Sức Mạnh |
+| **2** | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa | Vật Lý Tối Đa |
+| **3** | Sức Mạnh | Sức Mạnh | Sức Mạnh | Sức Mạnh | Sức Mạnh | Sức Mạnh | Sức Mạnh | Sức Mạnh |
+| **4** | **Tăng Cường Côn** | **Tăng Cường Hoành Đao** | **Toàn Bộ Võ Học** | **Toàn Bộ Võ Học** | Chí Mạng | Chí Mạng | **Sát Thương Boss** | **Sát Thương Boss** |
+| **5** | Chí Mạng | Chí Mạng | Chí Mạng | Chí Mạng | Chính Xác | Chính Xác | Chí Mạng | Chí Mạng |
+
+*(Mẹo điều chỉnh theo bản mới `9 Power + 1 Thế`: đổi 1 dòng **Sức Mạnh** linh hoạt ở Mũ hoặc Áo Giáp sang **Thế**; chuyển sang **Build Min Ngoại** thì thay toàn bộ `Vật Lý Tối Đa` → `Vật Lý Tối Thiểu` và `Sức Mạnh` → `Mẫn`.)*
 
 ## 4. Bàn Long Côn — Võ Học: Cửu Cù Long Kiến (`九衢龙见`)
 
@@ -91,12 +120,12 @@ Triệu Khuông Dận đem những chiếc đập lúa thô sơ — một nông 
 
 Từ bản cập nhật **"Phá Giới"** nhân dịp kỷ niệm, người chơi có thể tùy chỉnh 4 kiểu thể hình. Đạt thể hình nào sẽ **mở khóa vĩnh viễn** kỹ thuật độc nhất tương ứng của *Liệt Thạch - Tiêu* (dù sau này đổi lại dáng người khác vẫn giữ kỹ năng, nhưng mỗi thời điểm **chỉ được trang bị 1 kỹ thuật**):
 
-| Thể hình | Võ học áp dụng | Kỹ thuật độc nhất | Đặc điểm chiến đấu |
-| :--- | :--- | :--- | :--- |
-| **Thanh mảnh** *(Lean)* | Cửu Cù Long Kiến | **【Oát Toàn Lục Hợp】** | Tận dụng vóc dáng nhẹ nhàng để bay lượn trên không và giáng đòn mạnh từ trên cao. |
-| **Đầy đặn** *(Full-figured)* | Cửu Cù Long Kiến | **【Hách Nhật Hành Không】** | Mượn đà di chuyển tung chuỗi quét rộng; trong chế độ chơi đơn có thể dùng để **đỡ đòn** kẻ địch. |
-| **Linh hoạt** *(Agile)* | Thương Giang Hốt Miểu | **【Tham Ly Tróc Ảnh】** | Ưu tiên tốc độ, di chuyển linh hoạt và chớp thời cơ trảm sát kẻ địch. |
-| **Vạm vỡ** *(Robust)* | Thương Giang Hốt Miểu | **【Thương Minh Lưỡng Sinh】** | Phong cách nặng ký, dồn uy lực **"một đao đoạt mạng"**. |
+| Thể hình | Võ học áp dụng | Kỹ thuật độc nhất | Hướng Build & Yêu cầu Nộ | Đặc điểm chiến đấu |
+| :--- | :--- | :--- | :--- | :--- |
+| **Thanh mảnh** *(Lean)* | Cửu Cù Long Kiến | **【Oát Toàn Lục Hợp】** *(Côn trên không)* | **Build Min Ngoại** · **1 cục Nộ** | Bay lượn trên không giáng đòn mạnh từ trên cao, dùng ngay khi có 1 cục Nộ. |
+| **Đầy đặn** *(Full-figured)* | Cửu Cù Long Kiến | **【Hách Nhật Hành Không】** *(Côn quay vòng vòng)* | **Build Max Ngoại · Role Tank** | Chuỗi xoay côn quét rộng; **khi đang quay tự động tính Parry mọi đòn đỏ**, cực mạnh cho vai trò Tank. |
+| **Linh hoạt** *(Agile)* | Thương Giang Hốt Miểu | **【Tham Ly Tróc Ảnh】** *(HĐ chém liên hoàn)* | **Build Min Ngoại** · **1 cục Nộ** | Tốc độ cao, chém liên hoàn linh hoạt, chỉ cần 1 cục Nộ là kích hoạt ngay. |
+| **Vạm vỡ** *(Robust)* | Thương Giang Hốt Miểu | **【Thương Minh Lưỡng Sinh】** *(HĐ chém 1 nhát)* | **Build Max Ngoại** · **3 cục Nộ** | Dồn toàn lực **"một đao đoạt mạng"**, cần tích đủ 3 cục Nộ để xả đòn kết liễu. |
 
 ## 7. Đánh Giá Sơ Bộ PvE & PvP
 
