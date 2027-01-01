@@ -89,3 +89,35 @@ summary: 'Cẩm nang PvE hoàn chỉnh cho cặp Kiếm Pháp Vô Danh + Vô Dan
 - **Không cắt nhầm đợt 2 bằng Kỳ Thuật:** Sau khi thả chùm *Vagrant Sword* đợt 1 và bấm `Shadow Step`, bạn có đúng **5 giây** để tụ lực đợt 2. Tuyệt đối **không bấm `Dragon's Breath` hay `Drunken Poet`** vào khoảng giữa này; hãy để dành bộ lửa cho lúc boss đã gục *Exhausted*.
 - **Giả gồng dụ đòn trong PvP / boss phản xạ nhanh:** Nếu gặp đối thủ chuyên canh đỡ chùm kiếm khí, có thể dùng **lướt hủy tụ lực (`Dodge Cancel`)** ở tầng 1 để dụ họ bấm *Deflect* hụt, sau đó mới thả *Daunting Strike* hoặc *Soaring Spin* trừng phạt.
 - **Cân bằng *Endurance* với `Mountain's Might`:** Nếu bạn vẫn quen tay giữ gồng lâu hoặc hay phải né liên tục ở các boss cơ động cao, gắn `Mountain's Might` ở ô Tâm Pháp thứ 4 thường cho **DPS thực tế cao hơn** `Adaptive Steel` vì không bị đứng nhìn boss do cạn thể lực.
+
+## 7. Cấu Hình End-Game 40 Dòng & PvP / GvG (Tham Khảo ZeenaruReal YT — 2.3)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `NAMELESS 2.3` — *Bellstrike Splendor*).
+
+### Ngưỡng Chỉ Số & Bộ Trang Bị End-Game (Build Full Max Atk — Tier A)
+
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công `4.500+` (Full Max Atk) · **Affinity (Ý Hội):** tối thiểu **`38%`** (max 40%) · **Crit:** **dưới `40%`** (không lấy dòng Crit trên đồ để tránh tranh bể với Affinity) · **Precision:** `85% – 100%`.
+- **Bộ Trang Bị & Arsenal:** Vũ khí **Jadeware** *(hoặc `Hawkwing`)* · Giáp **Eaglerise / Flawless Defense** (PvE) hoặc **Calmwaters** (PvP) · Arsenal **Bellstrike**.
+- **Tổng 40 dòng:** `12 Max Phys` · `10 Power` · `7 Momentum` · `6 Affinity` · `1 Art of Sword` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Affinity**.
+
+| Món đồ | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Kiếm (`Sword`)** | Max Phys ×2 | Power | Affinity / Momentum | Art of Sword |
+| **Thương (`Spear`)** | Max Phys ×2 | Power | Momentum | Affinity |
+| **Đĩa & Ngọc Bội (`Disc / Pendant`)** | Max Phys ×2 | Power | Affinity / Momentum | All Martial Dmg Boost |
+| **Mũ & Áo (`Head / Chest`)** | Affinity · Max Phys | Power | Momentum | Affinity |
+| **Quần & Tay (`Pants / Hands`)** | Power · Max Phys | Power | Affinity / Momentum | Dmg Boost to Boss |
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Sword Charge Atk`**.
+- **PvP:**
+  - *Đĩa:* `Qiankun's Lock` kéo dài trói thêm 0,4s và gây khựng 0,2s ngay khi hết trói.
+  - *Ngọc Bội:* Giữ Xuyên Giáp **hoặc** Kiếm Khí tụ lực trúng người không đỡ hồi 15 Endurance & +12% ST HP.
+  - *Giáp:* Chuẩn PvP (Mũ giải khựng + Tenacity / Áo -28% ST khi khựng / Quần né hồi 8% HP / Tay đỡ hồi 16 Khí).
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **PvE & GvG:** `Sword Morph T6` · `Battle Anthem T6` · `Mountain's Might T6` · `Insightful Strike T6` hoặc `Moonlight Expanse T6`.
+- **PvP:** `Sword Morph T6` · `Adaptive Steel T6` · `Evasive Charge T6` · `Fury Harvest T6 / Moonlight Expanse T6`.
+- **Kỳ Thuật mở rộng:** PvE dùng `Drunken Poet`, `Dragon Breath`, `Soaring Spin`, `Flute of Tides`, `Cloud Steps`, `Serene Breeze`, `Dragon Head`; PvP dùng `Drunken Poet`, `Serene Breeze`, `Dragon Breath`, `Ghostly Steps`, `Soaring Spin`, `Free Morph / Golden Body`, `Cloud Steps`, `Yaksha Rush / Talon Strike`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flute of Tides`, `Flaming Meteor (Enlightenment)`, `Ghostly Steps`.

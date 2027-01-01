@@ -78,3 +78,42 @@ Cặp **Ô – Quạt** phát huy sức mạnh ở tầm trung/xa: **Cửu Trùn
 - **Luôn giữ `Jadewind Shield` giữa bạn và boss tầm xa:** Ngoài việc kích *Enhanced Trajectory* tăng sát thương đường đạn, bức tường gió của Quạt còn chặn đứng nhiều đạn bay của boss/quái cung, giúp bạn đứng xả mưa đạn yên tâm hơn.
 - **Kỹ thuật xen kẽ nếu mặc `Veil of the Willow`:** Nhớ chủ động luân phiên chuỗi **Đánh Nhẹ → Đánh Nặng (hoặc ngược lại)** trước khi xả đòn truy kích Quạt để luôn ăn trọn hệ số nhân 4 món.
 - **Đặt 2 thanh Kỳ Thuật riêng biệt:** Để riêng 1 thanh chuyên đi map (*Cloud Steps / Tai Chi / khám phá*) và 1 thanh thuần đánh boss (*Soaring Spin / Golden Body*) để chuyển nhanh bằng 1 phím.
+
+## 7. Cấu Hình End-Game 40 Dòng & PvP / GvG (Tham Khảo ZeenaruReal YT — 2.3)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `FANBRELLA 2.3` — build tác giả trực tiếp sử dụng).
+
+### Ngưỡng Chỉ Số & Bộ Trang Bị End-Game
+
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công `4.100+` (Full Max) hoặc `2.700+` (Full Min) · **Crit:** tối thiểu `76%` (max 80%) · **Affinity:** **dưới `15%`** (tránh lấy Affinity trên đồ) · **Precision:** `98% – 100%` · **Tổng Crit + Affinity cuối:** `98% – 100%`.
+- **Bộ Trang Bị & Arsenal:** Vũ khí **Mistwillow** *(set meta mới cho Fanbrella)* · Giáp **Flawless Defense / Eaglerise** (PvE) hoặc **Rainwhisper & Calmwaters** (PvP) · Arsenal **Silkbind**.
+
+### Bảng Phân Bổ 40 Dòng (Max Atk Tier A vs Min Atk Tier B)
+
+**1. Build Full Max Atk (Tier A — Mạnh nhất):**
+- **Với `Breaking Point` (Type 1 — Full God Stats):** `12 Max Phys` · `10 Power` · `3 Agility` · `7 Crit` · `1 Precision` · `1 Art of Umbrella` · `2 All Martial` · `2 All Mystic Skill` · `2 Dmg Boss` · **Cung & Nhẫn: Set Precision**. *(Type 2 Full Phys: thay `2 All Mystic Skill` trên Mũ/Áo bằng `2 Min Phys`).*
+- **Với `Thunderous Bloom` (Type 1 — Full God Stats):** `12 Max Phys` · `10 Power` · `9 Crit` · `2 Precision` · `1 Art of Umbrella` · `2 All Martial` · `2 All Mystic Skill` · `2 Dmg Boss` · **Cung Precision**. *(Type 2: `3 Agility`, `8 Crit`, bỏ `2 All Mystic Skill`).*
+
+| Món đồ (Max Atk · Breaking Point Type 1) | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ô (`Umbrella`)** | Max Phys ×2 | Power | Agi / Crit / Prec | Art of Umbrella |
+| **Quạt (`Fan`)** | Max Phys ×2 | Power | Agility | Crit / Precision |
+| **Đĩa & Ngọc Bội (`Disc / Pendant`)** | Max Phys ×2 | Power | Agi / Crit / Prec | All Martial Dmg Boost |
+| **Mũ & Áo (`Head / Chest`)** | Crit / Prec · Max Phys | Power | Agi / Crit / Prec | All Mystic Skill Dmg |
+| **Quần & Tay (`Pants / Hands`)** | Power · Max Phys | Power | Agi / Crit / Prec | Dmg Boost to Boss |
+
+**2. Build Full Min Atk (Tier B):**
+- **Với `Breaking Point`:** `12 Min Phys`, `8 Agility`, `6 Crit`, `1 Precision`, `2 Max Formless`, `4 Max Silkbind`, `1 Art of Umbrella`, `2 All Martial`, `2 All Mystic Skill`, `2 Dmg Boss`, Cung Precision. *(Type 2 thay `2 All Mystic` bằng `+2 Max Silkbind` = 6 Max Silkbind).*
+- **Với `Thunderous Bloom`:** Đổi thành `2 Precision`, `3 Max Silkbind` (Type 1) hoặc `5 Max Silkbind` (Type 2).
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Umbrella Frequent Projectile DMG Boost`**.
+- **PvP:** Đĩa lấy trói chân 0,6s cho Võ học Ô hoặc nhận Tenacity khi Special Quạt khống chế; Ngọc Bội giữ Xuyên Giáp hoặc kích *Windrider* / trói mục tiêu bằng tụ lực Ô; 4 món Giáp chuẩn PvP (giải khựng + Tenacity / -28% ST khi khựng / né hồi 8% HP / đỡ hồi 16 Khí).
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **Tâm Pháp PvE:** `Blossom Barrage T6` · `Morale Chant T6` (hoặc `Bitter Season T6` cho lối chơi *Bitter Fanbrella*) · `Star Reacher T6` · ô 4 chọn **`Breaking Point T6`** (trận ngắn, phá Khí nhanh, speedrun) hoặc **`Thunderous Bloom T6`** (trận dài, GvE). *(Lưu ý: `Envigorated Warrior` hiện ít cạnh tranh hơn `Thunderous Bloom`).*
+- **Tâm Pháp GvG:** `Blossom Barrage T6` · `Star Reacher T6` · `Breaking Point T6` · `Thunderous Bloom T6 / Morale Chant T6`.
+- **Tâm Pháp PvP:** `Blossom Barrage` · `Flying Gourds` · `Fury Harvest / Star Reacher` · `Morale Chant / Thunderous Bloom / Evasive Charge`.
+- **Kỳ Thuật mở rộng:** PvE dùng `Drunken Poet`, `Dragon Breath`, `Soaring Spin`, `Flute of Tides`, `Leaping Toad`, `Cloud Steps`, `Serene Breeze`, `Dragon Head`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flute of Tides`, `Flaming Meteor (Enlightenment)`, `Ghostly Steps`.

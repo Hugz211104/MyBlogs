@@ -487,4 +487,101 @@ export const BUILD_VISUAL_KITS: Record<string, BuildKit> = {
       { title: 'Deflect cắt Qiankun’s Lock', detail: 'Nhấp Deflect ngay khi Thương chạm boss rồi đổi Kiếm để tiết kiệm gần 1 giây thừa mỗi vòng.' },
     ],
   },
+
+  'wmg-quyen-thang-tieu-pha-truc-dien': {
+    pathLabel: 'Phá Trúc · Diên (Bamboocut - Kite)',
+    roleLabel: 'DPS Khống Chế & Burst · Min Phys Tier A',
+    weapons: [
+      { name: 'Thiên Chí Thùy Tượng', sub: 'Heavenwill Gauntlets · Tụ lực dồn sát thương chính', icon: '/images/wwm/companion/weapon-image/heavenwill-gauntlets-3.png', badge: 'Chính' },
+      { name: 'Thiên Cơ Tác Thiên', sub: 'Skygrasp Rope Dart · Gom quái & mở Heaven’s Will', icon: '/images/wwm/companion/weapon-image/skygrasp-rope-dart-3.png', badge: 'Phụ' },
+    ],
+    innerWays: [
+      { name: 'Soaring High', sub: 'Tâm pháp trấn phái Quyền (T6)', icon: '/images/wwm/companion/internal-arts/soaring-high.png', badge: '#1 Cốt lõi', tone: 'gold' },
+      { name: 'Sky Gripped', sub: 'Cường hóa chuỗi Thiên Chí (T6)', icon: '/images/wwm/companion/internal-arts/sky-gripped.png', badge: '#2 Cốt lõi', tone: 'cyan' },
+      { name: 'Envigorated Warrior', sub: 'Khuếch đại sát thương PvE (T6)', icon: '/images/wwm/companion/internal-arts/envigorated-warrior.png', badge: '#3', tone: 'jade' },
+      { name: 'Dịch Thủy Ca / Breaking Point', sub: 'Morale Chant hoặc Breaking Point (Speedrun)', icon: '/images/wwm/companion/internal-arts/breaking-point.png', badge: '#4 Linh hoạt', tone: 'amber' },
+    ],
+    gear: [
+      {
+        slotLabel: '4 MÓN CÔNG (Vũ khí · Đĩa · Ngọc Bội)',
+        name: 'Bộ Etherwrath',
+        enName: 'Etherwrath',
+        icon: '/images/wwm/companion/weapon-sets/etherwrath-set.png',
+        twoPc: 'Chuẩn Phá Trúc · Diên (Min Phys Tier A)',
+        fourPc: 'Cộng hưởng sát thương võ học Quyền & Thằng Tiêu (Arsenal: Bamboocut)',
+      },
+      {
+        slotLabel: '4 MÓN THỦ (Mũ · Áo · Quần · Tay)',
+        name: 'Exalted Righteousness / Calmwaters',
+        enName: 'PvE Exalted / PvP Calmwaters',
+        icon: '/images/wwm/companion/armor-sets/calmwaters-set.png',
+        twoPc: 'Giảm ST tuyến đầu',
+        fourPc: 'PvE dùng Exalted Righteousness · PvP đổi sang Calmwaters',
+      },
+    ],
+    stats: ['12 Min Phys', '8 Agility', 'Crit ≥ 76%', 'Precision 98–100%', 'Affinity < 15%', '2 All Mystic Skill'],
+    mysticSkills: [
+      { name: 'Thái Bạch Túy Nguyệt', sub: 'Drunken Poet · Dồn nổ kết hợp Dragon Breath', icon: '/images/wwm/companion/mystic-arts/drunken-poet.png' },
+      { name: 'Thần Long Phun Lửa', sub: "Dragon's Breath · Tối ưu 2 dòng All Mystic Skill", icon: '/images/wwm/companion/mystic-arts/dragon-s-breath.png' },
+      { name: 'Kỵ Long Hồi Mã', sub: 'Soaring Spin · Nối nhịp & áp sát', icon: '/images/wwm/companion/mystic-arts/soaring-spin.png' },
+      { name: 'Lăng Vân Đạp', sub: 'Cloud Steps · Bào Khí & né cơ chế', icon: '/images/wwm/companion/mystic-arts/cloud-steps.png' },
+    ],
+    rotation: [
+      { step: '01', weapon: 'Thằng Tiêu', action: 'Gom mục tiêu & thiết lập tài nguyên Heaven’s Will', icon: '/images/wwm/companion/weapon-image/skygrasp-rope-dart-3.png' },
+      { step: '02', weapon: 'Quyền', action: 'Đổi sang Quyền xả đòn tụ lực chính (Định âm: Gauntlets Charge Skill)', icon: '/images/wwm/companion/weapon-image/heavenwill-gauntlets-3.png' },
+      { step: '03', weapon: 'Kỳ Thuật', action: 'Chèn Dragon Breath + Drunken Poet / Soaring Spin tận dụng 2 dòng Mystic', icon: '/images/wwm/companion/mystic-arts/dragon-s-breath.png' },
+    ],
+    proTips: [
+      { title: 'Build Min Atk (Tier A) mạnh hơn Max', detail: 'Khóa 12 Min Phys + 8 Agility + 2 All Mystic Skill + Cung Precision; tuyệt đối tránh dòng Affinity.' },
+      { title: 'Script Critical LV.96', detail: 'Khi đi Raid hãy dùng Script Critical LV.96 (hiệu quả hơn LV.100) kèm Food Phys Atk LV.100.' },
+    ],
+  },
+
+  'wmg-trong-quat-khien-ti-vu': {
+    pathLabel: 'Khiên Ti · Vũ (Silkbind - Wings)',
+    roleLabel: 'DPS / Hỗ Trợ Tổ Đội · Min Phys Tier A',
+    weapons: [
+      { name: 'Văn Động Nghệ Thường', sub: 'Museflow Waist Drum · Nhịp trống buff & Special Skill', icon: '/images/wwm/companion/weapon-image/museflow-waist-drum-3.png', badge: 'Chính' },
+      { name: 'Hạnh Du Thảo Dã', sub: 'Willowbend Fan · Cơ động & khống chế tầm trung', icon: '/images/wwm/companion/weapon-image/willowbend-fan-3.png', badge: 'Phụ' },
+    ],
+    innerWays: [
+      { name: 'Harmony Song & Zephyr Whispers', sub: '2 Tâm pháp trấn phái Trống – Quạt (T6)', icon: '/images/wwm/companion/weapon-image/museflow-waist-drum-3.png', badge: '#1–2 Cốt lõi', tone: 'gold' },
+      { name: 'Ink and Strings / Envigorated Warrior', sub: 'Tăng sát thương PvE & GvG (T6)', icon: '/images/wwm/companion/internal-arts/envigorated-warrior.png', badge: '#3', tone: 'cyan' },
+      { name: 'Dịch Thủy Ca', sub: 'Morale Chant · Tăng ST ổn định (T6)', icon: '/images/wwm/companion/internal-arts/morale-chant.png', badge: '#4', tone: 'jade' },
+    ],
+    gear: [
+      {
+        slotLabel: '4 MÓN CÔNG (Vũ khí · Đĩa · Ngọc Bội)',
+        name: 'Bộ Cloudshear',
+        enName: 'Cloudshear',
+        icon: '/images/wwm/companion/weapon-sets/ivorybloom-set.png',
+        twoPc: 'Chuẩn Khiên Ti · Vũ (Min Phys Tier A)',
+        fourPc: 'Tối ưu sát thương Trống – Quạt & Arsenal Silkbind',
+      },
+      {
+        slotLabel: '4 MÓN THỦ (Mũ · Áo · Quần · Tay)',
+        name: 'Reinchime / Calmwaters',
+        enName: 'PvE Reinchime / PvP Rainwhisper & Calmwaters',
+        icon: '/images/wwm/companion/armor-sets/calmwaters-set.png',
+        twoPc: 'Ổn định tuyến trung',
+        fourPc: 'PvE dùng Reinchime · PvP đổi sang Rainwhisper & Calmwaters',
+      },
+    ],
+    stats: ['12 Min Phys', '8 Agility', 'Crit ≥ 76%', 'Precision 98–100%', 'Affinity < 15%', '2 All Mystic Skill'],
+    mysticSkills: [
+      { name: 'Thái Bạch Túy Nguyệt', sub: 'Drunken Poet · Nổ sát thương Kỳ Thuật', icon: '/images/wwm/companion/mystic-arts/drunken-poet.png' },
+      { name: 'Thần Long Phun Lửa', sub: "Dragon's Breath · Hưởng trọn 2 dòng All Mystic", icon: '/images/wwm/companion/mystic-arts/dragon-s-breath.png' },
+      { name: 'Kỵ Long Hồi Mã', sub: 'Soaring Spin · Nối nhịp an toàn', icon: '/images/wwm/companion/mystic-arts/soaring-spin.png' },
+      { name: 'Tiêu Ngâm Thiên Lãng', sub: 'Flute of Tides · Dọn quái & GvG cực mạnh', icon: '/images/wwm/companion/mystic-arts/flute-of-the-tides.png' },
+    ],
+    rotation: [
+      { step: '01', weapon: 'Trống', action: 'Kích hoạt nhịp Trống & Special Skill (Định âm 4 giáp: Drum Special Skill)', icon: '/images/wwm/companion/weapon-image/museflow-waist-drum-3.png' },
+      { step: '02', weapon: 'Quạt', action: 'Đổi sang Quạt rỉa tầm trung, giữ khoảng cách & hồi nhịp', icon: '/images/wwm/companion/weapon-image/willowbend-fan-3.png' },
+      { step: '03', weapon: 'Kỳ Thuật', action: 'Xả Dragon Breath + Drunken Poet / Flute of Tides hưởng 2 dòng Mystic', icon: '/images/wwm/companion/mystic-arts/flute-of-the-tides.png' },
+    ],
+    proTips: [
+      { title: 'Build Min Atk (Tier A) là chuẩn nhất', detail: '12 Min Phys + 8 Agility + 6 Crit + 3 Precision + 2 All Mystic Skill + Cung Precision.' },
+      { title: 'Mạnh nhất ở Tổ Đội & GvG', detail: 'Nhịp trống hỗ trợ nhiều đồng đội cùng lúc phát huy tối đa giá trị khi đi Raid/GvG.' },
+    ],
+  },
 };

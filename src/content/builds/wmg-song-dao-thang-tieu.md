@@ -73,3 +73,40 @@ Cơ chế cốt lõi của cặp **Song Đao – Thằng Tiêu** là phối hợ
 - **Bám boss không tốn Thể Lực bằng `Bladebound Guide`:** Khi đánh boss lớn, *Bladebound Guide* kéo nhân vật bạn bay thẳng về phía boss thay vì kéo boss lại — hãy tận dụng chiêu này như một công cụ áp sát miễn phí ngay sau khi boss nhảy đi.
 - **Nhịp Né Hoàn Hảo nuôi `Wrathful Form`:** Do trạng thái cuồng nộ của Song Đao tự đốt máu liên tục, hãy chủ động căn **Né Hoàn Hảo** vào các đòn dễ đọc của boss để kích *Calmwaters* (vừa hồi 3% HP vừa hồi 10 *Endurance*) thay vì đứng ăn đòn rồi chạy đi uống máu.
 - **Chỉ xả `Flamelash` khi boss đứng yên hoặc < 40% Khí:** Đợi thanh Khí boss tụt thấp rồi bật *Rodent Rampage → Flamelash* sẽ kết hợp cả chuột, *Swallowcall* 4 món và *Breaking Point* (khi boss *Exhausted*) cho lượng dồn sát thương bùng nổ nhất.
+
+## 6. Cấu Hình End-Game 40 Dòng & PvP / GvG (Tham Khảo ZeenaruReal YT — 2.3)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `TWINBLADE 2.3` — *Bamboocut Wind*).
+
+### Ngưỡng Chỉ Số & Bộ Trang Bị End-Game
+
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công `2.800+` (Full Min) hoặc `3.900+` (Full Max) · **Crit:** tối thiểu **`70%`** (max 80%) · **Affinity:** **dưới `15%`** (tránh lấy Affinity trên đồ) · **Precision:** `98% – 100%`.
+- **Bộ Trang Bị & Arsenal:** Vũ khí **Swallowcall** · Giáp **Calmwaters / Flawless Defense** (PvE) hoặc **Calmwaters** (PvP) · Arsenal **Bamboocut**.
+
+### Bảng Phân Bổ 40 Dòng (Min Atk Tier A vs Max Atk Tier B)
+
+**1. Build Full Min Atk (Tier A — Khuyên dùng):**
+- **Tổng 40 dòng:** `12 Min Phys` · `8 Agility` · `4 Crit` · `2 Precision` · `2 Max Formless` · `6 Max Bamboocut` · `1 Art of Twinblades` · `1 Art of Ropedart` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Precision**.
+
+| Món đồ (Min Atk — Tier A) | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Song Đao (`Twinblades`)** | Min Phys ×2 | Agility | Max Formless Atk | Art of Twinblades |
+| **Thằng Tiêu (`Ropedart`)** | Min Phys ×2 | Agility | Max Formless Atk | Art of Ropedart |
+| **Đĩa & Ngọc Bội** | Min Phys ×2 | Agility | Max Bamboocut | All Martial Dmg Boost |
+| **Mũ & Áo** | Crit / Prec · Min Phys | Agility | Max Bamboocut | Crit / Precision |
+| **Quần & Tay** | Crit / Prec · Min Phys | Agility | Max Bamboocut | Dmg Boost to Boss |
+
+**2. Build Full Max Atk (Tier B):**
+- **Tổng 40 dòng:** `12 Max Phys` · `1 Min Phys` · `10 Power` · `6 Crit` · `3 Agility` · `2 Precision` · `1 Art of Twinblades` · `1 Art of Ropedart` · `2 All Martial` · `2 Dmg Boss` · **Cung Precision**.
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Mortal Rope Dart Rodent DMG`**.
+- **PvP:** Đĩa giữ Xuyên Giáp hoặc Võ học *Guided* gây +12 ST Khí; Ngọc Bội lấy *Blade of Heaven's Wrath* đánh liên tiếp cộng 0/1/2/3 ST Khí hoặc đánh nhẹ Song Đao gắn 1 tầng *Vulnerability*; Giáp chuẩn PvP.
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **PvE:** `Echoes of Oblivion T6` · `Vendetta T6` · `Breaking Point T6 / Fivefold Bleed T6` · `Morale Chant T6 / Fivefold Bleed T6 / Bitter Season T6`.
+- **PvP:** `Echoes of Oblivion T6` · `Vendetta T6` · `Breaking Point T6` · `Morale Chant T6`.
+- **GvG:** `Echoes of Oblivion T6` · `Vendetta T6` · `Breaking Point T6` · `Morale Chant / Fivefold Bleed T6`.
+- **Kỳ Thuật mở rộng:** PvE dùng `Drunken Poet`, `Dragon Breath`, `Soaring Spin`, `Flute of Tides`, `Leaping Toad / Nine Arrows`, `Cloud Steps`, `Serene Breeze`; PvP/GvG tương tự khung chuẩn (`Free Morph`, `Ghostly Steps`, `Lion's Roar`, `Flaming Meteor`).

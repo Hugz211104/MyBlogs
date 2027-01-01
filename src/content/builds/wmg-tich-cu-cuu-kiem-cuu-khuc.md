@@ -91,3 +91,35 @@ summary: 'Hướng dẫn chuẩn Global 2.5 cho cặp Tích Cự Cửu Kiếm + 
 - **Dùng `Soaring Spin` làm cầu nối:** Thay vì đi bộ đuổi theo boss sau khi nổ *High Bleeding*, chèn *Soaring Spin* để vừa cắt hậu chiêu vừa áp sát tức thì cho lượt gắn *Bleed* mới.
 - **Lưu ý lửa trong Raid 10 người:** Hiệu ứng cháy *Ignition* của *Dragon's Breath* thường bị ghi đè nếu nhiều DPS cùng bấm. Trong tổ đội đông người, ưu tiên giữ nhịp Kiếm–Thương thuần và *Soaring Spin* thay vì tranh nhau bấm lửa.
 - **Tách 2 thanh Kỳ Thuật:** Đặt riêng 1 thanh chuyên đi map/khám phá và 1 thanh thuần chiến đấu Raid để không bấm nhầm kỹ năng thừa trong pha căng thẳng.
+
+## 7. Cấu Hình End-Game 40 Dòng & PvP / GvG (Tham Khảo ZeenaruReal YT — 2.3)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `STRATEGIC 2.3` — *Bellstrike Umbra*).
+
+### Ngưỡng Chỉ Số & Bộ Trang Bị End-Game (Build Full Max Atk — Tier A)
+
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công `4.500+` (Full Max Atk) · **Affinity (Ý Hội):** tối thiểu **`38%`** (max 40%) · **Crit:** **dưới `40%`** (không lấy Crit trên đồ) · **Precision:** `85% – 100%`.
+- **Bộ Trang Bị & Arsenal:** Vũ khí **Hawkwing** · Giáp **Eaglerise / Flawless Defense** (PvE) hoặc **Calmwaters** (PvP) · Arsenal **Bellstrike**.
+- **Tổng 40 dòng:** `12 Max Phys` · `10 Power` · `8 Momentum` · `5 Affinity` · `1 Art of Sword` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Affinity**.
+
+| Món đồ | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Kiếm (`Sword`)** | Max Phys ×2 | Power | Momentum | Art of Sword |
+| **Thương (`Spear`)** | Max Phys ×2 | Power | Momentum | Affinity |
+| **Đĩa & Ngọc Bội (`Disc / Pendant`)** | Max Phys ×2 | Power | Momentum | All Martial Dmg Boost |
+| **Mũ & Áo (`Head / Chest`)** | Affinity · Max Phys | Power | Momentum | Affinity |
+| **Quần & Tay (`Pants / Hands`)** | Power · Max Phys | Power | Momentum | Dmg Boost to Boss |
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Strategic Bleeding`**.
+- **PvP:**
+  - *Đĩa:* *Inner Balance* đánh trúng ≥ 2 lần hồi 15 Endurance **hoặc** nhát cuối Võ học đánh trúng mục tiêu khựng gắn 2 tầng *Bleed*.
+  - *Ngọc Bội:* Tụ lực *Second Track Slash* hất tung mục tiêu dưới 30% Khí.
+  - *Giáp:* Chuẩn PvP (Mũ giải khựng + Tenacity / Áo -28% ST khi khựng / Quần né hồi 8% HP hoặc hồi Endurance / Tay đỡ hồi 16 Khí).
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **PvE & GvG:** `Sword Horizon T6` · `Moonlight Expanse T6` · `Wolfchaser's Art T6` · `Insightful Strike T6` hoặc `Breaking Point T6`.
+- **PvP:** `Sword Horizon T6` · `Wolfchaser's Art T6` · `Evasive Charge T6` · `Fury Harvest T6 / Moonlight Expanse T6`.
+- **Kỳ Thuật mở rộng:** PvE dùng `Drunken Poet`, `Dragon Breath`, `Soaring Spin`, `Flute of Tides`, `Cloud Steps`, `Serene Breeze`, `Dragon Head`; PvP dùng `Drunken Poet`, `Serene Breeze`, `Dragon Breath`, `Ghostly Steps`, `Soaring Spin`, `Free Morph / Golden Body`, `Cloud Steps`, `Yaksha Rush / Talon Strike`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flute of Tides`, `Flaming Meteor (Enlightenment)`, `Ghostly Steps`.

@@ -82,3 +82,43 @@ summary: 'Cẩm nang Healer tổ đội chuẩn Global 2.5: vận hành tài ngu
 - **Đừng làm "bình máu đứng im" trong Raid tốc độ:** Sau khi đã treo Ô (`Floating Grace → Echoes`) và cả đội đang an toàn, hãy tích cực đánh nặng tầm xa bằng Quạt để giữ đầy **Sương (`Dew`)** và bồi thêm Kỳ Thuật (như *Soaring Spin* hoặc *Dragon's Breath → Drunken Poet*).
 - **Đọc trước nhịp cơ chế thay vì đợi máu đỏ mới bơm:** Đặt *Cloudburst Healing* trước 1–2 giây tại điểm tập kết sau cơ chế nổ AOE; vừa giúp đồng đội hồi tức thì khi chạm đất, vừa tránh bị gián đoạn chiêu.
 - **Mẹo cắt hậu chiêu bằng Lướt / Đổi vũ khí:** Sau khi thả Ô lơ lửng xong, bấm đổi ngay sang Quạt để rút gọn động tác thu tay thừa của Ô.
+
+## 7. Cấu Hình End-Game 40 Dòng & DPS Healer vs Full Healer (Tham Khảo ZeenaruReal YT — 2.3)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `HEALER 2.3` — *Silkbind Deluge*).
+
+### Ngưỡng Chỉ Số & Bộ Trang Bị End-Game
+
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công `4.000+` (Full Max) hoặc `2.600+` (Full Min) · **Crit:** tối thiểu `75%` (max 80%) · **Affinity:** **dưới `15%`** · **Precision:** `98% – 100%`.
+- **Bộ Trang Bị & Arsenal:** Vũ khí **Ivorybloom** · Giáp **Flawless Defense / Moonflare** (PvE) hoặc **Rainwhisper & Calmwaters** (PvP) · Arsenal **Silkbind**.
+
+### Bảng Phân Bổ 40 Dòng (Max Atk Tier A vs Min Atk Tier B)
+
+**1. Build Full Max Atk (Tier A):**
+- **Type 1 — DPS Healer:** `12 Max Phys` · `1 Min Phys` · `10 Power` · `3 Agility` · `6 Crit` · `3 Precision` · `1 Art of Fan` · `2 All Mystic Skill` · `2 Dmg Boss` · **Cung Precision**.
+- **Type 2 — Full Healer:** `12 Max Phys` · `1 Min Phys` · `10 Power` · `3 Agility` · `6 Crit` · `3 Precision` · `1 Art of Fan` · `2 All Martial` · `2 Dmg Player` · **Cung Precision**.
+
+| Món đồ (Max Atk) | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ô (`Umbrella`)** | Max Phys ×2 | Power | Min Phys | Crit / Precision |
+| **Quạt (`Fan`)** | Max Phys ×2 | Power | Agility | Art of Fan |
+| **Đĩa & Ngọc Bội** | Max Phys ×2 | Power | Crit / Prec / Agi | `Crit` (DPS) / `All Martial` (Full Heal) |
+| **Mũ & Áo** | Crit / Prec · Max Phys | Power | Crit / Prec / Agi | `All Mystic Skill` (DPS) / `Crit` (Full Heal) |
+| **Quần & Tay** | Power · Max Phys | Power | Crit / Prec / Agi | `Dmg Boss` (DPS) / `Dmg Player` (Full Heal) |
+
+**2. Build Full Min Atk (Tier B):**
+- **Type 1 (DPS Healer):** `12 Min Phys`, `8 Agility`, `4 Crit`, `3 Precision`, `2 Max Formless`, `4 Max Silkbind`, `1 Art of Fan`, `2 All Martial`, `2 All Mystic Skill`, `2 Dmg Boss`, Cung Precision.
+- **Type 2 (Full Healer):** Thay `2 All Mystic Skill` → `+2 Max Silkbind` (6 dòng) và `2 Dmg Boss` → `2 Dmg Player`.
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Fan Martial Art`**.
+- **PvP:** Đĩa & Ngọc Bội giữ Xuyên Giáp; Vũ khí lấy Execution / Counter; Giáp chuẩn PvP (giải khựng + Tenacity / -28% ST khi khựng / né hồi 8% HP / đỡ hồi 16 Khí).
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **PvE DPS Healer:** `Royal Remedy T6` · `Morale Chant T6` · `Fury Harvest T6` · `Envigorated Warrior T6 / Light and Shadow Alike T6 / Seasonal Edge T6`.
+- **PvE Full Healer:** `Royal Remedy T6` · `Morale Chant T6` · `Restoring Blossom T6` (thuần hồi) / `Seasonal Edge T6` · `Mending Loom T6` (thuần hồi) / `Bitter Seasons T6` (debuff hỗ trợ).
+- **PvP:** `Royal Remedy T6` · `Morale Chant T6` · `Fury Harvest T6` · `Restoring Blossom / Evasive Charge / Vital Leech`.
+- **GvG:** `Royal Remedy T6` · `Morale Chant T6` · `Mending Loom / Fury Harvest T6` · `Restoring Blossom T6`.
+- **Kỳ Thuật mở rộng:** PvE/PvP bổ sung `World to Sword`, `Flute of Tides`, `Serene Breeze`, `Soaring Spin`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flaming Meteor (Enlightenment)`, `World to Sword`, `Flute of Tides`, `Golden Body`.

@@ -65,3 +65,42 @@ Phái này chỉ cần **Tâm pháp vàng bậc 4** và **tâm pháp tím** (tâ
 ---
 
 Mình sẽ lên một bài hướng dẫn chi tiết hơn về rotation cũng như cơ chế của phái sau khi phái này ra mắt global, một phần là vì gear CN của mình khá lỏ nên chưa đánh giá được gì nhiều, phần nữa là vì muốn dành thêm thời gian tối ưu rotation cũng như hiểu hơn về cơ chế của vũ khí mới dám lên bài được, ae thông cảm nhé, nếu được thì mình sẽ làm thành video cho ae dễ theo dõi.
+
+---
+
+## Cập Nhật Cấu Hình Chuẩn 2.4 — Minh Kim · Lôi (Tham Khảo ZeenaruReal YT)
+
+> Dữ liệu End-Game mới nhất từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `DOUBLE SPEAR 2.4` — *Bellstrike Bolt* · Song Thương).
+
+### 1. Bộ Trang Bị & Ngưỡng Chỉ Số End-Game (Build Full Max Atk — Tier A)
+
+- **Bộ Trang Bị & Arsenal:** Vũ khí **Frostgleam** hoặc **Hawkwing** · Giáp **Shaderchest / Flawless Defense** (PvE) hoặc **Calmwaters** (PvP) · Arsenal **Bellstrike**.
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công **`4.500+`** (Full Max Atk) · **Affinity (Ý Hội):** tối thiểu **`38%`** (max 40%) · **Crit:** **dưới `40%`** (tránh lấy Crit trên đồ) · **Precision:** **`85% – 100%`**.
+
+### 2. Bảng Phân Bổ 40 Dòng Theo 2 Bộ Vũ Khí
+
+- **Type 1 — Set `Frostgleam` (Chuẩn nhất):** `12 Max Phys` · `10 Power` · `8 Momentum` · `5 Affinity` · `1 Art of Spear` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Affinity**.
+- **Type 2 — Set `Hawkwing`:** `12 Max Phys` · `10 Power` · `8 Momentum` · `4 Affinity` · `1 Max Formless` · `1 Art of Spear` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Affinity**.
+
+| Món đồ | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Thương 1 (`Spear 1`)** | Max Phys ×2 | Power | Momentum | Art of Spear |
+| **Thương 2 (`Spear 2`)** | Max Phys ×2 | Power | Momentum | `Affinity` (Frostgleam) / `Max Formless` (Hawkwing) |
+| **Đĩa & Ngọc Bội** | Max Phys ×2 | Power | Momentum | All Martial Dmg Boost |
+| **Mũ & Áo** | Affinity · Max Phys | Power | Momentum | Affinity |
+| **Quần & Tay** | Power · Max Phys | Power | Momentum | Dmg Boost to Boss |
+
+### 3. Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Edge & Wane Light Attack Boost DMG`**.
+- **PvP:**
+  - *Thương 1 & 2:* Kết liễu hồi 20 Vitality & HP / Counter gây +15 Khí & hồi 5 Khí.
+  - *Đĩa:* Gây khựng/khống chế bằng Special Skill khiến mục tiêu nhận thêm +10% ST trong 10s.
+  - *Ngọc Bội:* Biến chiêu đánh nhẹ *Rainhush Verdict* +8% ST và nhận 8% hút máu.
+  - *Giáp:* Chuẩn PvP (Mũ giải khựng + Tenacity / Áo -28% ST khi khựng / Quần né hồi 8% HP / Tay đỡ hồi 16 Khí).
+
+### 4. Tâm Pháp & Kỳ Thuật (PvE / PvP / GvG)
+
+- **Tâm Pháp PvE & GvG:** `Moonlight Expanse T6` · `Sacred Sunderpoint T6` · `Fuliang Nocturne T6` · `Insightful Strike T6`.
+- **Tâm Pháp PvP:** `Moonlight Expanse T6` · `Sacred Sunderpoint T6` · `Fuliang Nocturne T6` · `Evasive Charge T6`.
+- **Kỳ Thuật:** PvE dùng `Drunken Poet`, `Dragon Breath`, `Soaring Spin`, `Flute of Tides`, `Leaping Toad / Nine Arrows`, `Cloud Steps`, `Serene Breeze`, `Dragon Head`; PvP dùng `Drunken Poet`, `Serene Breeze`, `Dragon Breath`, `Ghostly Steps`, `Soaring Spin`, `Free Morph / Golden Body`, `Cloud Steps`, `Yaksha Rush / Talon Strike`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flute of Tides`, `Flaming Meteor (Enlightenment)`, `Ghostly Steps`.

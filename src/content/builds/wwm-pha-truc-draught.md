@@ -110,6 +110,28 @@ Nếu bạn đã có sẵn đồ **Max Phys / Kình** (hoặc chưa roll đượ
 
 ![Bảng phân bổ dòng trang bị Build Max Phys Phá Trúc - Draught (By xKale)](/images/wwm/pha-truc/bang-dong-xkale-max-phys.jpg)
 
+### Đối Chiếu Cấu Hình 40 Dòng & Set Mới `Tiltrim + Brimflow` (ZeenaruReal YT — 2.3)
+
+> Bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `DRUNKEN 2.3` — *Bamboocut Draught*):
+
+- **Bộ Trang Bị mới & Arsenal:** Vũ khí **Tiltrim** *(bên cạnh `Swallowcall`)* · Giáp **Brimflow** (PvE) / **Calmwaters** (PvP) · Arsenal **Bamboocut**.
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công `2.900+` (Full Min) hoặc `3.900+` (Full Max) · **Crit:** tối thiểu `70%` (max 80%) · **Affinity:** **dưới `15%`** · **Precision:** `98% – 100%`.
+- **40 dòng Full Min Atk (Tier A):** `12 Min Phys` · `8 Agility` · `5 Crit` · `3 Precision` · `2 Max Formless` · `4 Max Bamboocut` · `1 Art of Twinblades` · `1 Art of Gauntlets` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Critical**.
+- **40 dòng Full Max Atk (Tier B):** `12 Max Phys` · `8 Power` · `8 Crit` · `3 Agility` · `3 Precision` · `1 Art of Twinblades` · `1 Art of Gauntlets` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Critical**.
+
+| Món đồ (Min Atk — Tier A) | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Song Đao (`Twinblades`)** | Min Phys ×2 | Agility | Max Formless Atk | Art of Twinblades |
+| **Quyền (`Gauntlets`)** | Min Phys ×2 | Agility | Max Formless Atk | Art of Gauntlets |
+| **Đĩa & Ngọc Bội** | Min Phys ×2 | Agility | Crit / Prec / Max Bamboocut | All Martial Dmg Boost |
+| **Mũ & Áo** | Crit / Prec · Min Phys | Agility | Max Bamboocut | Crit / Precision |
+| **Quần & Tay** | Crit / Prec · Min Phys | Agility | Crit / Prec / Max Bamboocut | Dmg Boost to Boss |
+
+- **Định Âm dòng cuối (PvE / PvP):**
+  - *PvE:* 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Driftcleave - Deepdaze Skill DMG Boost`**.
+  - *PvP:* Đĩa lấy Special *Hero Blood* hồi 20 điểm Say & 3% Max HP; Ngọc Bội lấy Trọng kích Say Song Đao *Boundvessel* +20% ST; Giáp chuẩn PvP.
+- **Tâm Pháp PvP:** `Eonpour T6` · `Skyspeak T6` · `Evasive Charge T6` · `Fury Harvest T6`. *(PvE & GvG dùng khung `Eonpour + Morale Chant + Skyspeak + Mistwing / Breaking Point / Invigorated Warrior`).*
+
 ## 5. Vòng Lặp Kỹ Năng & Cơ Chế Nâng Cao
 
 ### 5.1. Cơ Chế "Uống Nhanh" (`Fast Drink` — Phím `R`)

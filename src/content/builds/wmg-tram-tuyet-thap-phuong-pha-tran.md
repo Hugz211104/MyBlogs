@@ -78,3 +78,55 @@ summary: 'Build mới Global 2.5 cho cặp Hoành Đao + Mạc Đao (Snowparting
 - **Khai thác trọn 5 giây của `Shattered Ridge`:** Sau khi **Đỡ Đòn thành công** bằng Trảm Tuyết (kích *Frozen Under Spring* + bộ 4 *Shattered Ridge*), hãy nối thẳng *Snowbreak Spring* rồi đổi sang Thập Phương xả *Burning Heart* (khi đã có *Inner Passion*) ngay trong cửa sổ 5 giây để ăn trọn hệ số nhân sát thương.
 - **Nhịp làm mới `Iron Guards` miễn phí (bản 2.4+):** Khi *Iron Guards* vẫn còn trên sân và bạn đang gồng *Soul Burning*, bấm lại *Soul Burning* để tung *Total Annihilation: Soul* vừa nổ sát thương lớn vừa **làm mới thời gian tồn tại của *Iron Guards*** mà không phải ngắt nhịp gọi lại từ đầu.
 - **Đừng ép lấy *Agile Steps* nếu mạng lag:** Nếu ping cao khó canh *Deflect* chuẩn từng phát, bộ **Obsidian Armor** cho độ ổn định thực chiến cao hơn hẳn nhờ giảm sát thương trực tiếp dưới *Tenacity*.
+
+## 6. Cấu Hình End-Game 40 Dòng & PvP / GvG (Tham Khảo ZeenaruReal YT — 2.4)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `HENGMO 2.4` — build tác giả trực tiếp sử dụng).
+
+### Ngưỡng Chỉ Số Mục Tiêu (Số Vàng Trong Bảng Nhân Vật)
+
+| Lối chơi | Ngoại Công | Bạo Kích (`Crit`) | Ý Hội (`Affinity`) | Chính Xác (`Precision`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **#1 Mix Heng (Tier A — Dễ chơi, mạnh mọi nội dung)** | `2.900+` (Full Min) hoặc `4.000+` (Full Max) | **Tối thiểu 66%** (tối đa 80%, hiệu dụng cuối ≥ 75%, tránh lố) | **Dưới 15%** (không lấy dòng Ý Hội trên đồ) | **98% – 100%** |
+| **#2 Pure Heng (Tier B — Sát thương cao, khó chơi)** | `2.900+` (Full Min) hoặc `4.000+` (Full Max) | **Tối thiểu 76%** (tối đa 80%) | **Dưới 15%** | **98% – 100%** |
+
+- **Kho Binh Khí (Arsenal):** `Stonesplit` (Liệt Thạch).
+- **Bộ Trang Bị:** Vũ khí **Shattered Ridge** · Giáp **Obsidian Armor** (PvE) / **Calmwaters** (PvP).
+- **Công thức quy đổi nhanh:** `1 Power = +0,225 Min & +1,36 Max Atk` · `1 Agility = +0,9 Min Atk & +0,076% Crit` · `1 Momentum = +0,9 Max Atk & +0,038% Affinity`.
+
+### Bảng Phân Bổ 40 Dòng Theo Từng Món (Mix Heng & Pure Heng)
+
+**1. Mix Heng — Build Full Min Atk (Tier A — Khuyên dùng):**
+- **Tổng 40 dòng:** `12 Min Phys` · `8 Agility` · `2 Max Formless` · `6 Max Stonesplit` · `5 Crit` · `2 Precision` · `1 Art of Mo Blade` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Critical**.
+
+| Món đồ | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Mạc Đao (`Mo Blade`)** | Min Phys ×2 | Agility | Max Formless Atk | Art of Mo Blade |
+| **Hoành Đao (`Heng Blade`)** | Min Phys ×2 | Agility | Max Formless Atk | Crit / Precision |
+| **Đĩa & Ngọc Bội (`Disc / Pendant`)** | Min Phys ×2 | Agility | Max Stonesplit | All Martial Dmg Boost |
+| **Mũ & Áo (`Head / Chest`)** | Crit / Precision · Min Phys | Agility | Max Stonesplit | Crit / Precision |
+| **Quần & Tay (`Pants / Hands`)** | Crit / Precision · Min Phys | Agility | Max Stonesplit | Dmg Boost to Boss |
+
+**2. Mix Heng — Build Full Max Atk (Tier B):**
+- **Tổng 40 dòng:** `12 Max Phys` · `10 Power` · `3 Agility` · `7 Crit` · `3 Precision` · `1 Art of Mo Blade` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Precision**.
+
+**3. Pure Heng — Full Min Atk (Tier A) & Full Max Atk (Tier B):**
+- **Pure Heng Min (Breaking Point):** `12 Min Phys`, `8 Agility`, `2 Max Formless`, `5 Max Stonesplit`, `6 Crit`, `2 Precision`, `1 Art of Heng Blade`, `2 All Martial`, `2 Dmg Boss`, Cung Precision. *(Nếu dùng `Envigorated Warrior`: đổi thành `3 Max Stonesplit`, `7 Crit`, `3 Precision`).*
+- **Pure Heng Max (Breaking Point):** `12 Max Phys`, `10 Power`, `3 Agility`, `8 Crit`, `2 Precision`, `1 Art of Heng Blade`, `2 All Martial`, `2 Dmg Boss`, Cung Precision. *(Nếu dùng `Envigorated Warrior`: `9 Power`, `1 Agility`, `10 Crit`, `3 Precision`).*
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+| Vị trí | PvE Chuẩn | PvP Khuyến Nghị |
+| :--- | :--- | :--- |
+| **Mạc Đao (`Mo Blade`)** | **Xuyên Giáp Vật Lý (`Phy Penetration`)** | Kết liễu hồi 20 Vitality & HP |
+| **Hoành Đao (`Heng Blade`)** | **Xuyên Giáp Vật Lý** | Hồi 50 Endurance + Tenacity sau kết liễu **hoặc** Counter gây +15 Khí & hồi 5 Khí |
+| **Đĩa (`Disc`)** | **Xuyên Giáp Vật Lý** | *Total Annihilation* gây khựng nhận Tenacity **hoặc** Binh sĩ đánh mục tiêu không đỡ gây 15 Khí |
+| **Ngọc Bội (`Pendant`)** | **Xuyên Giáp Vật Lý** | Tụ lực nhẹ trúng 3 lần gây 10 Khí **hoặc** Counter đánh nhẹ nhận 15% hút máu 10s |
+| **4 Món Giáp** | **Mix:** `Phalanxbane Blade Charge Skill` · **Pure:** `Snowparting Blade Heavy/Light Atk` | Mũ: giải khựng + Tenacity · Áo: -28% ST khi bị khựng · Quần: né đòn hồi 8% Max HP · Tay: đỡ đòn thành công hồi 16 Khí |
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **Tâm Pháp PvE (Mix):** `Morale Chant T6` · `Frost-Clad Night T6` · `Throat-Piercing Art T6` · ô 4 chọn `Steadfast Devotion` / `Breaking Point` (trận ngắn, speedrun) / `Envigorated Warrior` (trận dài, GvE).
+- **Tâm Pháp PvP:** `Frost-Clad Night T6` · `Steadfast Devotion T6` · `Throat-Piercing Art T6` · `Evasive Charge T6` (hoặc `Morale Chant T6`).
+- **Tâm Pháp GvG (Mix):** `Morale Chant T6` · `Frost-Clad Night T6` · `Steadfast Devotion T6` · `Throat-Piercing Art T6`.
+- **Kỳ Thuật mở rộng:** PvE bổ sung `Flute of Tides`, `Leaping Toad`, `Serene Breeze`, `Dragon Head (Enlightenment)`; PvP dùng `Drunken Poet`, `Serene Breeze`, `Dragon Breath`, `Meridian Touch / Golden Body`, `Free Morph`, `Cloud Steps`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flute of Tides`, `Flaming Meteor (Enlightenment)`, `Ghostly Steps`.

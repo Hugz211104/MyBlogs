@@ -76,3 +76,40 @@ summary: 'Cẩm nang mới Global 2.5 cho cặp Ô - Thằng Tiêu (Everspring U
 - **Tránh trao đổi chiêu mặt đối mặt:** Dính đòn làm rụng tầng *Stars Align*. Hãy ưu tiên **Né Hoàn Hảo (`Perfect Dodge`)** để vừa giữ nguyên 5 tầng công, vừa kích *Calmwaters* hồi 10 *Endurance* cho lượt gồng Thằng Tiêu kế tiếp.
 - **Cắt hậu chiêu bằng Đổi Vũ Khí:** Ngay khi *Burn and Bury* trúng đích (mục tiêu đã có *Soulbreak* và bạn đã có *Soul Return*), bấm đổi thẳng sang *Mộng Say Du Xuân* để cắt phần thu dây thừa của Thằng Tiêu.
 - **Tận dụng đổi chỗ tới Ô Ảo Ảnh (`Phantom Umbrella`):** Khi boss tung chiêu quét diện rộng, đừng vội chạy bộ — dùng *Cyclone Waltz* đổi vị trí tới Ô Ảo Ảnh để thoát sát thương ngay lập tức mà không đứt nhịp đánh.
+
+## 6. Cấu Hình End-Game 40 Dòng & PvP / GvG (Tham Khảo ZeenaruReal YT — 2.3)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `DUST 2.3` — *Bamboocut Dust*).
+
+### Ngưỡng Chỉ Số & Bộ Trang Bị End-Game
+
+- **Ngưỡng chỉ số (Số Vàng):** Ngoại Công `2.800+` (Full Min) hoặc `3.900+` (Full Max) · **Crit:** tối thiểu **`76%`** (max 80%) · **Affinity:** **dưới `15%`** (không lấy Affinity trên đồ) · **Precision:** `98% – 100%`.
+- **Bộ Trang Bị & Arsenal:** Vũ khí **Stars Align** · Giáp **Flawless Defense / Eaglerise** (PvE) hoặc **Calmwaters** (PvP) · Arsenal **Bamboocut**.
+
+### Bảng Phân Bổ 40 Dòng (Min Atk Tier A vs Max Atk Tier B)
+
+**1. Build Full Min Atk (Tier A — Khuyên dùng):**
+- **Tổng 40 dòng:** `12 Min Phys` · `8 Agility` · `6 Crit` · `2 Precision` · `2 Max Formless` · `5 Max Bamboocut` · `1 Art of Umbrella` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Precision**.
+
+| Món đồ (Min Atk — Tier A) | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ô (`Umbrella`)** | Min Phys ×2 | Agility | Max Formless Atk | Art of Umbrella |
+| **Thằng Tiêu (`Ropedart`)** | Min Phys ×2 | Agility | Max Formless Atk | Crit / Precision |
+| **Đĩa & Ngọc Bội** | Min Phys ×2 | Agility | Crit / Prec / Max Bamboocut | All Martial Dmg Boost |
+| **Mũ & Áo** | Crit / Prec · Min Phys | Agility | Max Bamboocut | Crit / Precision |
+| **Quần & Tay** | Crit / Prec · Min Phys | Agility | Crit / Prec / Max Bamboocut | Dmg Boost to Boss |
+
+**2. Build Full Max Atk (Tier B):**
+- **Tổng 40 dòng:** `12 Max Phys` · `10 Power` · `8 Crit` · `3 Agility` · `2 Precision` · `1 Art of Umbrella` · `2 All Martial` · `2 Dmg Boss` · **Cung Precision**.
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Umbrella Martial Art`**.
+- **PvP:** Đĩa lấy *Scarlet Spin* đánh mục tiêu không đỡ hồi 0,5 *Fading* + 2s Tenacity; Ngọc Bội lấy tụ lực Thằng Tiêu trúng cộng 0,6s Tenacity (tối đa 5 mục tiêu); Giáp chuẩn PvP.
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **PvE:** `Phantom Rally T6` · `Morale Chant T6 / Light Anew T6` · `Towline Sweep T6` · `Bitter Season T6 / Song of Tang T6 / Breaking Point T6`.
+- **PvP:** `Phantom Rally T6` · `Morale Chant T6` · `Towline Sweep T6` · `Song of Tang T6 / Breaking Point T6`.
+- **GvG:** `Phantom Rally T6` · `Morale Chant T6` · `Towline Sweep T6` · `Bitter Season / Song of Tang / Breaking Point T6`.
+- **Kỳ Thuật mở rộng:** PvE bổ sung `Drunken Poet`, `Dragon Breath`, `Flute of Tides`, `Leaping Toad / Nine Arrows`, `Serene Breeze`, `Dragon Head`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flute of Tides`, `Flaming Meteor (Enlightenment)`, `Ghostly Steps`.

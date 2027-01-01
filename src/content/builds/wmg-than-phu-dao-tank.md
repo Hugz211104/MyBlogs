@@ -78,3 +78,37 @@ Cặp **Thương – Mạc Đao** chia sẻ chung thanh tài nguyên **Chiến �
 - **Canh Khiên trước khi xả tụ lực Tầng 3:** Luôn đảm bảo *Predator's Shield* còn hiệu lực trước khi thả *Avalanche / Galecloud Cleave* để kích trọn **+25% Sát Thương Bạo Kích** từ bộ 4 món *Rainwhisper*.
 - **Cắt hậu chiêu đòn nặng Đao bằng Đỡ Đòn (`Deflect`):** Thán Phu Đao Pháp có nhịp thu đao khá nặng; ngay khi nhát bổ hạ xuống, bấm nhấp *Deflect* hoặc *Weapon Swap* để về thế phòng thủ sớm, tránh ăn đòn phản công của boss.
 - **Giữ *Fortitude* (Kiên Định) đúng lúc:** Đừng lạm dụng Siêu Giáp để mặt đối mặt với chiêu đỏ — Siêu Giáp chỉ chống ngắt chiêu chứ không miễn sát thương HP. Dùng *Golden Body* hoặc né hẳn khỏi vòng đỏ.
+
+## 7. Cấu Hình End-Game 40 Dòng & PvP / GvG (Tham Khảo ZeenaruReal YT — 2.3)
+
+> Dữ liệu bổ sung từ bảng tính **GUIDE BUILD BY ZEENARUREAL YT** (bản `TANK 2.3` — *Stonesplit Might*).
+
+### Ngưỡng Chỉ Số End-Game (Build Full Max Atk — Tier A)
+
+- **Ngoại Công:** `4.250+` (Full Max Atk Build) · **Bạo Kích (`Crit`):** tối thiểu `50%` (max 80%) · **Ý Hội (`Affinity`):** `8% – 15%` (max 40%) · **Chính Xác (`Precision`):** `98% – 100%`.
+- **Bộ Trang Bị & Kho Binh Khí:** Vũ khí **Rainwhisper** · Giáp **Formbend** (PvE) / **Calmwaters** (PvP) · Arsenal **Stonesplit**.
+- **Tổng 40 dòng:** `12 Max Phys` · `10 Power` · `5 Momentum` · `5 Crit` · `1 Agility` · `2 Precision` · `1 Art of Mo Blade` · `2 All Martial` · `2 Dmg Boss` · **Cung & Nhẫn: Set Precision**.
+
+| Món đồ | Dòng 1–2 | Dòng 3 | Dòng 4 | Dòng 5 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Thán Phu Đao (`Thundercry Blade`)** | Max Phys ×2 | Power | Crit / Precision / Momentum | Art of Mo Blade |
+| **Bát Phương Thương (`Stormbreaker Spear`)** | Max Phys ×2 | Power | Agility | Crit / Precision / Momentum |
+| **Đĩa & Ngọc Bội (`Disc / Pendant`)** | Max Phys ×2 | Power | Crit / Precision / Momentum | All Martial Dmg Boost |
+| **Mũ & Áo (`Head / Chest`)** | Crit / Precision · Max Phys | Power | Momentum | Crit / Precision |
+| **Quần & Tay (`Pants / Hands`)** | Power · Max Phys | Power | Crit / Precision / Momentum | Dmg Boost to Boss |
+
+### Cộng Hưởng Dòng Cuối (Bottom-Line Tuning — PvE & PvP)
+
+- **PvE:** 4 món Công lấy **Xuyên Giáp Vật Lý (`Phy Penetration`)** · 4 món Giáp lấy **`Thundercry Blade Charge`**.
+- **PvP:**
+  - *Đao / Thương:* Kết liễu hồi 20 Vitality & HP / Counter gây +15 Khí & hồi 5 Khí.
+  - *Đĩa:* Nhận ST trong 1s đầu của *Predator's Shield* nhận ngay Khiên HP + 1 *Battle Will*.
+  - *Ngọc Bội:* Tụ lực *Avalanche* +12% ST và hồi 1 thanh *Battle Will* khi đánh mục tiêu không đỡ.
+  - *Giáp:* Mũ giải khựng + Tenacity · Áo -28% ST khi khựng · Quần né đòn hồi 20 Endurance + miễn phí né 2s · Tay đỡ liên tiếp (≤ 1,5s) tăng 25%–40% ST Khí.
+
+### Tâm Pháp & Kỳ Thuật Theo Chế Độ (PvE / PvP / GvG)
+
+- **Tâm Pháp PvE:** `Exquisite Scenery T6` · `Morale Chant T6` · `Art of Resistance T6` · `Throat-Piercing Art T6` hoặc `Breaking Point T6`.
+- **Tâm Pháp PvP:** `Exquisite Scenery T6` · `Art of Resistance T6` · `Morale Chant T6` · `Fury Harvest T6`.
+- **Tâm Pháp GvG:** `Exquisite Scenery T6` · `Trapped Beast T6` · `Light and Shadow Alike T6` · `Art of Resistance T6`.
+- **Kỳ Thuật mở rộng:** PvE dùng `Drunken Poet`, `Dragon Breath`, `Golden Body / Dragon Head`, `Soaring Spin`, `Flute of Tides`, `Nine Arrows`, `Cloud Steps`; PvP thêm `Serene Breeze`, `Free Morph`, `Leaping Toad / Lion's Roar`; GvG ưu tiên `Lion's Roar (Enlightenment)`, `Flute of Tides`, `Golden Body`, `Flaming Meteor`.
